@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GoldenRoute Mumbai</string>
+    <string name="title_activity_main">GoldenRoute Mumbai</string>
+    <string name="package_name">com.goldenroute.app</string>
+    <string name="custom_url_scheme">com.goldenroute.app</string>
+</resources>
