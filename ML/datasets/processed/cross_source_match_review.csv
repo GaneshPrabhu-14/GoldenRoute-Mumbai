@@ -1,0 +1,741 @@
+﻿review_status,csv_facility_name,csv_address,csv_ward,kml_facility_name,kml_address,kml_ward,match_confidence,match_score,reason,csv_source_record,kml_source_record
+Manual Review,St George Hospital,"Chhatrapati Shivaji Terminus Area, Fort",A,St George Hospital,"St.Georges Road,C.S.T.,Mumbai-400001",A,Medium,75,Exact name and matching ward; address not sufficiently similar,4,106
+Manual Review,Sant Muktabai Hospital,"Barve Nagar, Ghatkopar West",N,Sant Muktabai Hospital,"Barvenagar,Bhatwadi,Ghatkopar (W),Mumbai-400084",N,Medium,75,Exact name and matching ward; address not sufficiently similar,238,344
+Unmatched,"Gokuldas Tejpal Hospital, Fort","Chhatrapati Shivaji Terminus Area, Fort",A,,,,None,0,No hospital KML record had the normalized facility name,2,
+Unmatched,ENT Hospital,"Maharshi Dadhichi Marg, Azad Maidan",A,,,,None,0,No hospital KML record had the normalized facility name,3,
+Unmatched,INS Ashwini Hospital,"Navy Nagar, Colaba,",A,,,,None,0,No hospital KML record had the normalized facility name,6,
+Unmatched,Bombay Hospital,"Near Liberty Cinema, New Marine Lines,",A,,,,None,0,No hospital KML record had the normalized facility name,7,
+Unmatched,Indu Clinic,"Wodehouse Road, Colaba",A,,,,None,0,No hospital KML record had the normalized facility name,8,
+Unmatched,Noor Hospital,Masjid Bunder,B,,,,None,0,No hospital KML record had the normalized facility name,9,
+Unmatched,Habib Hospital,"Jail Road, Near Imam Husain Chowk",B,,,,None,0,No hospital KML record had the normalized facility name,10,
+Unmatched,Dholkawala Maternity and Nursing Home,"Mohammed Ali Rd, Masjid Bandar",B,,,,None,0,No hospital KML record had the normalized facility name,11,
+Unmatched,M H Saboo Siddique Hospital,"Imamwada Road, Opp. Mughal Masjid",B,,,,None,0,No hospital KML record had the normalized facility name,12,
+Unmatched,Haji Karim Maternity and Child Care,"Mohammed Ali Rd, Masjid Banda",B,,,,None,0,No hospital KML record had the normalized facility name,13,
+Unmatched,Breach Candy Hospital Trust,"Breach Candy, Cumballa Hill",D,,,,None,0,No hospital KML record had the normalized facility name,14,
+Unmatched,Bhatia Hospital Multidisciplinary,"Tardeo Road,",D,,,,None,0,No hospital KML record had the normalized facility name,15,
+Unmatched,Jaslok Hospital & Research Centre,"IT Colony, Tardeo",D,,,,None,0,No hospital KML record had the normalized facility name,16,
+Unmatched,Saifee Hospital,"15/17, Maharshi Karve Rd, opposite Charni Road, Charni Road East",D,,,,None,0,No hospital KML record had the normalized facility name,17,
+Unmatched,Sir H.N.Hospital & Research Centre,Girgaon,D,,,,None,0,No hospital KML record had the normalized facility name,18,
+Unmatched,The B.D.Petit Parsee Gen Hosp,"Bomanji Petit Marg, Cumballa Hill",D,,,,None,0,No hospital KML record had the normalized facility name,19,
+Unmatched,Apollo Speciaity Hospitals Pvt Ltd,"Behind Everest Building, Tardeo",D,,,,None,0,No hospital KML record had the normalized facility name,20,
+Unmatched,Bay-View Clinic,,D,,,,None,0,No hospital KML record had the normalized facility name,21,
+Unmatched,Beramji's Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,22,
+Unmatched,Bombay City Eye Institute And Research Centre,,D,,,,None,0,No hospital KML record had the normalized facility name,23,
+Unmatched,Bombay Maternity And Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,24,
+Unmatched,Brahman Sabha Mhaskar Sutika Gruha & Gen N,,D,,,,None,0,No hospital KML record had the normalized facility name,25,
+Unmatched,Chowpatty Maternity & Gyn Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,26,
+Unmatched,Comfort Clinic Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,27,
+Unmatched,Conwest Jain Clinic Group Of Hosp,,D,,,,None,0,No hospital KML record had the normalized facility name,28,
+Unmatched,Cumballa Hill Hospital & Heart Inst,,D,,,,None,0,No hospital KML record had the normalized facility name,29,
+Unmatched,Dr Amonkar Hospital-Managed By P Patil Nurs. Home,,D,,,,None,0,No hospital KML record had the normalized facility name,30,
+Unmatched,Dr Duru Shah Gynaec World,,D,,,,None,0,No hospital KML record had the normalized facility name,31,
+Unmatched,Dr Gala's Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,32,
+Unmatched,Dr Garg Medical Centre,,D,,,,None,0,No hospital KML record had the normalized facility name,33,
+Unmatched,Dr H D Gandhi Memorial Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,34,
+Unmatched,Dr Pathak Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,35,
+Unmatched,Dr Vora's Maternity And Gynaecological Hosp,,D,,,,None,0,No hospital KML record had the normalized facility name,36,
+Unmatched,Dr Vora's Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,37,
+Unmatched,Dr. N K Shah One Day Surgery Centre,,D,,,,None,0,No hospital KML record had the normalized facility name,38,
+Unmatched,Drushti Eye & Retina Centre,,D,,,,None,0,No hospital KML record had the normalized facility name,39,
+Unmatched,Fauziya Maternity & Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,40,
+Unmatched,Foresight Eye Centre,,D,,,,None,0,No hospital KML record had the normalized facility name,41,
+Unmatched,Healing Hands Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,42,
+Unmatched,Hospital For Women Care Maternity And Gynaec Hosp,,D,,,,None,0,No hospital KML record had the normalized facility name,43,
+Unmatched,Infiniti Eye Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,44,
+Unmatched,Inkus Ivf Centre,,D,,,,None,0,No hospital KML record had the normalized facility name,45,
+Unmatched,Joshi Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,46,
+Unmatched,Kamala Polyclinic & Nusing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,47,
+Unmatched,Mehta Clinic,,D,,,,None,0,No hospital KML record had the normalized facility name,48,
+Unmatched,Motiben B Dalvi Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,49,
+Unmatched,Narvekar Clinic,,D,,,,None,0,No hospital KML record had the normalized facility name,50,
+Unmatched,Nicholson Eye Clinic,,D,,,,None,0,No hospital KML record had the normalized facility name,51,
+Unmatched,Nisar Eye Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,52,
+Unmatched,Pai-Dhungat Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,53,
+Unmatched,Punjani Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,54,
+Unmatched,SP Nursing Home And Polyclinic,,D,,,,None,0,No hospital KML record had the normalized facility name,55,
+Unmatched,Sadhu-Kamal Eye Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,56,
+Unmatched,Shah Eye Clinic & Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,57,
+Unmatched,St Elizabeth's Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,58,
+Unmatched,Ruxmani Lying-In Hospital,,D,,,,None,0,No hospital KML record had the normalized facility name,59,
+Unmatched,VADT Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,60,
+Unmatched,Vasani Eye Clinic/Eyes Rvs,,D,,,,None,0,No hospital KML record had the normalized facility name,61,
+Unmatched,Vital Diagnostic Centre And Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,62,
+Unmatched,Yogeshwar Surgical Nursing Home,,D,,,,None,0,No hospital KML record had the normalized facility name,63,
+Unmatched,Fertility Clinic,,D,,,,None,0,No hospital KML record had the normalized facility name,64,
+Unmatched,Vascular Clinic,,D,,,,None,0,No hospital KML record had the normalized facility name,65,
+Unmatched,Kasturba Hospital,"Sane Guruji Marg, Arya Nagar, Chinchpokli",E,,,,None,0,No hospital KML record had the normalized facility name,66,
+Unmatched,BYL Nair Hospital,"Topiwala National Medical College, RTO Colony, Mumbai Central",E,,,,None,0,No hospital KML record had the normalized facility name,67,
+Unmatched,JJ Hospital,"J J Marg, Nagpada-Mumbai Central",E,,,,None,0,No hospital KML record had the normalized facility name,68,
+Unmatched,"Ambedkar Hospital (Central Railway Hospital), Byculla","Dr. Baba Saheb Ambedkar Road, Byculla East",E,,,,None,0,No hospital KML record had the normalized facility name,69,
+Unmatched,"Jagjivanram Hospital, Western Rly","Maratha Mandir Marg, RBI Staff Colony, Mumbai Central",E,,,,None,0,No hospital KML record had the normalized facility name,70,
+Unmatched,Prince Ali Khan Hospital,"Prince Ally Khan Hospital Rd, Tara Bagh, Mazgaon",E,,,,None,0,No hospital KML record had the normalized facility name,71,
+Unmatched,Masina Hospital,"Sant Savata Mali Marg, near Byculla, Mustafa Bazar, Byculla",E,,,,None,0,No hospital KML record had the normalized facility name,72,
+Unmatched,Kedar Hospital,"2nd Floor, Mazgaon Apartment, Mazgaon",E,,,,None,0,No hospital KML record had the normalized facility name,73,
+Unmatched,"Balaji Hospital, Byculla (E)","Balaji House, 3rd Cross Lane, Victoria Road, Byculla East",E,,,,None,0,No hospital KML record had the normalized facility name,74,
+Unmatched,Wockhardt Hospital,"Agripada, Mumbai Central",E,,,,None,0,No hospital KML record had the normalized facility name,75,
+Unmatched,"Lokmanya Tilak Hospital, Sion","Dr. Babasaheb Ambedkar Road, Sion (West)",F/N,,,,None,0,No hospital KML record had the normalized facility name,76,
+Unmatched,Dr Shilpa Abhyankar Nursing Home,"Hindu Colony, Dadar East",F/N,,,,None,0,No hospital KML record had the normalized facility name,77,
+Unmatched,Mata Laxmi Trust Hospital,"Tamil Sangh Hall, Sion East",F/N,,,,None,0,No hospital KML record had the normalized facility name,78,
+Unmatched,Mumbai Bunder Port Trust,"Nadkarni Park, Wadala",F/N,,,,None,0,No hospital KML record had the normalized facility name,79,
+Unmatched,King Edward Memorial (KEM) Hospital,"Acharya Donde Marg, Parel",F/S,,,,None,0,No hospital KML record had the normalized facility name,80,
+Unmatched,GTB Hospital,"Jerbai Wadia Marg, Sewri",F/S,,,,None,0,No hospital KML record had the normalized facility name,81,
+Unmatched,Tata Memorial Hospital,"Dr Ernest Borges Rd, Parel East",F/S,,,,None,0,No hospital KML record had the normalized facility name,82,
+Unmatched,Mahatma Gandhi Memorial Hospital,"Dr SS Rao Marg, Parel East",F/S,,,,None,0,No hospital KML record had the normalized facility name,83,
+Unmatched,Navroji Wadia Maternity Hospital,"Acharya Donde Marg, Parel East",F/S,,,,None,0,No hospital KML record had the normalized facility name,84,
+Unmatched,Bai Jerbai Wadia Hospital For Children,"Acharya Donde Marg, Parel",F/S,,,,None,0,No hospital KML record had the normalized facility name,85,
+Unmatched,Dr Gadre's Nursing & Maternity Hospital,"Govindji Keni Road, Dadar East",F/S,,,,None,0,No hospital KML record had the normalized facility name,86,
+Unmatched,Sobti Hospital,"Ambedkar Road, Matunga East",F/S,,,,None,0,No hospital KML record had the normalized facility name,87,
+Unmatched,Parel Hospital Pvt Ltd,"Jerbai Wadia Road, Parel",F/S,,,,None,0,No hospital KML record had the normalized facility name,88,
+Unmatched,"Global Hospital, Parel","Dr Ernest Borges Rd, opp. Shirodkar High School, Parel East",F/S,,,,None,0,No hospital KML record had the normalized facility name,89,
+Unmatched,Sewree Nursing Home,"Rafi Ahmed Kidwai Rd, Sewri West",F/S,,,,None,0,No hospital KML record had the normalized facility name,90,
+Unmatched,"Desai Memorial Hospital, Parel","Parmar Guruji Marg, Parel East",F/S,,,,None,0,No hospital KML record had the normalized facility name,91,
+Unmatched,"KB HB Charitable E N T Hospital, Parel","J Merwanji Street, Parel East,",F/S,,,,None,0,No hospital KML record had the normalized facility name,92,
+Unmatched,"Life Care Nursing Home, Sewree","Rafi Ahmed Kidwai Rd, Sewri West",F/S,,,,None,0,No hospital KML record had the normalized facility name,93,
+Unmatched,"Maru Hospital, Parel","Railway Chawl, Pare",F/S,,,,None,0,No hospital KML record had the normalized facility name,94,
+Unmatched,Aryan Hospital & ICU,"Kalachowki, Ambawadi",F/S,,,,None,0,No hospital KML record had the normalized facility name,95,
+Unmatched,"Ashvini Nursing & Maternity Home, Dadar (E)","Dadasaheb Phalke Road, Dadar East",F/S,,,,None,0,No hospital KML record had the normalized facility name,96,
+Unmatched,"Dr B K Nadkarni Memorial Maternity & Surgical Hospital, Parel","Doctor BA Road, Aai Mai Merwanji St, Parel East",F/S,,,,None,0,No hospital KML record had the normalized facility name,97,
+Unmatched,Sadguru Maternity & Nursing Home,"Dr Baba Saheb Ambedkar Rd, next to Chitra Cinema, Dadar East",F/S,,,,None,0,No hospital KML record had the normalized facility name,98,
+Unmatched,Dr. Shivdikar Hospital,"Tata Mill Chawl, Parel East",F/S,,,,None,0,No hospital KML record had the normalized facility name,99,
+Unmatched,Rakhumai Hospital,"Merwanji Road, Parel",F/S,,,,None,0,No hospital KML record had the normalized facility name,100,
+Unmatched,Dr. Shanbaug Children Hospital,"Merwanji Road, Parel",F/S,,,,None,0,No hospital KML record had the normalized facility name,101,
+Unmatched,Dr. Niranjn Unesh Joshi Nursing Home,Parel East,F/S,,,,None,0,No hospital KML record had the normalized facility name,102,
+Unmatched,Sprash Children Hospital,"Acharya Donde Marg, Parel",F/S,,,,None,0,No hospital KML record had the normalized facility name,103,
+Unmatched,Shushrusha Hospital,"Ranade Road, Dadar(W)",G/N,,,,None,0,No hospital KML record had the normalized facility name,104,
+Unmatched,Dhanvantari Hospital,"Shivaji Park, Dadar West",G/N,,,,None,0,No hospital KML record had the normalized facility name,105,
+Unmatched,Hinduja Hospital,"Near Shivaji Park, Mahim",G/N,,,,None,0,No hospital KML record had the normalized facility name,106,
+Unmatched,Raheja Hospital,"Raheja Rugnalaya Marg, Mahim",G/N,,,,None,0,No hospital KML record had the normalized facility name,107,
+Unmatched,Life Care Hospital,"Sion Bandra Link Road, Dharavi",G/N,,,,None,0,No hospital KML record had the normalized facility name,108,
+Unmatched,Shobhana Nursing Home,"A.S Gaya Marg, Mahim",G/N,,,,None,0,No hospital KML record had the normalized facility name,109,
+Unmatched,North Bombay Clinic,"Lady Jamshedji Rd, Mahim",G/N,,,,None,0,No hospital KML record had the normalized facility name,110,
+Unmatched,Dr Prabhu Eye Clinic and Nursing Home,"Joshi Vadi, Mahim West",G/N,,,,None,0,No hospital KML record had the normalized facility name,111,
+Unmatched,Citrus Nursing Home,"Sheshwadi, Dharavi",G/N,,,,None,0,No hospital KML record had the normalized facility name,112,
+Unmatched,Dr Gandhi's Nursing Home Pvt Ltd,"NM Kale Marg, Dadar",G/N,,,,None,0,No hospital KML record had the normalized facility name,113,
+Unmatched,Shree Nursing Home,"Pathare Prabhu Gokhale Road, Dadar West",G/N,,,,None,0,No hospital KML record had the normalized facility name,114,
+Unmatched,Aayush Hospital,"90 Feet Road, Dharavi",G/N,,,,None,0,No hospital KML record had the normalized facility name,115,
+Unmatched,Gupte Maternity Home,"Lt Dilip Gupte Marg, Mahim",G/N,,,,None,0,No hospital KML record had the normalized facility name,116,
+Unmatched,Dr J M Purandare Hopsital,"Dr Madhukar B Raut Marg, Dadar West",G/N,,,,None,0,No hospital KML record had the normalized facility name,117,
+Unmatched,Tilak Hospital,"B.D.D Chawl, N.M Joshi Marg, Worli",G/S,,,,None,0,No hospital KML record had the normalized facility name,118,
+Unmatched,ESIS Hospital,"BDD Chawl, Worli",G/S,,,,None,0,No hospital KML record had the normalized facility name,119,
+Unmatched,Poddar Hospital,"Dr. Annie Besant Road, Worli",G/S,,,,None,0,No hospital KML record had the normalized facility name,120,
+Unmatched,Siddhivinayak Health Care,"Khed Galli, Prabhadevi",G/S,,,,None,0,No hospital KML record had the normalized facility name,121,
+Unmatched,"Parekh Nursing Home, Century Bazar","Adarsh Nagar, Prabhadevi",G/S,,,,None,0,No hospital KML record had the normalized facility name,122,
+Unmatched,Sportsmed Mumbai Pvt Ltd,"Gokhale road, Parel West",G/S,,,,None,0,No hospital KML record had the normalized facility name,123,
+Unmatched,JC Diagnostic Centre,"Ganapatrao Kadam Marg, Worli Naka",G/S,,,,None,0,No hospital KML record had the normalized facility name,124,
+Unmatched,Asha Surgical & Maternity Home,Gyaneshwar Apartment New Prabhadevi Road,G/S,,,,None,0,No hospital KML record had the normalized facility name,125,
+Unmatched,Dr. Punamiya Hospital,"near Tilak Bhavan, Dadar West",G/S,,,,None,0,No hospital KML record had the normalized facility name,126,
+Unmatched,Priyank Nursing Home,"Sayani Rd, Prabhadevi",G/S,,,,None,0,No hospital KML record had the normalized facility name,127,
+Unmatched,Worli Hospital for Women,"Dr. Annie Besant Rd, Worli",G/S,,,,None,0,No hospital KML record had the normalized facility name,128,
+Unmatched,Nirmala Maternity & Surgical Hospital,"NM Joshi Marg, Subhash Nagar",G/S,,,,None,0,No hospital KML record had the normalized facility name,129,
+Unmatched,V N Desai Municipal Gen Hospital,"Rd Number 11, Golibar, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,130,
+Unmatched,Urban Health Centre,"60 Feet Road, Dharavi",H/E,,,,None,0,No hospital KML record had the normalized facility name,131,
+Unmatched,Asian Heart Institute & Research Centre,Bandra Kurla Complex,H/E,,,,None,0,No hospital KML record had the normalized facility name,132,
+Unmatched,Guru Nanak Hospital & Research Centre,"Gandhi Nagar, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,133,
+Unmatched,Shivam Nursing Hospital,"Hari Mandir Road, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,134,
+Unmatched,Shakuntala Chitra Nursing Home,"Kherwadi, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,135,
+Unmatched,Agarwal Children Hospital,"Gandhi Nagar, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,136,
+Unmatched,M S Niron Hospital Pvt Ltd,"Vakola, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,137,
+Unmatched,RK Hospital,"Near Railway Station Santacruz, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,138,
+Unmatched,Sona Hospital,"Vakola Bridge, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,139,
+Unmatched,Asha Pediatric Hospital,"Vidya Nagari, Kalina, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,140,
+Unmatched,Wellcare Hospital,"Kalina, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,141,
+Unmatched,Ashwin Maternity And Surgical Nursing Home,"Sen Nagar, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,142,
+Unmatched,Astha Surgical Clinic,"Sen Nagar, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,143,
+Unmatched,Dattatray Nursing Home,"Vakola, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,144,
+Unmatched,Deepak Sheth Nursing Home,"Sen Nagar, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,145,
+Unmatched,Durga Maternity Surgical Home,"Kolivery Village, Kalina",H/E,,,,None,0,No hospital KML record had the normalized facility name,146,
+Unmatched,Laxmi Surgical Clinic & Nursing Home,"Kherwadi, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,147,
+Unmatched,M.S.Pallavi Maternity and Mothercare Centre,"Khernagar, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,148,
+Unmatched,M.S.Saideep Nursing Home,Santacruz East,H/E,,,,None,0,No hospital KML record had the normalized facility name,149,
+Unmatched,Poojari Nursing Home,"Government Colony, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,150,
+Unmatched,Prashanti Medical Centre and Nursing Home,"Kalina, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,151,
+Unmatched,Prathamesh Maternity and Nursing Home,"Gandhi Nagar, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,152,
+Unmatched,Prerna Nursing Home,"Gomes co-op housing society, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,153,
+Unmatched,Pushpakunj Nursing Home,"Sen Nagar, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,154,
+Unmatched,Raut Maternity Home,"Kalina village, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,155,
+Unmatched,Sai Sanjeevani Hospital,"Shastri Colony, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,156,
+Unmatched,Shastri Nursing Home,"Shanti Nagar, Vakola, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,157,
+Unmatched,Sherekar Nursing Home,"Kalina, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,158,
+Unmatched,Siddhi Nursing Home,"Sahar Road, Andheri East",H/E,,,,None,0,No hospital KML record had the normalized facility name,159,
+Unmatched,Silver Coin Nursing Home,Vakola Pipeline Santacruz East,H/E,,,,None,0,No hospital KML record had the normalized facility name,160,
+Unmatched,Upadhyay Nursing Home,"Moiz Apartment, 12th Rd, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,161,
+Unmatched,Visual Eyez Clinic,"Kalina CHS, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,162,
+Unmatched,M/s. Samarth Eye Care And Laser Centre,"Vakola, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,163,
+Unmatched,Aastha Eye Care,"Old Anand Nagar, 4th Road, Santacruz East",H/E,,,,None,0,No hospital KML record had the normalized facility name,164,
+Unmatched,Tanaya Nursing Home,"Jagat Vidya Marg, Bandra East",H/E,,,,None,0,No hospital KML record had the normalized facility name,165,
+Unmatched,Sparsh Nursing Home,"7th Road, Khar, Golibar, Khar East",H/E,,,,None,0,No hospital KML record had the normalized facility name,166,
+Unmatched,K B Bhabha Hospital,"Water Field Road, Bandra (W)",H/W,K.B Bhabha Hospital,"R. K. Patkar Marg, Bandra(W),Mumbai-400050.",HW,None,65,Exact name only or insufficient address evidence,167,162
+Unmatched,Lilavati Hospital,"Bandra Reclamation Rd, Bandra West",H/W,,,,None,0,No hospital KML record had the normalized facility name,168,
+Unmatched,Holy Family Hospital,"Hill Road, Bandra West",H/W,,,,None,0,No hospital KML record had the normalized facility name,169,
+Unmatched,Agrawal Nursing Home,"Ann Ville, Bandra West",H/W,,,,None,0,No hospital KML record had the normalized facility name,170,
+Unmatched,Pali Nursing Home,"Manuel Gonsalves Rd, Bandra West",H/W,,,,None,0,No hospital KML record had the normalized facility name,171,
+Unmatched,GM Medical Centre,"S.V. Road, Khar (W)",H/W,,,,None,0,No hospital KML record had the normalized facility name,172,
+Unmatched,Mahavir Medical Research Centre,"Ahimsa Marg, Khar West",H/W,,,,None,0,No hospital KML record had the normalized facility name,173,
+Unmatched,Dr. Gupte Surgical Hospital Ltd,"S V Road, Khar West",H/W,,,,None,0,No hospital KML record had the normalized facility name,174,
+Unmatched,Shri Mangal Nursing Home,"Besant Rd, Santacruz West",H/W,,,,None,0,No hospital KML record had the normalized facility name,175,
+Unmatched,Shanti Nursing Home,"Santosh Nagar, Bandra West",H/W,,,,None,0,No hospital KML record had the normalized facility name,176,
+Unmatched,Surya Children's Nursing Home,"Swami Vivekananda Rd, Santacruz West",H/W,,,,None,0,No hospital KML record had the normalized facility name,177,
+Unmatched,Mahatma Gandhi Seva Mandir,"S.V. Road, Bandra West",H/W,,,,None,0,No hospital KML record had the normalized facility name,178,
+Unmatched,ESIS Hospital,"MIDC, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,179,
+Unmatched,HBT (Thackeray) Trauma Care,"Sai Siddhi complex, Jogeshwari East",K/E,,,,None,0,No hospital KML record had the normalized facility name,180,
+Unmatched,Seven Hills Hospital,"Marol, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,181,
+Unmatched,Rainbow Women's Hospital,"Chakala, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,182,
+Unmatched,Dhanwantri Kerala Ayurved,"Chakala, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,183,
+Unmatched,Sanghvi Hospital,Lokhandwala Complex,K/E,,,,None,0,No hospital KML record had the normalized facility name,184,
+Unmatched,Kiran Care & Cure Hospital,"JB Nagar, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,185,
+Unmatched,Holy Spirit Hospital,"Sher E Punjab Colony, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,186,
+Unmatched,Mangala Hospital,"Bamandaya pada, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,187,
+Unmatched,Sanjeevani Hospital,"Sahar Rd, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,188,
+Unmatched,Sir H N Reliance Hospital,"Raja Ram Mohan Roy Rd, Girgaon",K/E,,,,None,0,No hospital KML record had the normalized facility name,189,
+Unmatched,Sugun Hospital,"Marol, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,190,
+Unmatched,All Cure Super Speciality Hospital,"Station Road, Jogeshwari East",K/E,,,,None,0,No hospital KML record had the normalized facility name,191,
+Unmatched,Criticare Multi Speciality Hospital,"Teli Gali, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,192,
+Unmatched,Goel Hospital,"J B Nagar, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,193,
+Unmatched,Hashir Hospital,"Marol, Andheri East",K/E,,,,None,0,No hospital KML record had the normalized facility name,194,
+Unmatched,BSES Municipal Gen Hospital,"Lohana Colony, Andheri West",K/W,,,,None,0,No hospital KML record had the normalized facility name,195,
+Unmatched,Dr. R N Cooper Hospital,"JVPD Scheme, Juhu",K/W,,,,None,0,No hospital KML record had the normalized facility name,196,
+Unmatched,Sanghvi Hospital,"Lokhandwala Complex, Andheri West",K/W,,,,None,0,No hospital KML record had the normalized facility name,197,
+Unmatched,Cozy Clinic & Nursing Home,"Seven Bungalow, Andheri West",K/W,,,,None,0,No hospital KML record had the normalized facility name,198,
+Unmatched,Dr Bhabha Hospital,"Waterfield Road, Bandra West",L,,,,None,0,No hospital KML record had the normalized facility name,199,
+Unmatched,Arpan General Hospital,"Brahmanwadi, Kurla West",L,,,,None,0,No hospital KML record had the normalized facility name,200,
+Unmatched,Dr. Zikruallah Khan Habib Hospital,"Lal Bahadur Shastri Marg, Kurla West",L,,,,None,0,No hospital KML record had the normalized facility name,201,
+Unmatched,Neelam Nursing Home,"Lal Bahadur Shastri Marg, Kurla West",L,,,,None,0,No hospital KML record had the normalized facility name,202,
+Unmatched,Kohinoor Hospital,"Lal Bahadur Shastri Marg, Kurla West",L,,,,None,0,No hospital KML record had the normalized facility name,203,
+Unmatched,Aryan Hospital,"Nehru Nagar, Station Road, Kurla",L,,,,None,0,No hospital KML record had the normalized facility name,204,
+Unmatched,Disha Hospital,"Bhagwat Bhavan Building, Kurla West",L,,,,None,0,No hospital KML record had the normalized facility name,205,
+Unmatched,Paramount Nursing Home,"Andheri Kurla Road, Andheri East",L,,,,None,0,No hospital KML record had the normalized facility name,206,
+Unmatched,Shatabdi Hospital,"Govandi East, Chembur",M/E,,,,None,0,No hospital KML record had the normalized facility name,207,
+Unmatched,Maa Hospital,"Ramakrishna Chemburkar Marg, Chembur East",M/E,,,,None,0,No hospital KML record had the normalized facility name,208,
+Unmatched,Deonar Maternity Home,"Deonar Municipal Colony, Govandi East",M/E,Deonar Maternity Home,"R-4 building, Mhada Colony, Annabhau Sathe Nagar, Near Shivam, Mankhurd Mumbai – 73.",ME,None,50,Exact name only or insufficient address evidence,209,293
+Unmatched,RCF Hospital,"Aziz Baug, Chembur East",M/E,,,,None,0,No hospital KML record had the normalized facility name,210,
+Unmatched,Noor Hospital,"Shivaji Nagar, Market Road, Govandi West",M/E,,,,None,0,No hospital KML record had the normalized facility name,211,
+Unmatched,Nova Medical Centre,"Swastik Chamber,Chembur",M/E,,,,None,0,No hospital KML record had the normalized facility name,212,
+Unmatched,Jagannath Maternity & Nursing Home,"Baiganwadi, Govandi East",M/E,,,,None,0,No hospital KML record had the normalized facility name,213,
+Unmatched,Saibaba Nursing Home,Akurli Nagar,M/E,,,,None,0,No hospital KML record had the normalized facility name,214,
+Unmatched,Meenaz Hospital,"Shivaji Nagar, Govandi West",M/E,,,,None,0,No hospital KML record had the normalized facility name,215,
+Unmatched,Charu Nursing Home,"Azad Nagar, Chembur",M/E,,,,None,0,No hospital KML record had the normalized facility name,216,
+Unmatched,Sandhya Nursing Home,"Gulab Park Colony, Chembur",M/E,,,,None,0,No hospital KML record had the normalized facility name,217,
+Unmatched,Vikas Nursing Home,"Shivaji Nagar, Govandi West",M/E,,,,None,0,No hospital KML record had the normalized facility name,218,
+Unmatched,Dr. Das Hospital,"Chembur Gaothan, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,219,
+Unmatched,Inlaks General Hospital,"Indira Nagar, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,220,
+Unmatched,Sushrut Hospital & Research Centre,"Swastik Park, Chembur (East)",M/W,,,,None,0,No hospital KML record had the normalized facility name,221,
+Unmatched,Kher Hospital,"Chembur Gaothan, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,222,
+Unmatched,Mangal Anand Hospital,"Sion-Trombay Road, Chembur,",M/W,,,,None,0,No hospital KML record had the normalized facility name,223,
+Unmatched,Dr. Sanjay Kedare Hospital,"DK Sandu Marg, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,224,
+Unmatched,Ameeta Nursing Home,"Chembur Gaothan, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,225,
+Unmatched,Amarnath Children Hospital,"Sion - Trombay Rd, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,226,
+Unmatched,Ashirwad Hospital & Polyclinic,"Ghatla, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,227,
+Unmatched,Matoshree Ramabai Ambedkar Maternity Home,"Postal Colony, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,228,
+Unmatched,Disha Polyclinic & Nursing Home,"Opposite Bmc M Ward Office, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,229,
+Unmatched,Kolekar Hospital,"Ambedkar Garden, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,230,
+Unmatched,Lakshmi Maternity Home,"11th Rd, Sampoorna, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,231,
+Unmatched,"Manju Nursing Home, Sindhi Society","Sindhi Society, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,232,
+Unmatched,Markar Hospital,"Sanduwadi, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,233,
+Unmatched,Shree Hosptial,"Ambedkar Garden, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,234,
+Unmatched,Sunny Hospital,"Sunny Estate, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,235,
+Unmatched,Swastik Hospital,"Swastik Park, Chembur",M/W,,,,None,0,No hospital KML record had the normalized facility name,236,
+Unmatched,Sarvoday Hospital,"L B S Marg, Ghatkopar West",N,,,,None,0,No hospital KML record had the normalized facility name,239,
+Unmatched,Nulife Hospital,"Jivdaya Lane, Ghatkopar West",N,,,,None,0,No hospital KML record had the normalized facility name,240,
+Unmatched,Satyam Nursing Home,"L B S Marg, Ghatkopar West",N,,,,None,0,No hospital KML record had the normalized facility name,241,
+Unmatched,Parekh Hospital,"Khokani Lane, Ghatkopar East",N,,,,None,0,No hospital KML record had the normalized facility name,242,
+Unmatched,Pancholi Hospital,"Garodia Nagar, Ghatkopar East",N,,,,None,0,No hospital KML record had the normalized facility name,243,
+Unmatched,M W Desai Hospital,"Lower Govind Nagar, Malad East",P/N,,,,None,0,No hospital KML record had the normalized facility name,244,
+Unmatched,SK Patil Hospital,"Pushpa Park, Malad East",P/N,,,,None,0,No hospital KML record had the normalized facility name,245,
+Unmatched,Veena Nursing Home,"Poddar Rd, Malad East",P/N,,,,None,0,No hospital KML record had the normalized facility name,246,
+Unmatched,Raj Nursing Home,"Pushpa Park, Malad East",P/N,,,,None,0,No hospital KML record had the normalized facility name,247,
+Unmatched,Ever Shine Nursing Home,"New Link Road, Malad West",P/N,,,,None,0,No hospital KML record had the normalized facility name,248,
+Unmatched,"Siddharth Hospital, Goregaon (W)","Aarey Rd, Goregaon West",P/S,,,,None,0,No hospital KML record had the normalized facility name,249,
+Unmatched,Gokuldham Medical Centre,"Gokuldham Colony, Goregaon",P/S,,,,None,0,No hospital KML record had the normalized facility name,250,
+Unmatched,Vasudha Hospital,"Film City Road, Goregaon",P/S,,,,None,0,No hospital KML record had the normalized facility name,251,
+Unmatched,Vaidya Hospital,"Film City Road, Goregaon",P/S,,,,None,0,No hospital KML record had the normalized facility name,252,
+Unmatched,Life Line Medicare Hosp,"Gokuldham Medical Center, Goregaon East",P/S,,,,None,0,No hospital KML record had the normalized facility name,253,
+Unmatched,Matoshree Gomati Hospital,"Mahatma Gandhi Road, Goregaon West",P/S,,,,None,0,No hospital KML record had the normalized facility name,254,
+Unmatched,"Bhagwati Hospital, Borivali","Mandapeshwar, Borivali West",R/N,,,,None,0,No hospital KML record had the normalized facility name,255,
+Unmatched,Karuna Hospital,"LIC Colony Rd, Borivali West",R/N,,,,None,0,No hospital KML record had the normalized facility name,256,
+Unmatched,Mandapeshwar Hospital,"Near Sudhir Phadke Flyover, Borivali West",R/N,,,,None,0,No hospital KML record had the normalized facility name,257,
+Unmatched,Sanjeevani Hospital,"Near Ravindra Hotel, Dahisar",R/N,,,,None,0,No hospital KML record had the normalized facility name,258,
+Unmatched,Gandhi Nursing Home,"Mandpeshwar Road, Borivali West",R/N,,,,None,0,No hospital KML record had the normalized facility name,259,
+Unmatched,Silverline Hospital,"Mhatre Wadi, Dahisar West",R/N,,,,None,0,No hospital KML record had the normalized facility name,260,
+Unmatched,Dr Babasaheb Ambedkar Hospital (Shatabdi Hospital),"Parekh Nagar, Kandivali West,",R/S,,,,None,0,No hospital KML record had the normalized facility name,261,
+Unmatched,ESIS Hospital,Kandivali,R/S,,,,None,0,No hospital KML record had the normalized facility name,262,
+Unmatched,Mangalmurti Hospital,"Malwani Police Station Road, Malad West",R/S,,,,None,0,No hospital KML record had the normalized facility name,263,
+Unmatched,Sanchaiti,"Akurli Rd, Kandivali",R/S,,,,None,0,No hospital KML record had the normalized facility name,264,
+Unmatched,KCS Bansali Maternity Home,"Mhatre Wadi, Borivali West",R/C,,,,None,0,No hospital KML record had the normalized facility name,265,
+Unmatched,Charkop Maternity Home,"Charkop Gaon, Kandivali West",R/C,Charkop Maternity Home,"Charkop Mun. Mat. Home, Kandivali (West), Mumbai – 97",RC,None,65,Exact name only or insufficient address evidence,266,215
+Unmatched,Krantijyoti Savitribai Phule Maternity Home,"L.B.S, Maruti Mandir Road",R/C,,,,None,0,No hospital KML record had the normalized facility name,267,
+Unmatched,Dr. Ajmera Hospital,SV Road,R/C,,,,None,0,No hospital KML record had the normalized facility name,268,
+Unmatched,Dr. Patel Nursing Home,"Mhatre Wadi, Borivali West",R/C,,,,None,0,No hospital KML record had the normalized facility name,269,
+Unmatched,Aanand Nursing Home,"Near Sona Theater, Borivali",R/C,,,,None,0,No hospital KML record had the normalized facility name,270,
+Unmatched,Purnima Hospital,"Daulat Nagar, Borivali",R/C,,,,None,0,No hospital KML record had the normalized facility name,271,
+Unmatched,Mata Balak Maternity Home,"Siddharth Nagar, Kandivali",R/C,,,,None,0,No hospital KML record had the normalized facility name,272,
+Unmatched,Savitribai Phule Maternity Home,"Maruti Mandir Rd, Bhandup",S,,,,None,0,No hospital KML record had the normalized facility name,273,
+Unmatched,Ambedkar Maternity Home,"Tagore Nagar, Vikhroli",S,,,,None,0,No hospital KML record had the normalized facility name,274,
+Unmatched,Jyotiba Phule General Hospital,"Kannamwar Nagar II, Vikhroli",S,,,,None,0,No hospital KML record had the normalized facility name,275,
+Unmatched,L.B.S Maternity Home,"Dina Bama Estate, Bhandup",S,,,,None,0,No hospital KML record had the normalized facility name,276,
+Unmatched,Fortis Hospital,"Nahur West, Industrial Area, Bhandup West",S,,,,None,0,No hospital KML record had the normalized facility name,277,
+Unmatched,Madhu Polyclinic and Nursing Home,"Sarvodaya Nagar, Bhandup West",S,,,,None,0,No hospital KML record had the normalized facility name,278,
+Unmatched,Central Health Home Hospital,"Dreams Building, Bhandup",S,,,,None,0,No hospital KML record had the normalized facility name,279,
+Unmatched,Dr. Malwankar Romeen Nursing Home,"Gamdevi Road, Bhandup West",S,,,,None,0,No hospital KML record had the normalized facility name,280,
+Unmatched,Gaurav Maternity and Surgical Hospital,"Jaydev Singh Nagar, Bhandup West",S,,,,None,0,No hospital KML record had the normalized facility name,281,
+Unmatched,Dr Badwaik Hospital,"Bhandup Village Rd, Nahur West",S,,,,None,0,No hospital KML record had the normalized facility name,282,
+Unmatched,Powai Polyclinic and Hospital,"Near South Indian Bank, Powai",S,,,,None,0,No hospital KML record had the normalized facility name,283,
+Unmatched,Agarwal Municipal General Hospital,Panch Rasta-Mulund West,T,,,,None,0,No hospital KML record had the normalized facility name,284,
+Unmatched,Veer Savarkar Hospital,"Hanuman Chowk, Mulund East",T,,,,None,0,No hospital KML record had the normalized facility name,285,
+Unmatched,ESIS Hospital,Mulund,T,,,,None,0,No hospital KML record had the normalized facility name,286,
+Unmatched,Heera Monghi Hospital,"Near Kalidas Natya Gruh, Mulund West,",T,,,,None,0,No hospital KML record had the normalized facility name,287,
+Unmatched,Dhanvantari Hospital,"Siddharth Nagar, Mulund West",T,,,,None,0,No hospital KML record had the normalized facility name,288,
+Unmatched,Sushrusha Hospital,"Shreenat Plaza L.T Road, Mulund East",T,,,,None,0,No hospital KML record had the normalized facility name,289,
+Unmatched,,,,Grant Med.College & J.J. Hospital,"J.J.Marg Nagpada,Near Sandhurst Road station Mumbai-400008",E,None,0,No complementary CSV hospital record matched,,22
+Unmatched,,,,NAIR HOSPITAL DENTAL COLLEGE,"Dr. Anandrao L. Nair Road, Mumbai Central, Mumbai – 400 008",E,None,0,No complementary CSV hospital record matched,,36
+Unmatched,,,,B. Y. L. NAIR CHARITABLE HOSPITAL AND T. N. MEDICAL COLLEGE,"Dr. Anandrao L. Nair Road, Mumbai Central, Mumbai – 400 008.",E,None,0,No complementary CSV hospital record matched,,50
+Unmatched,,,,Seth G.S.Medical college &KEM Hospital,"Acharya Donde Road,Parel,Mumbai-400012.",FS,None,0,No complementary CSV hospital record matched,,64
+Unmatched,,,,LOKMANYA TILAK MUNICIPAL GENERAL HOSPITAL AND MEDICAL COLLEGE,"Laxmibai Kelkar Road,Sion,Mumbai-400022.",FN,None,0,No complementary CSV hospital record matched,,78
+Unmatched,,,,Hinduhrudaysamrat Balasaheb Thackeray Med.College & Dr.R.N Cooper Hospital,"JVPD Sceme,Gulmohor Road,Juhu,Vile Paele()W,Mumbai-400056",KW,None,0,No complementary CSV hospital record matched,,92
+Unmatched,,,,St George Hospital,"St.Georges Road,C.S.T.,Mumbai-400001",A,None,0,No complementary CSV hospital record matched,,106
+Unmatched,,,,G.T.Hospital,"L.T.Road,Dhobi Talao,Near Crowford Market,Mumbai-400001.",A,None,0,No complementary CSV hospital record matched,,134
+Unmatched,,,,V.N Desai Hospital,"Golibar Road,Santacrus (E),Mumbai-400055",HE,None,0,No complementary CSV hospital record matched,,148
+Unmatched,,,,K.B Bhabha Hospital,"R. K. Patkar Marg, Bandra(W),Mumbai-400050.",HW,None,0,No complementary CSV hospital record matched,,162
+Unmatched,,,,Siddharth Municipal General Hospital,"Shrirang Shabde Road, Opp.Motilala Nagar Post Office,Goregaon (W),Mumbai-400053",PS,None,0,No complementary CSV hospital record matched,,176
+Unmatched,,,,MW Desai Mun.Gen.Hospital,"Govind Nagar ,HB..P. Road,Malad (East),Mumbai-400097",PN,None,0,No complementary CSV hospital record matched,,190
+Unmatched,,,,S.K.Patil Mun.Gen.Hospital,"Daftari Road,Malad (E),Mumbai-400097.",PN,None,0,No complementary CSV hospital record matched,,204
+Unmatched,,,,Hinduhridaysamrat Balasaheb Thackeray Trauma Care Hospital,"Jogeshwari(E),Mumbai-400060.",KE,None,0,No complementary CSV hospital record matched,,218
+Unmatched,,,,Bharat ratna Babasaheb Ambedkar Hospital,"S.V.Road Opp.Police Station, Kandivli (W),Mumbai-400067.",RS,None,0,No complementary CSV hospital record matched,,232
+Unmatched,,,,Harilal Bhagwati Mun.Gen.Hosp,"S.V.Patel Road,Borivali,Mumbau-400068.",RN,None,0,No complementary CSV hospital record matched,,246
+Unmatched,,,,Kasturba Cross Road Hospital,"Kasturba Cross Road No.2,Borivali (W),Mumbai-400066.",RC,None,0,No complementary CSV hospital record matched,,260
+Unmatched,,,,Kurla Bhabha Hospital,"Belgrami Road, Kurla (West), Mumbai - 400 070.",L,None,0,No complementary CSV hospital record matched,,274
+Unmatched,,,,MAA Mun.Gen.Hospital,"Postal Colony Road,Chembur,Mumbai-400071",MW,None,0,No complementary CSV hospital record matched,,288
+Unmatched,,,,Pt. MMM Centenery Hospital,"Waman Tukaram Patil Marg,Govandi (E),Mumbai-400088.",ME,None,0,No complementary CSV hospital record matched,,302
+Unmatched,,,,KMJ Phule Mun.Gen.Hospital,"Kannamwar Nagar-2,Vikhroli(E),Mumbai-400083.",S,None,0,No complementary CSV hospital record matched,,330
+Unmatched,,,,Sant Muktabai Hospital,"Barvenagar,Bhatwadi,Ghatkopar (W),Mumbai-400084",N,None,0,No complementary CSV hospital record matched,,344
+Unmatched,,,,SVD Savarkar Hospital,"Mahatma Phule Road,Opp.C.D.Deshmukh Road Mulund(East).Mumbai-400081",T,None,0,No complementary CSV hospital record matched,,358
+Unmatched,,,,M.T.Agarwal Mun.Gen.Hospital,"Near T Ward office,Mulund(W),Mumbai-400080.",T,None,0,No complementary CSV hospital record matched,,372
+Unmatched,,,,Seth A.J.B.Municipal ENT Hospital,"NearSiddarth College,Maharshi Dadhichi Marg,Fort,Mumbai-400001",A,None,0,No complementary CSV hospital record matched,,386
+Unmatched,,,,Municipal Eye Hospital,"Maulana Shaukat Ali Marg,,Opp.Durga Devi Udyan,Mumbai-400008",E,None,0,No complementary CSV hospital record matched,,400
+Unmatched,,,,Kasturba Hospital (For Infectiou Diseases),"Opp.Central Jail,Sane Guruji Marg (Arthur Road),Mumbai-400011",E,None,0,No complementary CSV hospital record matched,,414
+Unmatched,,,,Group Of T.B.Hospital,"Jerbai Wadia Road,Sewri,Mumbai-400015",FS,None,0,No complementary CSV hospital record matched,,428
+Unmatched,,,,Acworth Leprosy Hospital,"Major Parmeswaran Marg,Wadala,Mumbai-400031",FN,None,0,No complementary CSV hospital record matched,,442
+Unmatched,,,,Colaba Dispensary,1st Floor MCGM Bldg Lala Nigam Rd Mum-5,A,None,0,No complementary CSV hospital record matched,,23
+Unmatched,,,,Saboo Sidique Rd. Dispensary (Paltan Road),Rota Printing Press 2nd floor Camac Bridge Masjid -1,A,None,0,No complementary CSV hospital record matched,,37
+Unmatched,,,,Maruti Lane Dispensary,"Near Handloom House Maruti Lane , Fort",A,None,0,No complementary CSV hospital record matched,,51
+Unmatched,,,,Head Office Dispensary,"Municipal Head Office 2nd Floor ,CST",A,None,0,No complementary CSV hospital record matched,,65
+Unmatched,,,,Head Office Ayurvedic,Municipal Head Office 2nd Floor Annex Bldg Mumbai -1,A,None,0,No complementary CSV hospital record matched,,79
+Unmatched,,,,S B S Road. Dispensary,"303 Chowksi Mension 1st floor SBS Rd Fort, Mumbai -1",A,None,0,No complementary CSV hospital record matched,,93
+Unmatched,,,,SVP Road Dispensary,"259'SVP rd Disp, Municipal Urdu school,SVP rd Mumbai-09",B,None,0,No complementary CSV hospital record matched,,107
+Unmatched,,,,Walphakdi Dispensary,"BMC block A ground floor Mavji Rathod rd,Noorbaugh Mumbai-9",B,None,0,No complementary CSV hospital record matched,,121
+Unmatched,,,,Jail Road Dispensary,"44,jail rd disp,20 kolsa mohalla ground floor pydhunie Mumbai-3",B,None,0,No complementary CSV hospital record matched,,135
+Unmatched,,,,Jail Road Unanai Dispensary,"C/O 259'SVP rd Disp, Municipal Urdu school,SVP rd Mumbai-09",B,None,0,No complementary CSV hospital record matched,,149
+Unmatched,,,,Kolsa Mohalla Unani Dispensary,"C/O 44, jail rd disp,20 kolsa mohalla,1st floor pydhunie Mumbai-3",B,None,0,No complementary CSV hospital record matched,,163
+Unmatched,,,,Ghoghari Mohalla Dispensary,47 Ghoghari Mohalla Mumbai 400003,C,None,0,No complementary CSV hospital record matched,,177
+Unmatched,,,,Panjrapole Dispensary,Panjarapol BMC Dispensary 1st Panjarapol Lane near C.P. Fank Mumbai 400004.,C,None,0,No complementary CSV hospital record matched,,191
+Unmatched,,,,Thakurdwar Dispensary,Babasaheb Jaykar Marg Ground Floor Thakurdwar Dispensary,C,None,0,No complementary CSV hospital record matched,,205
+Unmatched,,,,Chandanwadi Dispensary,Chandanwadi Mun.Corporation Desp C Ward S.P Marg Chandanwadi Chirabazar Mumbai,C,None,0,No complementary CSV hospital record matched,,219
+Unmatched,,,,Duncan Road Dispensary,2nd Duncan Road 2nd Cross Lane,C,None,0,No complementary CSV hospital record matched,,233
+Unmatched,,,,Nana Chowk Dispensary,"JSS Municipal School,Ground Floor,Near Frare bridge,Grant road(W),Mumbai 400007",D,None,0,No complementary CSV hospital record matched,,247
+Unmatched,,,,Bane Compound Dispensary(Tulshiwadi),"Bane Compound,Sane Guruji marg, Tardeo mumbai-34",D,None,0,No complementary CSV hospital record matched,,261
+Unmatched,,,,R. S. Nimkar Disp,"R S Nimkar Marg,Near Pratiksha Tower,Grant Road (E),Mumbai-400008",D,None,0,No complementary CSV hospital record matched,,275
+Unmatched,,,,R. R.R. Marg Dispensary,"303 RRR Marg mun.dispensary,rrr marg, charni road(E), Mumbai-04",D,None,0,No complementary CSV hospital record matched,,289
+Unmatched,,,,Tardeo Flat Dispensary,"B-1 Tower,Dr.Babasaheb Ambedkar nagar,Mahalaxmi,Mumbai-400034",D,None,0,No complementary CSV hospital record matched,,303
+Unmatched,,,,Banganga Dispensary,"Banganga kawale math Municipal school,Walkeshwar,Mumbai 400006",D,None,0,No complementary CSV hospital record matched,,317
+Unmatched,,,,N.M. Joshi Dispensary,"N.M. Joshi Marg,Opp Byculla railway station Mumbai- 11",E,None,0,No complementary CSV hospital record matched,,331
+Unmatched,,,,R.J. Compound Dispensary,"Keshavrao Khade Marg ,Satrasta,Byculla Mumbai-11",E,None,0,No complementary CSV hospital record matched,,345
+Unmatched,,,,Souter Street Dispensary,"Meghraj Sethi Marg,opp Zula maidan Byculla Mumbai- 08",E,None,0,No complementary CSV hospital record matched,,359
+Unmatched,,,,Huzaria Street Dispensary,"Huzeria Street ,Nagpada ,Mumbai- 10",E,None,0,No complementary CSV hospital record matched,,373
+Unmatched,,,,Tadwadi Tank Dispensary,"Residency Tower,1st Floor,old Nesbit Road,dockyard Road Mumbai-10",E,None,0,No complementary CSV hospital record matched,,387
+Unmatched,,,,Tank Square Garden Dispensary,"Behind Mazgoan post Office,Mascerhance Road, Mazgoan,Mumbai- 10",E,None,0,No complementary CSV hospital record matched,,401
+Unmatched,,,,D P Wadi Dispensary,"Kapreshwar Krupa,Chs.Umesh Salunkhe Marg Mumbai- 33",E,None,0,No complementary CSV hospital record matched,,415
+Unmatched,,,,E S Patanwala Dispensary,"E.S. Patanwala Marg,Maratha Compound,Byculla Mumbai- 27",E,None,0,No complementary CSV hospital record matched,,429
+Unmatched,,,,Motishah Lane Dispensary,"Near B.I.T. chwal, Love Lane,Mumbai- 10",E,None,0,No complementary CSV hospital record matched,,443
+Unmatched,,,,Gaurabai Dispensary,Ozone Building Nagpada Mumbai .,E,None,0,No complementary CSV hospital record matched,,457
+Unmatched,,,,Siddharth Nagar Dispensary,"siddharth Nagar Porta Cabin, Kamathipura Mumbai- 8",E,None,0,No complementary CSV hospital record matched,,471
+Unmatched,,,,Nawab Tank Dispensary,"Porta Cabin, Chimanaji Ranoji Street, Dockyard East Mumbai- 10",E,None,0,No complementary CSV hospital record matched,,485
+Unmatched,,,,Hakim Ajmal Khan Unani (Souter Street) Dispensary,"Meghraj Sethi Marg,opp Zula maidan Byculla Mumbai- 08",E,None,0,No complementary CSV hospital record matched,,499
+Unmatched,,,,F/S Parel Dispensary,"Room no.12,F/South ward offiice Bldg.Parel,Mumbai-12",FS,None,0,No complementary CSV hospital record matched,,513
+Unmatched,,,,Gautam Ngr. Dispensary,"Dadasaheb Phalkr Road,Dadar(E),Mumbai-14",FS,None,0,No complementary CSV hospital record matched,,527
+Unmatched,,,,Naigaon Dispensary,"S.S.Wagh Marg,Naigaon Mumbai-14",FS,None,0,No complementary CSV hospital record matched,,541
+Unmatched,,,,Kidwai Nagar Dispensary,"Rafiahmad Kidwai Road,Near Hari Masjid,Kidwainagar Wadal.Mumbai-31",FS,None,0,No complementary CSV hospital record matched,,555
+Unmatched,,,,Sewree Cross Road Dispensary,"Opp.Old Post Office,Sewree Cross Rd.Disp.,Sewree Mumbai-15",FS,None,0,No complementary CSV hospital record matched,,569
+Unmatched,,,,A.D. Marg Dispensary (private Property),"Mulraj Bhavan,A.D.Marg,Sewree-15",FS,None,0,No complementary CSV hospital record matched,,583
+Unmatched,,,,Ambewadi Dispensary,"G.D.Ambekar Marg,Near Pooja Hotel ,Kalachowy,Mumbai-33",FS,None,0,No complementary CSV hospital record matched,,597
+Unmatched,,,,Abhuday Nagar Dispensary,"Bldg.no.12,Near N.M.K.School,Cottn Green ,Kalachowky",FS,None,0,No complementary CSV hospital record matched,,611
+Unmatched,,,,Triveni Sadan Dispensary,"Bldg.no.2,MahadevPalav Marg,Currey Road,Mumbai-12",FS,None,0,No complementary CSV hospital record matched,,625
+Unmatched,,,,L.B.S. Market Dispensary,"LBS Municipal Market Dispensary Bld, 1st Floor L.N Road Beside Matunga Central Railway Station(E),Mumbai-19",FN,None,0,No complementary CSV hospital record matched,,639
+Unmatched,,,,Wadala Dispensary,Madona Building Ground Floor Nathalal Parekh Marg Wadala 400031,FN,None,0,No complementary CSV hospital record matched,,653
+Unmatched,,,,Korba Mithagar Dispensary,"Korba Mithagar Dipensary,Barkat Ali Naka, OPP Wadala Police Station,Near Municipal Marathi School",FN,None,0,No complementary CSV hospital record matched,,667
+Unmatched,,,,Pratiksha Nagar Transit Camp Dispensary,"Pratiksha Nagar Municipal Dispensary, Room No 3,4,5, & 6, Ground Floor,Mhada Building no T-1, Behind Transit Camp Post Office, Sion -22",FN,None,0,No complementary CSV hospital record matched,,681
+Unmatched,,,,New Transit Camp Dispensary,"C S NO.404/6, PLOT NO.104, OPP.NEW SIES COLLEGE, ROAD NO.29, SION EAST , MUMBAI 22.",FN,None,0,No complementary CSV hospital record matched,,695
+Unmatched,,,,Antop Hill Dispensary,"Oppo Antop Hill Bus Depot,Shaikh Mistri Dargah, Road Antop Hill Mumbai 400037",FN,None,0,No complementary CSV hospital record matched,,709
+Unmatched,,,,Rawli Camp Dispensary,"Raoli Camp MH UPHC, Sardar Nagar-4, Sion Koliwada, Mumbai-37",FN,None,0,No complementary CSV hospital record matched,,723
+Unmatched,,,,Worli Koliwada Dispensary,Ground floor near worli bus depot near police chowki Mumbai-25,GS,None,0,No complementary CSV hospital record matched,,737
+Unmatched,,,,Jijamata Nagar Dispensary,dispensary in container opp four season hospital Dr E Moses Road worli Mumbai-18,GS,None,0,No complementary CSV hospital record matched,,751
+Unmatched,,,,S.B. Marg Dispensary,opp one India bull center BMC building Ground floor near shikshak bhavan Elephiston Mumbai -13,GS,None,0,No complementary CSV hospital record matched,,765
+Unmatched,,,,Ferguson Road Dispensary,160-A Hasan building ground floor N M Joshi marg lower parel Mumbai-13,GS,None,0,No complementary CSV hospital record matched,,779
+Unmatched,,,,Maharashtra High School Compound Dispensary,Municipal dispensary ground floor N M Joshi marg Mumbai -13,GS,None,0,No complementary CSV hospital record matched,,793
+Unmatched,,,,Beggars Home Dispensary,Dr King’s George V memorial bld Dr E Moses road near famous studio Mahalaxmi Mumbai -11,GS,None,0,No complementary CSV hospital record matched,,807
+Unmatched,,,,Prabhadevi Dispensary,Paricharika niwas building ground floor old prabhadevi road opp Giayaman house Mumbai -13,GS,None,0,No complementary CSV hospital record matched,,821
+Unmatched,,,,Welfare center Dispensary,Ground floor shivalya building Ganapat rao kadam marg Mumbai -13,GS,None,0,No complementary CSV hospital record matched,,835
+Unmatched,,,,Sasmira Marg Dispensary,Ground floor sasmira marg behinsd worli labour camp Mumbai -25,GS,None,0,No complementary CSV hospital record matched,,849
+Unmatched,,,,BDD Chawl Dispensary,Building no 45 ground floor N M Joshi marg opp jambori Maidan worli,GS,None,0,No complementary CSV hospital record matched,,863
+Unmatched,,,,Currey Road Dispensary,S B Pawar marg near Municipal Gardan Low leval north Mumbai -13,GS,None,0,No complementary CSV hospital record matched,,877
+Unmatched,,,,Zandu Ayurvedic Dispensary,opp one India bull center BMC building Ground floor near shikshak bhavan Elephiston Mumbai -13,GS,None,0,No complementary CSV hospital record matched,,891
+Unmatched,,,,Prabhadevi Avurvedic Dispensary,Dnyaneshwar apartment Ground floor veer savarkar marg Mumbai -25,GS,None,0,No complementary CSV hospital record matched,,905
+Unmatched,,,,Bai Gulbai Dispensary,"St. Anthony Building, Groung floor ,Bhavani shankar road ,dadar west-28",GN,None,0,No complementary CSV hospital record matched,,919
+Unmatched,,,,Shree Cinema Dispensary,"Welfare Center Building, Dilip Gupte,Road mahim-16",GN,None,0,No complementary CSV hospital record matched,,933
+Unmatched,,,,Welkarwadi Dispensary,Welkarwadi L.J.2nd Road BMC Building BMC Ground Floor Building no.4,GN,None,0,No complementary CSV hospital record matched,,947
+Unmatched,,,,Shahu Nagar Dispensary,"Building E-14,Ground Floor shahunagar BMC Building Mahim -17",GN,None,0,No complementary CSV hospital record matched,,961
+Unmatched,,,,Matunga Labour Camp Dispensary,"Matunga labour camp,in front of tata power,Dharavi",GN,None,0,No complementary CSV hospital record matched,,975
+Unmatched,,,,Pilla Bunglow Dispensary,Pilla Bunglow Mumcipal Dispensary sant Rohidas Road Dharravi-17,GN,None,0,No complementary CSV hospital record matched,,989
+Unmatched,,,,Dharavi Main Road Dispensary,Dharavi Main road muncipal Dispensary,GN,None,0,No complementary CSV hospital record matched,,1003
+Unmatched,,,,Transit Camp Dispensary,"Transit camp dispensary,60ft road, Dharavi",GN,None,0,No complementary CSV hospital record matched,,1017
+Unmatched,,,,Kumbharwada Dispensary,Ground Floor Rajiv Gandhi SRA Building 90 feet road kumbharwada dharavi- 17,GN,None,0,No complementary CSV hospital record matched,,1031
+Unmatched,,,,Prabhat Colony Dispensary,,HE,None,0,No complementary CSV hospital record matched,,1045
+Unmatched,,,,Kolekalyan Dispensary,"Shantinagar industrial estate, Near Hayat Hotel , Santacruz East Mumbai – 55.",HE,None,0,No complementary CSV hospital record matched,,1059
+Unmatched,,,,Swami Vivekanand Nagar Dispensary,"Datta Mandir Road,Vakola,Santacruz-East",HE,None,0,No complementary CSV hospital record matched,,1073
+Unmatched,,,,Kalina Dispensary,"Near Kalina Market, kalina kurla road,kalina,Santacruz east",HE,None,0,No complementary CSV hospital record matched,,1087
+Unmatched,,,,Bharat Nagar Dispensary,"Windsor House, MCGM Library , Santacruz East",HE,None,0,No complementary CSV hospital record matched,,1101
+Unmatched,,,,Kherwadi Dispensary,"kherwadi Dispensary,Kherwadi, bandra 51",HE,None,0,No complementary CSV hospital record matched,,1115
+Unmatched,,,,Jawahar Nagar Dispensary,"Jawahar Nagar Dispensary,Golibar Road, Khar east",HE,None,0,No complementary CSV hospital record matched,,1129
+Unmatched,,,,Gurunanak Dispensary,"Bandra Station, Near Bandra Dharmshala Road, Bandra West, Mumbai",HW,None,0,No complementary CSV hospital record matched,,1143
+Unmatched,,,,Ambedkar Dispensary,"Dr. Ambedkar Road, Khar West",HW,None,0,No complementary CSV hospital record matched,,1157
+Unmatched,,,,Shastri Nagar Dispensary,"shastri nagar disp. Near shiv sena shakha, shastri nagar , Santakruz west",HW,None,0,No complementary CSV hospital record matched,,1171
+Unmatched,,,,Khar Danda Dispensary,"Khar Danda Chavari galli, Khar west",HW,None,0,No complementary CSV hospital record matched,,1185
+Unmatched,,,,Old Khar Dispensary,"Khar TB Clinic, S. V. Rd, Khar West",HW,None,0,No complementary CSV hospital record matched,,1199
+Unmatched,,,,Sambhaji Nagar Dispensary,"Sahar Road, Opp. Nagar Soc., Andheri (E) 400069",KE,None,0,No complementary CSV hospital record matched,,1213
+Unmatched,,,,Gundavli Dispensary,"Ground Floor,MCGM K/E Ward office,Gundavli,gaothan, Azad Road, Andheri (E) 400069",KE,None,0,No complementary CSV hospital record matched,,1227
+Unmatched,,,,Paranjape Dispensary,"Nehru Road, BMC Bldg., 1st Floor, Nehru Road, Vile Parle, Mumbai-400057",KE,None,0,No complementary CSV hospital record matched,,1241
+Unmatched,,,,Koldongari Dispensary,"Sahar Road, Opp. Garware Chowk, Koldongri, Andheri (E), 400069",KE,None,0,No complementary CSV hospital record matched,,1255
+Unmatched,,,,Natwar Nagar Dispensary,"Road No.05,Shiljeet Apt., Natwar Nagar, Jogeshwari (E) 400060",KE,None,0,No complementary CSV hospital record matched,,1269
+Unmatched,,,,Marol Dispensary,"Near fish Market, Opp. Saifee Park, Church Road, Marol, Andheri (E) 400059",KE,None,0,No complementary CSV hospital record matched,,1283
+Unmatched,,,,Caves Road Dispensary,"Squartters Colony, Maternity home, Sanjay Gandhi Nagar, Jogeshwari (E), 400060",KE,None,0,No complementary CSV hospital record matched,,1297
+Unmatched,,,,Sundar Nagar Dispensary,"Mahakali Caves Road, Andheri (E), 400093",KE,None,0,No complementary CSV hospital record matched,,1311
+Unmatched,,,,Hari Nagar Dispensary,"Shankarwadi, Pump House, Jogeshwari (E), 400093",KE,None,0,No complementary CSV hospital record matched,,1325
+Unmatched,,,,Sambhaji Nagar Ayurvedic Dispensary,"Shahaji Raje Road, Vile Parle(E), 400057",KE,None,0,No complementary CSV hospital record matched,,1339
+Unmatched,,,,Mangala Municipal Nursing Home Dispensary,"Baman Daya Pada, Miletary Road, Andheri (E),400059",KE,None,0,No complementary CSV hospital record matched,,1353
+Unmatched,,,,N.J.Wadia Dispensary,"GAZDHAAR HALL, S.V ROAD, NEAR ANDHERI WEST RAILWAY STATION, ANDHERI WEST , MUMBAI-400058",KW,None,0,No complementary CSV hospital record matched,,1367
+Unmatched,,,,Oshiwara Dispensary,"Link Plaza,in front of lashkria tower aadarsh nagar behram baugh jogeshwari west",KW,None,0,No complementary CSV hospital record matched,,1381
+Unmatched,,,,Parle Market Dispensary,Amasaheb vartak bmc market compound sarojini road parla west mumbai 400056,KW,None,0,No complementary CSV hospital record matched,,1395
+Unmatched,,,,Versova Dispensary,"yari road, near muncipal school, Andheri west Mumbai 61.",KW,None,0,No complementary CSV hospital record matched,,1409
+Unmatched,,,,Juhu Jalan Dispensary,"N S Rd Number 13, Chand Society, MHADA Colony, Juhu, Mumbai, Maharashtra 400049",KW,None,0,No complementary CSV hospital record matched,,1423
+Unmatched,,,,Banana Leaf Dispensary,Juhu versova link road andheri west mumbai 400053,KW,None,0,No complementary CSV hospital record matched,,1437
+Unmatched,,,,Millat Nagar Dispensary,"Millat nagar Muncipal Dispensary ,lokhandwala back road, near yamuna nagar, Andheri (west),",KW,None,0,No complementary CSV hospital record matched,,1451
+Unmatched,,,,Topiwala Dispensary,"Topiwala Maternity home, opp lords College, station Rd, Goregaon West",PS,None,0,No complementary CSV hospital record matched,,1465
+Unmatched,,,,Chincholi Squatter's Dispensary,"Chincholi Fatak, Goregoan East",PS,None,0,No complementary CSV hospital record matched,,1479
+Unmatched,,,,Sunder Nagar Dispensary,"BMC Bldg, Pawan Baug,Nr,saraf College, Malad west",PS,None,0,No complementary CSV hospital record matched,,1493
+Unmatched,,,,Choksy Dispensary,"Marve Rd., In front of Nutan High School, Malad (W)",PN,None,0,No complementary CSV hospital record matched,,1507
+Unmatched,,,,Nemani Dispensary,"Nr. Nemani High School, Nr. New Era Cinema. Opp. Petrol Pump, Malad (W)",PN,None,0,No complementary CSV hospital record matched,,1521
+Unmatched,,,,Malvani Dispensary,"Malvani gate no.6, OPP. Holy Angel School, Malvani, Malad W",PN,None,0,No complementary CSV hospital record matched,,1535
+Unmatched,,,,Rathodi Dispensary,"Bali Residency Bldg., 1st Flr., Rathodi Bus Stop, behind Petrol Pump, Malad W",PN,None,0,No complementary CSV hospital record matched,,1549
+Unmatched,,,,Goshala Dispensary,"Nr. Diamond Mkt., Goshala Rd., Malad E",PN,None,0,No complementary CSV hospital record matched,,1563
+Unmatched,,,,Kurar Village Dispensary,"Siddique Comp., Nr. Ramesh Hotel, Daptari Rd., Kurar Village, Malad E",PN,None,0,No complementary CSV hospital record matched,,1577
+Unmatched,,,,Pathanwadi Dispensary,"Pathanwadi. Mun. Disp., Triveni Ngr., Nr. Suvidha Hsp., Malad E",PN,None,0,No complementary CSV hospital record matched,,1591
+Unmatched,,,,Riddhi Garden Dispensary,"Nr. Riddhi Garden Tower, Wageshwari Temple, General A.K.Vaidhya Marg, Dindoshi, Malad E",PN,None,0,No complementary CSV hospital record matched,,1605
+Unmatched,,,,Valnai Dispensary,"Valnai Mun. School, Opp. Orlem Church, Malad W",PN,None,0,No complementary CSV hospital record matched,,1619
+Unmatched,,,,Manori Dispensary,"Manori Village, Marve Rd., Malad W",PN,None,0,No complementary CSV hospital record matched,,1633
+Unmatched,,,,School Road Dispensary,"K.D. Heights bldg no.3, Rani Sati Rd., Nr. Laxminarayan Temple, Malad E",PN,None,0,No complementary CSV hospital record matched,,1647
+Unmatched,,,,Akurli Dispensary,Akurli Municipal Dispensary Opp Farid Estate next to oxford International School gausiya chawk thakur village kandivali east mumbai 400101,RS,None,0,No complementary CSV hospital record matched,,1661
+Unmatched,,,,Hanuman Nagar Dispensary,Sambhaji Nagar Complex near by Hanuman Mandir Kandivali East 400101,RS,None,0,No complementary CSV hospital record matched,,1675
+Unmatched,,,,Shailaja Vijay Girkar Dispensary,"shaileja vijay girkar municipal dispensary, dahanukarwadi, m g road, kandivali west",RS,None,0,No complementary CSV hospital record matched,,1689
+Unmatched,,,,Charkop Sector 1 Dispensary,Charkop Sec-1 Muncipal Dispensary Sector-1 Charkop Near BMC School Kandivali west,RS,None,0,No complementary CSV hospital record matched,,1703
+Unmatched,,,,Babrekar Nagar Dispensary,Ganesh Nagar Babrekar Nagar Kandivali West,RS,None,0,No complementary CSV hospital record matched,,1717
+Unmatched,,,,New Centenary Dispensary,Ashiyana Building Nare usha mat home s modi road kandivali west 400067,RS,None,0,No complementary CSV hospital record matched,,1731
+Unmatched,,,,M.H.B. Dispensary,"Old MHB Colony-MCGM,Borivali west,Mumbai 400091",RC,None,0,No complementary CSV hospital record matched,,1745
+Unmatched,,,,Gorai MHADA Dispensary,"Gorai Mhada Part-1,near suvidya school,opposite plot no 112,Gorai,Borivali west Mumbai 400092",RC,None,0,No complementary CSV hospital record matched,,1759
+Unmatched,,,,Charkop Sector 5 Dispensary,"Near Apna Bazar sector -5,charkop.Borivali west 400067",RC,None,0,No complementary CSV hospital record matched,,1773
+Unmatched,,,,Kajupada Dispensary,"Chougule nagar ,mourya building ,1 st floor ,Borivali east ,Mumbai -400066",RC,None,0,No complementary CSV hospital record matched,,1787
+Unmatched,,,,K.K. Dispensary,"at juction of s.v. and s.v.p rd,borivali west. BMC buliding.Mumbai 400092",RC,None,0,No complementary CSV hospital record matched,,1801
+Unmatched,,,,Ekser Dispensary,"Eksar Talepakhadi,opp Eksar talav,Borivali west Mumbai 400092",RC,None,0,No complementary CSV hospital record matched,,1815
+Unmatched,,,,Gorai Village Dispensary,"Near Gorai cross,Gorai village ,Borivali west,Mumbai 400091",RC,None,0,No complementary CSV hospital record matched,,1829
+Unmatched,,,,Y R Tawde Dispensary,"Hari Shankar Joshi Road, Dahisar East",RN,None,0,No complementary CSV hospital record matched,,1843
+Unmatched,,,,Shastri Nagar Dispensary,"Holy Cross Road, Navagaon, Dahisar West",RN,None,0,No complementary CSV hospital record matched,,1857
+Unmatched,,,,L T Road Dispensary,"L T Road, Dahisar West",RN,None,0,No complementary CSV hospital record matched,,1871
+Unmatched,,,,Anand Nagar Dispensary,"Manan Building, Anand Nagar, Dahisar West",RN,None,0,No complementary CSV hospital record matched,,1885
+Unmatched,,,,Pramila Nagar Dispensary,"Mhada Colony, Kandarpada, Dahisar West",RN,None,0,No complementary CSV hospital record matched,,1899
+Unmatched,,,,Bail Bazar Dispensary,"C/O ANANDIBAI JOSHI MATERNITY HOME, KALE MARG ANDHERI KURLA ROAD NEAR POLIC CHOWKI BAIL BAZAR KURLA (WEST) MUMBAI 400072",L,None,0,No complementary CSV hospital record matched,,1913
+Unmatched,,,,Bibi Fatima Dispensary,BELGRAMI ROAD NEAR LBS KURLA WEST,L,None,0,No complementary CSV hospital record matched,,1927
+Unmatched,,,,Buddha Colony Dispensary,Buddha Colony kurla West,L,None,0,No complementary CSV hospital record matched,,1941
+Unmatched,,,,Chandivali Dispensary,"chandivali Dispensary,Sangharsh nagar",L,None,0,No complementary CSV hospital record matched,,1955
+Unmatched,,,,Kajupada Dispensary,"Kajupada municipal dispensary, kajupada pipeline, near Ganesh maidan, kurla west, Mumbai 400072",L,None,0,No complementary CSV hospital record matched,,1969
+Unmatched,,,,Nehru Nagar Dispensary,"MOTHER DAIRY ROAD, MOTHER DAIRY NEHRU NAGAR KURLA (E)",L,None,0,No complementary CSV hospital record matched,,1983
+Unmatched,,,,Chunabhatti Dispensary,V N Purav marg chunabhatti mumbai 22,L,None,0,No complementary CSV hospital record matched,,1997
+Unmatched,,,,Tilak Nagar Dispensary,"ROYAL GARGEN CHS, CTS NO 47, TILAK NAGAR (W) 400089",L,None,0,No complementary CSV hospital record matched,,2011
+Unmatched,,,,Asalpha Village Dispensary,subash nagar Asalpha village pipeline,L,None,0,No complementary CSV hospital record matched,,2025
+Unmatched,,,,Himalaya Dispensary,"Himalaya soc disp,near sabri bldg,NSS road Ghatkopar (w)",L,None,0,No complementary CSV hospital record matched,,2039
+Unmatched,,,,Safed Pool Dispensary,"Safed Pool ,Kurla West",L,None,0,No complementary CSV hospital record matched,,2053
+Unmatched,,,,Mohili Village Dispensary,"Mohili Village,Kurla West",L,None,0,No complementary CSV hospital record matched,,2067
+Unmatched,,,,Christian Village Dispensary,CHRISTIAN VILLAGE DISPENSARY FATHER PETER PERIERA ROAD CHRISTIAN VILLAGE KURLA WEST,L,None,0,No complementary CSV hospital record matched,,2081
+Unmatched,,,,Qureshi Nagar Dispensary,"Qureshi nagar,Kurla West",L,None,0,No complementary CSV hospital record matched,,2095
+Unmatched,,,,Nahar Amrit Shakti Dispensary,Nahar Amrit Shakti Dispensary,L,None,0,No complementary CSV hospital record matched,,2109
+Unmatched,,,,Anik Nagar Dispensary,"SURAKSHA SOCIETY. BLDG. NO.4, 1ST FLOOR, MHADA COLONY, VASHI NAKA, CHEMBUR-74",ME,None,0,No complementary CSV hospital record matched,,2123
+Unmatched,,,,Ayodhya Nagar Dispensary,"NEAR FISH MARKET, JAY BHAVANI MARG, VASHI NAKA, CHEMBUR-74.",ME,None,0,No complementary CSV hospital record matched,,2137
+Unmatched,,,,Gawanpada Dispensary,"B.D.PATIL MARG, GAVANPADA, MUMBAI-74",ME,None,0,No complementary CSV hospital record matched,,2151
+Unmatched,,,,Deonar Dispensary,"ROOM NO. 123, DEONAR SHOPPING CENTRE, DEONAR MUNICIPAL COLONY, GOVANDI (W)",ME,None,0,No complementary CSV hospital record matched,,2165
+Unmatched,,,,Maharashtra Nagar Dispensary (Cheetah),"BLDG. NO. 18, 1st FLOOR, ROOM NO.101,102,115 & 116. MAHARASHTRA NAGAR MANKHURD, MUMBAI-88.",ME,None,0,No complementary CSV hospital record matched,,2179
+Unmatched,,,,Kamla Raman Nagar Dispensary (Baiganwadi),"BEHIND BHADRA HOSPITAL, ROAD TO DUMPING GROUND, MUMBAI-43, GOVANDI East",ME,None,0,No complementary CSV hospital record matched,,2193
+Unmatched,,,,Ram Manohar Lohiya (R B K Dispensary),"CITY SURVEY NO. 4A/8/1 & 4A/8/2, UNIVERSAL MAJESTIC BLDG. P.L.LOKHANDE MARG, CHEMBUR-400071",ME,None,0,No complementary CSV hospital record matched,,2207
+Unmatched,,,,L. U. Gadkari Dispensary (Vashi Naka),"R/1 BLDG. AMAN SOCIETY, NEAR DATTA MANDIR, VISHNU NAGAR, L.U.GADAKARI MARG, CHEMBUR, MUMBAI-74.",ME,None,0,No complementary CSV hospital record matched,,2221
+Unmatched,,,,New Baigan Wadi Dispensary,"PLOT NO.32, ROAD NO.8, RAFIQ NAGAR, NEAR SANJAY NAGAR & 90FT. ROAD, GOVANDI, MUMBAI-43",ME,None,0,No complementary CSV hospital record matched,,2235
+Unmatched,,,,A. B. Sathe Nagar Dispensary,"R4, MMRDA BLDG, SATHE NAGAR, MANKHURD, MUMBAI 43",ME,None,0,No complementary CSV hospital record matched,,2249
+Unmatched,,,,Trombay Dispensary,"NEAR POST OFFICE, MAIN ROAD, TROMBAY",ME,None,0,No complementary CSV hospital record matched,,2263
+Unmatched,,,,Chembur Naka Dispensary,"CHEMBUR NAKA DISPENSARY, BLDG NO. 2, GROUND FLOOR, CHEMBUR 71",MW,None,0,No complementary CSV hospital record matched,,2277
+Unmatched,,,,Chembur Colony Dispensary,"CHEMBUR COLONY DISPENSARY, CHEMBUR 71",MW,None,0,No complementary CSV hospital record matched,,2291
+Unmatched,,,,Labour Camp Dispensary,"LABOUR CAMP DISPENSARY, P.L.LOKHANDE MARG, CHEMBUR-89.",MW,None,0,No complementary CSV hospital record matched,,2305
+Unmatched,,,,Lal Dongar Dispensary,"LAL DONGAR DISPENSARY, OPP ALTAVISTA TOWAR, NEAR SURANA SETHIYA HOSPITAL, V.N. PURAN MARG, CHEMBUR 71",MW,None,0,No complementary CSV hospital record matched,,2319
+Unmatched,,,,Mahul SRA Dispensary,"MAHUL SRA DISPENSARY, GROUND FLOOR, BLDG NO. 42, MHADA SRA COMPLEX, MAHUL 74",MW,None,0,No complementary CSV hospital record matched,,2333
+Unmatched,,,,Mahul Village Dispensary,"MAHUL DISPENSARY, NEAR FISH MARKET, MAHUL ROAD, CHEMBUR 74",MW,None,0,No complementary CSV hospital record matched,,2347
+Unmatched,,,,Sarvodaya Dispensary,"Sarvodaya Muncipal Dispensary, Khot lane Near Bata showroom , Jyoti Chemburs Ghatkopar w Mumbai 400086",N,None,0,No complementary CSV hospital record matched,,2361
+Unmatched,,,,Park Site Dispensary,PARKSITE MUNCIPAL UPHC ROAD NO 1 BEHIND OLD JANKALYAN BANK VIKHROLI W 400079,N,None,0,No complementary CSV hospital record matched,,2375
+Unmatched,,,,Parshi Wadi Dispensary,"parshiwad muncipal i disp,jai maharashtra ganesh maidan,parshiwadi,ghatkopar west 4000086,",N,None,0,No complementary CSV hospital record matched,,2389
+Unmatched,,,,Pant Nagar Dispensary,"NEAR BMC SCHOOL NO 3, PANTNGAR",N,None,0,No complementary CSV hospital record matched,,2403
+Unmatched,,,,Ramabai Dispensary,"KDGM RAMABAI COLONY UPHC ,ON EASTERN EXPRESS HIGHWAY,NEAR SHAHID SAMARK,GHATKOPAR(East)-75..MCGM property",N,None,0,No complementary CSV hospital record matched,,2417
+Unmatched,,,,Sainath Dispensary,Matoshree Ramabai Thakare Mat.Home Sainath nagar Rd Ganesh Maidan Ghatkopar W,N,None,0,No complementary CSV hospital record matched,,2431
+Unmatched,,,,Kirol Village Dispensary,"near Vidyavihar(w)station,opp.BESTdepot",N,None,0,No complementary CSV hospital record matched,,2445
+Unmatched,,,,Nath Pai Dispensary,"Venus Appartment, ground floor, opp. Dr hedagewar gardan, vidhyabhavan marg, near 90 feet road, nath pai nagar, garodiya, ghatkoper east mumbai 400072",N,None,0,No complementary CSV hospital record matched,,2459
+Unmatched,,,,M.V.R. Shinde Marg Dispensary,"M.V.R.Shinde Marg, Ishwarnagar MGCB Office, Bhandup West",S,None,0,No complementary CSV hospital record matched,,2473
+Unmatched,,,,Shivaji Talav Dispensary,"Kokan nagar, Ganga Vidyalay Primises near shivajitalao Bhandup",S,None,0,No complementary CSV hospital record matched,,2487
+Unmatched,,,,Tirandaz Dispensary,"Tirandaz Village, IIT Road, Powai Market",S,None,0,No complementary CSV hospital record matched,,2501
+Unmatched,,,,Nahur Dispensary,"MHADA colony shop no 3,4,5,Subhash Nagar,Bhandup",S,None,0,No complementary CSV hospital record matched,,2515
+Unmatched,,,,Kanjur Village Dispensary,Kanjur Gao Near Police station Kanjur East,S,None,0,No complementary CSV hospital record matched,,2529
+Unmatched,,,,Tagor Nagar Dispensary,Suncity building IIT Market Gandhi Nagar,S,None,0,No complementary CSV hospital record matched,,2543
+Unmatched,,,,Tulshet Pada Dispensary,"Tulshetpada mun disp lake rd, Bhandup",S,None,0,No complementary CSV hospital record matched,,2557
+Unmatched,,,,Tembhi Pada Dispensary,"Tembhipada Mun.disp, Nardas nagar, Near Pach mandir, Bhandup (West)",S,None,0,No complementary CSV hospital record matched,,2571
+Unmatched,,,,PJK Dispensary,"M.G.Road, Panch Rasta, opp Kirtimahal Hotel, Mulund (w). Mum 80.",T,None,0,No complementary CSV hospital record matched,,2585
+Unmatched,,,,DDU Marg Dispensary,"Din Dayal Upadhyay Marg, Opp Croma Shop, Checknaka, Mulund (w). Mum 80",T,None,0,No complementary CSV hospital record matched,,2599
+Unmatched,,,,Mulund Colony Dispensary,"Zulelal Marg, Opp Jay Bharat School, Mulund colony , Mulund (w). Mum80.",T,None,0,No complementary CSV hospital record matched,,2613
+Unmatched,,,,Maruti Lane UPHC,"Colaba Mun.Disp, 1St Floor,55 Rajawadkar street colaba Mumbai-01/ Disp Mun.Disp,Maruti Lane,Mumbai",A,None,0,No complementary CSV hospital record matched,,21
+Unmatched,,,,Colaba UPHC,"Colaba Mun.Disp, 1St Floor,55 Rajawadkar street colaba Mumbai-01/ Disp Mun.Disp,Maruti Lane,Mumbai",A,None,0,No complementary CSV hospital record matched,,34
+Unmatched,,,,Panjrapole UPHC,"Panjrapole Health post, rama galli,2nd cross lane,Duncan road Mumbai - 400004",C,None,0,No complementary CSV hospital record matched,,47
+Unmatched,,,,Chandanwadi UPHC,"Chandanwadi Municipal school, Chandanwadi, Marine Lines (E), Mumbai - 400002",C,None,0,No complementary CSV hospital record matched,,60
+Unmatched,,,,Suryakant Vagal Maternity Home UPHC,"Zaobawadi health post ,near zaobawadi Ram Mandir, Thakurdwar , Charni Raod (E), Mumbai - 400002",C,None,0,No complementary CSV hospital record matched,,73
+Unmatched,,,,Bane Compound UPHC,"Bane Compound Health Post, Gokuldham Society Opp.Shivram Bane Chawl,Mumbai Central (W),Mumbai - 400034",D,None,0,No complementary CSV hospital record matched,,86
+Unmatched,,,,R S Nimkar UPHC,"Near Pratiksha Tower, Gr.Fl, Opp. R.S.Nimkar, Workshop Grant Road (W), Mumbai - 8.",D,None,0,No complementary CSV hospital record matched,,99
+Unmatched,,,,Gaurabai UPHC,"Gaurabai Municiapl Dispensary,13th Kamathipura Lane,Byculla,Mumbai",E,None,0,No complementary CSV hospital record matched,,112
+Unmatched,,,,Tadwadi UPHC,"Excel Residency , 1st Floor,Opp.Mazgaon Garden, New Nesbit road, Mazgaon ( W) Mumbai - 400010",E,None,0,No complementary CSV hospital record matched,,125
+Unmatched,,,,Souter Street UPHC,"Meghraj Shethi marg,opp zula maidan,madanpura,Mumbai - 400008",E,None,0,No complementary CSV hospital record matched,,138
+Unmatched,,,,Reay Road UPHC,"Reay Road HP,BIT chawl,Motishah Lane,Mubai - 400010",E,None,0,No complementary CSV hospital record matched,,151
+Unmatched,,,,Naigaon MH UPHC,"Naigaon Mat HM,V.V. Dahiwalkar Buwa Marg Naigaon (W) Mumbai - 400014",FS,None,0,No complementary CSV hospital record matched,,164
+Unmatched,,,,Family Welfare UPHC,"F/South Ward, 1st Floor, Parel Mumbai - 400012",FS,None,0,No complementary CSV hospital record matched,,177
+Unmatched,,,,Abhyuday Nagar UPHC,"Abhyuday Nagar Hp ,thakarshi Jivraj marg , Near Zakeria Marg, cotton green,Mumbai - 400033",FS,None,0,No complementary CSV hospital record matched,,190
+Unmatched,,,,Kidwai Nagar UPHC,"Rafi ahmed Kidwai ,Near Post office,Wadala,Mumbai- 400031",FS,None,0,No complementary CSV hospital record matched,,203
+Unmatched,,,,New Transit Camp UPHC,"Dosti Elite,Opp ,SIES College,Sion,Mumbai.",FN,None,0,No complementary CSV hospital record matched,,216
+Unmatched,,,,Wadala UPHC,"Wadala Municipal Dispensary, Near Wadala Railway station,Wadala ( W), Mumbai - 400037",FN,None,0,No complementary CSV hospital record matched,,229
+Unmatched,,,,Raoli Camp MH UPHC,"Raoli Camp Health Post, Sion Koliwada, Near sardar nagar - 4 Bus stop,Mumbai - 400032",FN,None,0,No complementary CSV hospital record matched,,242
+Unmatched,,,,Korba Mithagar UPHC,"Korba Mithagar Health Post,Opp.wadala, B.P.T Quarters, Wadala(E),mumbai - 400037",FN,None,0,No complementary CSV hospital record matched,,255
+Unmatched,,,,Antop Hill UPHC,"Antop Hill Municipal Dispensary, shaikh Mistry Road, Near Antop Hill Bus depot, Mumbai - 400037",FN,None,0,No complementary CSV hospital record matched,,268
+Unmatched,,,,Pratiksha NagarUPHC,"Pratiksha Nagar Health post,Dosti Elite, Opp S.I.E.S college,Sion (E),Mumbai - 400037",FN,None,0,No complementary CSV hospital record matched,,281
+Unmatched,,,,LBS Marg UPHC,"Lal Bahadur Shastri Market, 1st Floor, Matunga Railway station(E),mumbai - 400019",FN,None,0,No complementary CSV hospital record matched,,294
+Unmatched,,,,BDD Chawl UPHC,"Aururs chamber, Ground Floor,Near Jamburi maidan,Worli Mumbai-18",GS,None,0,No complementary CSV hospital record matched,,307
+Unmatched,,,,Haji Mohhamad Haji Saboo Siddiqui Prabhadevi Maternity Home UPHC,"Haji Mohammed Haji saboo siddiqui Municipal maternity Home, Gamon House,Veer Swarkar Road,Prabhadevi,Mumbai - 400025",GS,None,0,No complementary CSV hospital record matched,,320
+Unmatched,,,,Jijamata Nagar UPHC,"Kasturba Gandhi Nagar, Municipal school lokhandwala tower 2nd Floor, L.R.Papan Marg , Dainik Shivneri Marg,Worli ,mumbai - 400018",GS,None,0,No complementary CSV hospital record matched,,333
+Unmatched,,,,MH School Compund UPHC,"M.H.Compound Municipal Dispensary ,Ground Floor Shiwalay Welfare Centre Building,sitaram Jadhav Marg, lower Parel Mumbai - 400011",GS,None,0,No complementary CSV hospital record matched,,346
+Unmatched,,,,Worli Koliwada UPHC,"Worli Koliwada Health Post, Near Police Chowki,sangit kesharinath Buwa Bhoyemarg,worli koliwada,Mumbai - 400030",GS,None,0,No complementary CSV hospital record matched,,359
+Unmatched,,,,Sasmira UPHC,"Sasmira Health Post, Behind Baneshwar Mandir,Sasmira Road,Worli Mumbai- 400031",GS,None,0,No complementary CSV hospital record matched,,372
+Unmatched,,,,Curry Road UPHC,"Curry Road Health Post and Municipal Dispensary,Sakharam Baal Pawar Marg, Opp vaishanav sadan Building, Curry road(W.), mumbai -400013",GS,None,0,No complementary CSV hospital record matched,,385
+Unmatched,,,,Shastri Nagar -2 UPHC,"Shastri nagar - II Health post , Behind dharavi Police station,Near Shramik Vidyapith 90 Feet Road,Dharavi Mumbai, 400017",GN,None,0,No complementary CSV hospital record matched,,398
+Unmatched,,,,Bai Gulbai UPHC,"Bai Gulbai Municipal Dispensary,455 C wing, saint Anthony S.R.A. Co.opp. housing Society, Dipen Wadi,Bhawani Shankar Road, Dadar ( W.) mumbai - 400028",GN,None,0,No complementary CSV hospital record matched,,411
+Unmatched,,,,Mahim MH UPHC,"Mahim Health Post,mahim Maternity Home, Dilip Gupte Road,Opp Shree Cinema,mahim , mumbai - 400016",GN,None,0,No complementary CSV hospital record matched,,424
+Unmatched,,,,Welkarwadi UPHC,"Welkarwadi Municipal Dispensary,Welkarwadi Building No-1,Near M.H. Latif Chawl,Mahim Darga Road,Mahim mumbai - 400017",GN,None,0,No complementary CSV hospital record matched,,437
+Unmatched,,,,Kumbharwada UPHC,"ML camp disp,Opp TATA power,ML camp,Dharavi - 400017",GN,None,0,No complementary CSV hospital record matched,,450
+Unmatched,,,,Urban Health Centre UPHC,"Urban Health Cente UPHC,60 feet road,Opp markandey Building,Dharavi ,Mumbai -400017",GN,None,0,No complementary CSV hospital record matched,,463
+Unmatched,,,,Pila Bunglow UPHC,"Pilla Bunglow Health Post, Behind Tamil Municipal school, near Hanuman temple, Kapada bazar,Dharavi Mumbai -400017",GN,None,0,No complementary CSV hospital record matched,,476
+Unmatched,,,,Shanti Nagar UPHC,"Shanti nagar Disp, Shivaji Nagar, Near Hayat Hotel, Vakola bridge, Santacruz (E) Mum-55",HE,None,0,No complementary CSV hospital record matched,,489
+Unmatched,,,,Swami Vivekanand Nagar UPHC,"S V Nagar Disp Swami vivekanand Dattatry Road, Vakola Bridge, Dattatry NSQ Home, Santacruz-East, Mumbai-400055",HE,None,0,No complementary CSV hospital record matched,,502
+Unmatched,,,,Golibar UPHC,"Golibar HP opp Jawahar Nagar Disp Near Charnal masjid , Jawahar nagar, opp ambewadi police Chowky, Khar-East Mumbai-400051",HE,None,0,No complementary CSV hospital record matched,,515
+Unmatched,,,,Kalina UPHC,"Kalina Disp, Near Geeta Vihar Hotel, Near Kalina Market, Kalina kurla Road Mumbai-400029",HE,None,0,No complementary CSV hospital record matched,,528
+Unmatched,,,,Bharat Nagar II UPHC,"Bharat Nagar Disp (Gulabi Dawakhana) 2nd floor opp pathar Nagar busstop Nagar, Beside Bharat Nagar Muncipal School, disp Bharatnagar Bandra-East",HE,None,0,No complementary CSV hospital record matched,,541
+Unmatched,,,,Kherwadi MH UPHC,"B. G. Kherwadi Mun. Mat. Home, Ram Mandir, Children complex kherwadi signal, Kherwadi, Bandra (East), Mumbai – 52.",HE,None,0,No complementary CSV hospital record matched,,554
+Unmatched,,,,Gurunanak UPHC,"Gurunanak Mun. Disp, Ambedkar Road, Dr. Ambedkar Statue, Khar-West, mum-52",HW,None,0,No complementary CSV hospital record matched,,567
+Unmatched,,,,Shastri Nagar UPHC,"BMC Colony, Next to Building No. 5, end link road, Santacruz West, Mum 400054",HW,None,0,No complementary CSV hospital record matched,,580
+Unmatched,,,,Natwar Nagar UPHC,"Natwar Nagar Road no-5 Sheeljeet Bldg Ground Floor, 5th Road, Shankrwadi Bus stop, Jogeshwari-East, Mumbai-400060",KE,None,0,No complementary CSV hospital record matched,,593
+Unmatched,,,,Sambhaji Nagar UPHC,"Sambhaji Nagar Ayurvedic Disp.Shahaji Raje Road, Near Agrawal Eye Hospital, Koldongri, Vile Parle, Mumbai -59",KE,None,0,No complementary CSV hospital record matched,,606
+Unmatched,,,,Sahar Road UPHC,"Sahar Air port Hp, Vishal Hall, Gundvali KE ward office Gr. Floor Andheri (E)",KE,None,0,No complementary CSV hospital record matched,,619
+Unmatched,,,,VN Shirodkar MH UPHC,"Trimurti Building , Ground floor, Ajmal Road, Vile-Parle (E), Mumbai – 54.",KE,None,0,No complementary CSV hospital record matched,,632
+Unmatched,,,,Squatters Coloney MH UPHC,"Hari Nagar Disp, Near Hari Nagar Mun School, Near vasthu Building, Pump House, Hari Nagar Road Jogeshwari (East)",KE,None,0,No complementary CSV hospital record matched,,645
+Unmatched,,,,Marol MH UPHC,"Marol Mun. Mat. Home, 4th floor Marol-Maroshi, Near Fire bridged Station, Marol Road, Andheri (East), Mumbai – 57.",KE,None,0,No complementary CSV hospital record matched,,658
+Unmatched,,,,Versova UPHC,"Versova Disp, Versova, Yari Road, Last Stop (249 Bus Stop) Andheri-West Mumbai-400058",KW,None,0,No complementary CSV hospital record matched,,671
+Unmatched,,,,Nusserwanji Jahangirji Wadia UPHC,"N.J. Wadia Mun. Disp Building, S.V. Road, Near Andheri Rly Station, Andheri West, Mumbai-400059",KW,None,0,No complementary CSV hospital record matched,,684
+Unmatched,,,,Oshiwara MH UPHC,"Oshiwara Mun. Mat. Home, Near Ajit Glass Factory, Oshiwara, Jogeshwari (West)",KW,None,0,No complementary CSV hospital record matched,,697
+Unmatched,,,,Banana Leaf UPHC,"Banan leaf disp , Near Juhu Bus Depot, Opp Lotus Eye Hosp, Near Juhu Bus Depot, Vileparle West",KW,None,0,No complementary CSV hospital record matched,,710
+Unmatched,,,,Ram Mandir Road UPHC,"Indraprasth Building, Near Trikoni Ground,Motilal Nagar No-1, Goregoan (W)",PS,None,0,No complementary CSV hospital record matched,,723
+Unmatched,,,,Sundar Nagar UPHC,"Sundar Nagar UPHC, Sunder nagar pavan baug road, opp saraf CollegeBmc building, Near Neelam Nursing Home, Malad (W), Mumbai - 400064.",PS,None,0,No complementary CSV hospital record matched,,736
+Unmatched,,,,Topiwala Maternity Home Goregaon UPHC,"Goregoan MH HP,PCO Chowky gram panchayat road Statio Road, Near Goregaon Station, Goregoan (W)",PS,None,0,No complementary CSV hospital record matched,,749
+Unmatched,,,,Riddhi Garden MH UPHC,"Riddhi Graden Dispensary, Near Valentain Apartment, Gen. AK vaidya marg, Flim City Road, Malad (East)",PN,None,0,No complementary CSV hospital record matched,,762
+Unmatched,,,,Rathodi Village UPHC,"Rathodi Village Health post, Bali recidency, Opp Atlantis Hospital, Marve road, Malad (West), Mumbai- 400064.",PN,None,0,No complementary CSV hospital record matched,,775
+Unmatched,,,,Nemani UPHC,"Nemani Disp , Near Nemani School, S.V. Road, Malad West",PN,None,0,No complementary CSV hospital record matched,,788
+Unmatched,,,,Kurar Village UPHC,"Kurar Village Disp, Haji Siddhiki Compound Daftari Road, Near Hotel Ramesh, Malad-East, Mumbai-400097",PN,None,0,No complementary CSV hospital record matched,,801
+Unmatched,,,,Pathanwadi UPHC,"Pathanwadi HP,Divya Appartment, ground floor, Near Suvidhya hospital triveni Nagar, Malad € Mum 400097",PN,None,0,No complementary CSV hospital record matched,,814
+Unmatched,,,,Malwani -2 UPHC,"Malwani 2 Disp Santosh Nagar, Malvani Gate No 6, Malad-West, Mumbai-400095",PN,None,0,No complementary CSV hospital record matched,,827
+Unmatched,,,,Malwani 1 MH UPHC,"Gate No- 6, Opp Mount mary School, SRA building Julus wadi, Opp Mount mary School, Malad (W) Mum 400095",PN,None,0,No complementary CSV hospital record matched,,840
+Unmatched,,,,M.W Desai UPHC,"K.D. Heights Bldg.no.3, Opp. Laxmi Narayan Temple, Malad E, Mum-97",PN,None,0,No complementary CSV hospital record matched,,853
+Unmatched,,,,Leher Building UPHC,"Leher Building HP, Near Shitaladevi Mandir Marve Village , Amlad West",PN,None,0,No complementary CSV hospital record matched,,866
+Unmatched,,,,Choksy MH UPHC,"Choksy Mun Maternity Home, Marve Road, Malad (west)",PN,None,0,No complementary CSV hospital record matched,,879
+Unmatched,,,,New Centenary UPHC,"Ashiyana building, ground floor, Opposite Usha mataernity home, S M modi road, Kandevli.",RS,None,0,No complementary CSV hospital record matched,,892
+Unmatched,,,,Charkop Gaon UPHC,"Chakop sector 1 Disp Near BMC School, Behind tulsi vihar hotel, charkop Kandiwali (W)",RS,None,0,No complementary CSV hospital record matched,,905
+Unmatched,,,,Dhanukarwadi UPHC,"M.G Road BMC School kandivali Village, Ground Flr, M.G Road Kandivali (W)",RS,None,0,No complementary CSV hospital record matched,,918
+Unmatched,,,,Charkop Sec 1 UPHC,"Chakop sector 1 Disp Near BMC School, Behind tulsi vihar hotel, charkop Kandiwali (W)",RS,None,0,No complementary CSV hospital record matched,,931
+Unmatched,,,,Damu Pada UPHC,"Hanuman Nagar Disp, Samta Nagar, Near Telephone Exchange, Kandivali-East",RS,None,0,No complementary CSV hospital record matched,,944
+Unmatched,,,,Babrekar Nagar UPHC,"Babrekar Disp, Hindustan Naka Charkop Indl. Estate. Kandivali, Mumbai-67",RS,None,0,No complementary CSV hospital record matched,,957
+Unmatched,,,,Akurli Road MH UPHC,"Akurli Mun. Mat. Home, Akurli Road, Near ESIS Hospital, Kandivali (East), Mumbai – 101",RS,None,0,No complementary CSV hospital record matched,,970
+Unmatched,,,,Kajupada UPHC,"Kajupada welfare Center , Savarpada, Near shani Mandir, Opp Chogle nagar, Borivali - (E)",RC,None,0,No complementary CSV hospital record matched,,983
+Unmatched,,,,Maharastra Housing Board Colony UPHC,"M.H.B Muncipal Disp Nr. Datta Mandir, Datta mandir old M.H.B, Gorai Road Borivali (W)",RC,None,0,No complementary CSV hospital record matched,,996
+Unmatched,,,,Charkop MH UPHC,"Charkop Sec 5 Disp Plot No. 511, Sector-5, Aadishvuar Jain Mandir marg, Charkop, Behind Apna Bazar, Kandivali-West, Mumbai-400067",RC,None,0,No complementary CSV hospital record matched,,1009
+Unmatched,,,,Gorai MHADA UPHC,"Gorai Mhada HP Nr. Swami Vivekanand School, Near Suvidya School, Gorai- 1",RC,None,0,No complementary CSV hospital record matched,,1022
+Unmatched,,,,Smt.Kesarbai Chhabildas Lallubhai Bhansali Maternity Home MH UPHC,"K.C.L Bhonsali Mun Mat Home S.V Road opp Jaya Talkies, Opp Anupam Super Store, Nr. Borivali Station",RC,None,0,No complementary CSV hospital record matched,,1035
+Unmatched,,,,Mother & Child Hosp.UPHC,"Mata Bal Rugnalay, Near Dhiraj upavan shiddharth nagar Magathane, Near Magathane Bus Depot, Borivali (E)",RC,None,0,No complementary CSV hospital record matched,,1048
+Unmatched,,,,Anand Nagar UPHC,"BMC 1st floor opp manan Building Near sanghi Hotel Anand Nagar, Opp Shakti nagar, Dahisar € 400068",RN,None,0,No complementary CSV hospital record matched,,1061
+Unmatched,,,,Shastri Nagar UPHC,"L.T Road Disp 1 St floor L.T Road, Near to Naghik Stores Dahisar Station Dahisar (W) 400068",RN,None,0,No complementary CSV hospital record matched,,1074
+Unmatched,,,,Navagaon UPHC,"SHASTRINAGAR DISP, NEAR MHARASHTRA HOTE, HOLY CROSS ROAD, DAHISAR (WEST)",RN,None,0,No complementary CSV hospital record matched,,1087
+Unmatched,,,,Pramila Nagar UPHC,"PRAMILA NAGAR, MHADA COLONY, GROUND FLOOR,KANDARPADA,DAHISAR(WEST)",RN,None,0,No complementary CSV hospital record matched,,1100
+Unmatched,,,,Yashwant Rao Tawade Marg UPHC,"Y R Tawade disp, Harishankar Joshi Marg, Near Dhawale Hospital Near Police chowky Dahisar (E) 400068",RN,None,0,No complementary CSV hospital record matched,,1113
+Unmatched,,,,New Tunga Village UPHC,"Tulip Building, off Saki vihar road, Sakinaka, Kurla West Mumbai-70",L,None,0,No complementary CSV hospital record matched,,1126
+Unmatched,,,,Nahar Amrut Shakti UPHC,"Ground floor ,Municipal Market building , Near Dmart ,Nahar Amrut Shakti ,Chandivali Mumbai -76",L,None,0,No complementary CSV hospital record matched,,1139
+Unmatched,,,,Bibi Fatima UPHC,"BB Fatima Disp, near Imperial cycle stop, L B S Road , Kurla (W)",L,None,0,No complementary CSV hospital record matched,,1152
+Unmatched,,,,Himalaya UPHC,"Shabri Apt. Himalay housing socirty , Nari Seva Sadan road, Ghatkopar West, Mumbai -72",L,None,0,No complementary CSV hospital record matched,,1165
+Unmatched,,,,Dr.Anandibai Joshi Maternity Home UPHC,"Bail Bazar , Kurla Andheri Road , Kurla West Mumbai -70",L,None,0,No complementary CSV hospital record matched,,1178
+Unmatched,,,,Asalfa Village UPHC,"Asalfa Pipe Line Subhash Nagar,Ghatkopar Andheri Link road ,Ghatkopar West Mumbai- 72",L,None,0,No complementary CSV hospital record matched,,1191
+Unmatched,,,,Mohili Village UPHC,"Veer Savarkar Nagar , Ghatkopar Andheri Link Road , Ghatkopar West Mumbai- 72",L,None,0,No complementary CSV hospital record matched,,1204
+Unmatched,,,,Kajupada UPHC,"Kajupada , NearGanesh Maidan, Kajupada Pipeline Kurla West - Mumbai -70",L,None,0,No complementary CSV hospital record matched,,1217
+Unmatched,,,,Maasaheb Meenatai Thackeray MH UPHC,"V.N. Purav Marg, off Sion- Trombay Road, Chunabhatti- Mumbai -22",L,None,0,No complementary CSV hospital record matched,,1230
+Unmatched,,,,Buddha Colony UPHC,"Al Sham Bulding ,New Hall Road ,near Kartika High School ,Kurla (W )Mumbai -70",L,None,0,No complementary CSV hospital record matched,,1243
+Unmatched,,,,Sangharsha Nagar UPHC,"Next to Palacial Heights, near Ciba Company ,Sangharsh Nagar, Chandivali Mumbai -76",L,None,0,No complementary CSV hospital record matched,,1256
+Unmatched,,,,Kamgar Nagar UPHC,"Qureshi Nagar, Kasaiwada,Kurla(E)",L,None,0,No complementary CSV hospital record matched,,1269
+Unmatched,,,,Nehru Nagar UPHC,"Nehru Nagar Mun. Disp., Near Arey Dairy, Nehru Nagar, Kurla (E)",L,None,0,No complementary CSV hospital record matched,,1282
+Unmatched,,,,Vashinaka UPHC,"R-1- R2 Aman Building,Near Datta Mandir, L.U Gadkari Marg, Vashinaka, Mumbai-74",ME,None,0,No complementary CSV hospital record matched,,1295
+Unmatched,,,,New Bainganwadi UPHC,"Near Urdu BMC school 5 , Next ambekar maidhan, Govandi west , Mumbai-43",ME,None,0,No complementary CSV hospital record matched,,1308
+Unmatched,,,,Maharashtra Nagar UPHC,"Building No 18 &19, Shivshahi Punarvsan Prakalp, Maharashtra Nagar, Mumbai-43",ME,None,0,No complementary CSV hospital record matched,,1321
+Unmatched,,,,Lokshahir Annabhau Sathe Nagar UPHC,"Lallubhai Compound , R-4 Building , MMDRA,Behind Shivan high school, Deonar, Mumbai-43",ME,None,0,No complementary CSV hospital record matched,,1334
+Unmatched,,,,Deonar MH UPHC,"Deonar municipal mat. home,Deonar municipal colony,Govandi West ,Mumbai-74",ME,None,0,No complementary CSV hospital record matched,,1347
+Unmatched,,,,Shahaji Nagar MH UPHC,"Near Trombay Police Station , cheeta camp Trombay , Mumbai -88",ME,None,0,No complementary CSV hospital record matched,,1360
+Unmatched,,,,Ayodhya Nagar UPHC,"Near Hindi municipal school ,Ayodhya nagar market road , Vashinaka,Chembur East , Mumbai-74",ME,None,0,No complementary CSV hospital record matched,,1373
+Unmatched,,,,Kamala Raman Nagar UPHC,"Kamala Raman Nagar Disp., Near Bhadra Nursing Home, Bainganwadi, Mumbai - 43.",ME,None,0,No complementary CSV hospital record matched,,1386
+Unmatched,,,,Ayodhya Nagar II UPHC,"Suraksh Society , Building No 4 1st Floor, MMRDA road, Vashinaka, Chembur East ,Mumbai-74",ME,None,0,No complementary CSV hospital record matched,,1399
+Unmatched,,,,Matoshri Ramabai Ambedkar MH UPHC,"R.C.Road, Chembur naka, Chembur East - Mumbai-71",MW,None,0,No complementary CSV hospital record matched,,1412
+Unmatched,,,,Chembur Colony UPHC,"Next to Vaswani Book Depo,Gidwani road, Chembur colony , Mumbai-74",MW,None,0,No complementary CSV hospital record matched,,1425
+Unmatched,,,,Lal Dongar UPHC,"Near Poonam petrol pump, off Sion Trombay road , Chembur Colony ,Chembur East , Mumbai-71",MW,None,0,No complementary CSV hospital record matched,,1438
+Unmatched,,,,Pestum Sagar UPHC,"Near BMC School, P.L.Lokhande Marg,Chembur West , Mumbai -89",MW,None,0,No complementary CSV hospital record matched,,1451
+Unmatched,,,,Mahul Village UPHC,"Mahul SRA Complex, Mahul Village,",MW,None,0,No complementary CSV hospital record matched,,1464
+Unmatched,,,,Kamraj Nagar UPHC,"Near Eastern Express Highway ,Ramabai Colony, Ghatkopar (East) Mumbai -75",N,None,0,No complementary CSV hospital record matched,,1477
+Unmatched,,,,Kirol Village UPHC,"Parsiwadi , near Ganesh Maidan Opp. Municipal Disp. Ghatkopar (W) - 86",N,None,0,No complementary CSV hospital record matched,,1490
+Unmatched,,,,Matoshri Ramabai Thackeray Maternity Home UPHC,"Matoshri Ramabai Thackeray Maternity Home, Near Ganesh Maidan ,Poddar mill compund , Ghatkopar (West) Mumbai -86",N,None,0,No complementary CSV hospital record matched,,1503
+Unmatched,,,,Vikhroli Park Site UPHC,"Behind Jankalyan Bank , Vikroli Park Site, Road No.1 Vikroli West ,Mumbai -79",N,None,0,No complementary CSV hospital record matched,,1516
+Unmatched,,,,Ramabai Colony UPHC,"Near Eastern Express Highway ,Ramabai Colony, Ghatkopar (East) Mumbai -75",N,None,0,No complementary CSV hospital record matched,,1529
+Unmatched,,,,Pant Nagar UPHC,"Near Municipal School No.3,Pant Nagar ,Ghatkopar (East), Mumbai-75",N,None,0,No complementary CSV hospital record matched,,1542
+Unmatched,,,,Sarvodaya Nagar UPHC,"LBS Road, Near Sarvodaya Hospital Ghatkopar (W) Mumbai 400086",N,None,0,No complementary CSV hospital record matched,,1555
+Unmatched,,,,Sonapur UPHC (Only HP),"Tulshetpada HP. --Municipal School, Tulshetpada, Bhai Guptadas Road , Bhandup (W)",S,None,0,No complementary CSV hospital record matched,,1568
+Unmatched,,,,Savitribai Jyotiba Phule Maternity Home UPHC,"Motichand Premises Savitribai Phule Marg , L.B.S Road , Bhandup (West) , Mumbai -78",S,None,0,No complementary CSV hospital record matched,,1581
+Unmatched,,,,Tulshetpada UPHC,"Tulshetpada Municipal school , Tulshetpada,Bhai Guptadas road , Bhandup (west) mumbai -78",S,None,0,No complementary CSV hospital record matched,,1594
+Unmatched,,,,Shivaji Talao UPHC,"Ganga Vidhyalay School, Konkon nagar , ,S.P.S Road , Bhandup west -Mumbai -28",S,None,0,No complementary CSV hospital record matched,,1607
+Unmatched,,,,Hiranandani UPHC,"Shiv Krupa Apt , Below Nehal hospital ,Padmavati road , IIT market , Powai -Mumbai 76",S,None,0,No complementary CSV hospital record matched,,1620
+Unmatched,,,,Dr.Babasaheb Ambedkar Maternity Home UPHC,"Tagore nagar Disp.Dr. Babasaheb Ambedkar Mun. Mat. Home, Ground No.7, Tagore Nagar, Vikhroli (East)",S,None,0,No complementary CSV hospital record matched,,1633
+Unmatched,,,,Maharshi Karve UPHC,"Kanjur Marg (E), Nehru Nagar, BMC Market Building 1st Floor",S,None,0,No complementary CSV hospital record matched,,1646
+Unmatched,,,,Subhash Nagar UPHC,"LBS Mat Home, kukreja Complex Bhandup Villege road , Bhandup (W)",S,None,0,No complementary CSV hospital record matched,,1659
+Unmatched,,,,Kanjur Village UPHC,"Behind Kanjur marg police station, Kanjurmarg (East ) Mumbai -42",S,None,0,No complementary CSV hospital record matched,,1672
+Unmatched,,,,Ishwar Nagar UPHC,"Municipal school building , Near MSEB office , Iswar Nagar , Bhandup (West) ,Mumbai -78",S,None,0,No complementary CSV hospital record matched,,1685
+Unmatched,,,,LBS Marg MH UPHC,"Near S.G. Pawar International school,besides kuckreja complex,L.B S.Road , Bhandup West - Mumbai -78",S,None,0,No complementary CSV hospital record matched,,1698
+Unmatched,,,,Tembhipada UPHC,"Nardas Nagar, Tembhipada Mun. Disp., Tembhi Pada (W), Mum - 78",S,None,0,No complementary CSV hospital record matched,,1711
+Unmatched,,,,Smt.Shyamkunwarbai Jatashankar Dosa Chanchani Maternity Home UPHC,"Panch Rashta , M.G.Road , Mulund west , Mumbai -80",T,None,0,No complementary CSV hospital record matched,,1724
+Unmatched,,,,Mulund Colony UPHC,"Shivaji chowk ,Jhulelal Road ,Mulund colony, Mulund (west) Mumbai -80",T,None,0,No complementary CSV hospital record matched,,1737
+Unmatched,,,,DDU Marg UPHC,"DDU Road, Opp Croma Electronics Mulund West 400080",T,None,0,No complementary CSV hospital record matched,,1750
+Unmatched,,,,Paltan Rd. HP,"Mun. Disp. At Sabu Siddiki Road, Paltan Rd. Gr.Fl. Mumbai-1",A,None,0,No complementary CSV hospital record matched,,1763
+Unmatched,,,,Janabai Rokade HP,"Janabai Rokade Mun. School, Ground Floor, Janjikar street, Near masjid Station, Mumbai-3",B,None,0,No complementary CSV hospital record matched,,1776
+Unmatched,,,,Jail Road HP,"Walpakhadi Mun. Disp., Mauji Rathod Road, Noor Baug- Donggri, Mumbai.",B,None,0,No complementary CSV hospital record matched,,1789
+Unmatched,,,,Banganga HP,"Kawale Math High school, Walkeshwar, Mumbai-8",D,None,0,No complementary CSV hospital record matched,,1802
+Unmatched,,,,Nana Chowk HP.,"Lotus Bldg. 1st Floor, Dinanath Mangeshkar Rd.,Forjett Hill, Mumbai-36",D,None,0,No complementary CSV hospital record matched,,1815
+Unmatched,,,,Khetwadi Back RD. HP.,"Manish Bldg. 1st floor Khetwadi, 11th lane, Grant Road (w) mumbai-4",D,None,0,No complementary CSV hospital record matched,,1828
+Unmatched,,,,Nawab Tank HP.,"opp. Dockyard Road Rly. Station, Dockyard (E) mumbai-10",E,None,0,No complementary CSV hospital record matched,,1841
+Unmatched,,,,Botliboy HP.,"Behind New 52 Chawl, R.B. Margm Ferbaundar, Godapdev Chowk, Mumbai-33.",E,None,0,No complementary CSV hospital record matched,,1854
+Unmatched,,,,Kasturba Hospital HP.,"Kasturba Hospital Comp. Sane Guruji, Marg, Chinchpokali (W) mumbai-11",E,None,0,No complementary CSV hospital record matched,,1867
+Unmatched,,,,Ram Laxman Tekadi HP.,"Ambewadi, B.S. Ambedkar Marg, Near Tata Colony Shivari Mumbai-15",FS,None,0,No complementary CSV hospital record matched,,1880
+Unmatched,,,,2nd. October Colony HP.,"Veerdarshan 12, Near Shrimati Saree Center, Opp. Jain, Temple, G.D. Ambekar Road, Bhoiwada Parel, Mumbai-12.",FS,None,0,No complementary CSV hospital record matched,,1893
+Unmatched,,,,V. Shantaram HP.,"Rajkamal Balodyan, Near Mahatma, Gandhi Hosp. Parel Mumbai-12.",FS,None,0,No complementary CSV hospital record matched,,1906
+Unmatched,,,,Don Bosco HP.,"Don Bosco mun. Disp. Madona Bldg.,Nathulal Parekh Marg Wadala. Mumbai-37.",FN,None,0,No complementary CSV hospital record matched,,1919
+Unmatched,,,,Jijamata Nagar RCH-II HP.,Gorakh Complex Gr.Fl. Near B.D.D.Chawl Worli Mumbai-25.,GS,None,0,No complementary CSV hospital record matched,,1932
+Unmatched,,,,Gokhale Road HP.,"Gokhale Road Mun. School 3rd Floor, Jakhadevi Chowk Dadar (W) Mumbai-28.",GN,None,0,No complementary CSV hospital record matched,,1945
+Unmatched,,,,Shastri Nagar HP.,"Shastri Nagar Mun. School Gr. Fl. Dharavi, Mumbai-17.",GN,None,0,No complementary CSV hospital record matched,,1958
+Unmatched,,,,Vakola H.P.,"Vakola Market Building, Santacruz-East Mumbai-400055",H/E,None,0,No complementary CSV hospital record matched,,1971
+Unmatched,,,,Govt Colony HP,"Bharat Nagar Disp, Bandra - East Mumbai-400052",H/E,None,0,No complementary CSV hospital record matched,,1984
+Unmatched,,,,V.N. Desai Hospital H.P.,"V.N. Desai Mun. Gen. Hospital Santacruz-West, Mumbai-400055",H/E,None,0,No complementary CSV hospital record matched,,1997
+Unmatched,,,,Khotwadi H.P.,"3rd Near S.V. Road, Opp, Autopit Petrol Pump, Santacruz-West, Mumbai-400055",H/W,None,0,No complementary CSV hospital record matched,,2010
+Unmatched,,,,Sherly Rajan H.P.,"Flemigo Building, Carmel Church, Near Met College, Vadora Road, Bandra-West Mumbai",H/W,None,0,No complementary CSV hospital record matched,,2023
+Unmatched,,,,S.V. Road H.P.,"Khar T.B. Clinic, Khar-West Mumbai 400052",H/W,None,0,No complementary CSV hospital record matched,,2036
+Unmatched,,,,K.B. Bhabha Hospital H.P.,"Kb Bhabha Mun. Gen. Hospital, 1st Floor New Building, Bandra-West Mumbai",H/W,None,0,No complementary CSV hospital record matched,,2049
+Unmatched,,,,Tarun Bharat H.P.,"Islampura Chakala, Near Mun. School Garden, Andheri-East Mumbai-98",K/E,None,0,No complementary CSV hospital record matched,,2062
+Unmatched,,,,Ajgaonkar Plot H.P.,"Ajogaonkar Plot Near Asmita School, Bandrekarwadi, Jogeshwari-East Mumbai",K/E,None,0,No complementary CSV hospital record matched,,2075
+Unmatched,,,,Nehru Road H.P.,"Water Dept. Building 1st Floor, Nehru Road, Vileparle East Mumbai",K/E,None,0,No complementary CSV hospital record matched,,2088
+Unmatched,,,,M.I.D.C. H.P.,"Gundwali, Andheri-East, Mumbai-400059",K/E,None,0,No complementary CSV hospital record matched,,2101
+Unmatched,,,,Sarvodaya Nagar H.P.,"Sarvodaya Nagar Mun. Disp; Near Meghwadi Police Station, Andheri - East; Mumbai",K/E,None,0,No complementary CSV hospital record matched,,2114
+Unmatched,,,,Sunder Nagar H.P.,Sunder Nagar H.P. Andheri-East,K/E,None,0,No complementary CSV hospital record matched,,2127
+Unmatched,,,,Tata Compound H.P.,"S.V. Road Irla, Andheri-West, Mumbai-400058",K/W,None,0,No complementary CSV hospital record matched,,2140
+Unmatched,,,,Anand Nagar H.P.,"Mhada Building No. 43, Near Oshiwara Police Station, Anand Nagar, Behram Baug Jogeshwari-West",K/W,None,0,No complementary CSV hospital record matched,,2153
+Unmatched,,,,Lokhandwala H.P.,"Sardar Vallabhai Patel Nagar, Near Telephone Exchange, Char Bunglow, Andheri-West",K/W,None,0,No complementary CSV hospital record matched,,2166
+Unmatched,,,,Nehru Nagar H.P.,"Opp. Mithibai College, Irla Road, Vileparle West",K/W,None,0,No complementary CSV hospital record matched,,2179
+Unmatched,,,,Bhardawadi H.P.,"Bhardawadi Mat. Home Building, Gr. Floor, Dawood Baug Road, Andheri-West, Mumbai - 400058",K/W,None,0,No complementary CSV hospital record matched,,2192
+Unmatched,,,,Millat Nagar H.P.,"Mhada Building No. 43, Near Oshiwara Police Station, Anand Nagar, Behram Baug Jogeshwari-West",K/W,None,0,No complementary CSV hospital record matched,,2205
+Unmatched,,,,Chincholi H.P.,"Sq. Colony, Chincholi Phatak, Goregaon-East, Mumbai-400095",P/S,None,0,No complementary CSV hospital record matched,,2218
+Unmatched,,,,Pandurangwadi H.P.,"Road No 4 Goregaon-East, Opp Sneha Building, Mumbai-400063",P/S,None,0,No complementary CSV hospital record matched,,2231
+Unmatched,,,,Teen Dongri H.P.,"Mitha Nagar Mun. School, Teen Dongari Yashwant Nagar, Opp Apna Bazar, Goregaon-West",P/S,None,0,No complementary CSV hospital record matched,,2244
+Unmatched,,,,Motilal Nagar H.P.,"Sidharth Nagr Hosp; Opp. Post Office, Goregaon West Mumbai",P/S,None,0,No complementary CSV hospital record matched,,2257
+Unmatched,,,,Pahadi HP,"Topiwala Mun. Disp. Station Road Goregaon-West, Mumbai-400062",PS,None,0,No complementary CSV hospital record matched,,2270
+Unmatched,,,,Tank Lane H.P.,"Datary Road, Play Ground, Malad East Mumbai-97",P/N,None,0,No complementary CSV hospital record matched,,2283
+Unmatched,,,,Appa Pada H.P.,"Maharashtra Nagar, Appa Pada, Malad-East, Mumbai-97",P/N,None,0,No complementary CSV hospital record matched,,2296
+Unmatched,,,,Dindoshi Vasahat H.P.,"Malad-West, Mumbai-400095",P/N,None,0,No complementary CSV hospital record matched,,2309
+Unmatched,,,,Charkop Sec-1A HP,Charkop Disp( 1000-1200 SqF)Charkop Kandivali-West,RS,None,0,No complementary CSV hospital record matched,,2322
+Unmatched,,,,Hanuman Nagar H.P.,"Thakur Complex, Kandivali-West Mumbai",R/S,None,0,No complementary CSV hospital record matched,,2335
+Unmatched,,,,Centenary H.P.,"Centenary Gen. Hosp, Kandivali West",R/S,None,0,No complementary CSV hospital record matched,,2348
+Unmatched,,,,Tata Power House H.P.,"Near Tata Powe House, Besides Nagothane Bus Depot, Borivali-East",R/C,None,0,No complementary CSV hospital record matched,,2361
+Unmatched,,,,Eksar Village H.P.,"Mun. School Disp; Eksar Road Near Fish Market, Tale Pakhadi, Borivali-West Mumbai-92",R/C,None,0,No complementary CSV hospital record matched,,2374
+Unmatched,,,,Borsapada H.P.,Saibaba Nagar Borivali-West,R/C,None,0,No complementary CSV hospital record matched,,2387
+Unmatched,,,,Rajendra Nagar H.P.,"Rajendra Nagar, Borivali-East, Prathmesh Nagar",R/C,None,0,No complementary CSV hospital record matched,,2400
+Unmatched,,,,Baglipada H.P.,"Anand Nagar, Dahisar-East, Mumbai-68",R/N,None,0,No complementary CSV hospital record matched,,2413
+Unmatched,,,,Dahisar Mun. Disp. H.P.,"Ashokvan, Borivali-East",R/N,None,0,No complementary CSV hospital record matched,,2426
+Unmatched,,,,Koknipada H.P.,Dahisar - East,R/N,None,0,No complementary CSV hospital record matched,,2439
+Unmatched,,,,Kurla Bhabha Hosp HP,Wadia Road Near Kurla Station Kurla (W),L,None,0,No complementary CSV hospital record matched,,2452
+Unmatched,,,,Tunga Village HP,"Ashok Nagar D/5, Military Road, Andheri (W).",L,None,0,No complementary CSV hospital record matched,,2465
+Unmatched,,,,Amar Nagar HP,"Navpada, Primier Road, Near Holy Cross Highschool, Kurla (W)",L,None,0,No complementary CSV hospital record matched,,2478
+Unmatched,,,,Match Factory HP,"Peter Pareira Road, Alsham Hall, Near Kartika High school",L,None,0,No complementary CSV hospital record matched,,2491
+Unmatched,,,,Nimoni Baug HP,"Gaikwad Nagar, Govandi",M/E,None,0,No complementary CSV hospital record matched,,2504
+Unmatched,,,,Mankhurd HP,"Bldg.No.98, Mhada Colony, Mankhurd.",M/E,None,0,No complementary CSV hospital record matched,,2517
+Unmatched,,,,Centenary Hosp. HP,"Near Dukes company, Govandi (E)",M/E,None,0,No complementary CSV hospital record matched,,2530
+Unmatched,,,,Baiganwadi HP,"Near Ambedkar Maidan, Urdu BMC school No.2, Govandi.",M/E,None,0,No complementary CSV hospital record matched,,2543
+Unmatched,,,,Shivaji Nagar HP,"UHC, Room No.4, Plot No.44. Govandi.",M/E,None,0,No complementary CSV hospital record matched,,2556
+Unmatched,,,,Lotus Colony HP,"Lotus Colony Garden, Shivajinagar, Govandi",M/E,None,0,No complementary CSV hospital record matched,,2569
+Unmatched,,,,Tilak Nagar HP,"Near BMC School, P.L. Lokhande Marg. Chembur.",M/W,None,0,No complementary CSV hospital record matched,,2582
+Unmatched,,,,Ghatla Village HP,"Near Kukreja Tower, Opp. Centenary Hosp. Govandi",M/W,None,0,No complementary CSV hospital record matched,,2595
+Unmatched,,,,Subhash Nagar HP,"Bhau Pradhan Maidan, Subhash Nagar Road, Chembur.",M/W,None,0,No complementary CSV hospital record matched,,2608
+Unmatched,,,,Barve Nagar HP,"Sant Muktabai Hosp. Ghatkopar (W), Mumbai -84",N,None,0,No complementary CSV hospital record matched,,2621
+Unmatched,,,,Varsha Nagar HP,"Ambedkar Nagar Mun.School, Vikhroli",N,None,0,No complementary CSV hospital record matched,,2634
+Unmatched,,,,Rajawadi Mun.School HP,"Near R.L.Gandhi School, Vidyavihar (E)",N,None,0,No complementary CSV hospital record matched,,2647
+Unmatched,,,,Ganesh Nagar HP (Laxmi Nagar),"Laxmi Nagar, Ghatkopar (E)",N,None,0,No complementary CSV hospital record matched,,2660
+Unmatched,,,,Paspoli Village HP,"Hiranandani, Powai",S,None,0,No complementary CSV hospital record matched,,2673
+Unmatched,,,,Kannamwar Nagar HP,"Kannamwar Nagar No;2, Mahatma Phule Hosp.Vikhroli (E)",S,None,0,No complementary CSV hospital record matched,,2686
+Unmatched,,,,Tagore Nagar HP RCH2,"Ambedkar Nagar Mat.Home, Tagore Nagar group No.7, Vikhroli (E)",S,None,0,No complementary CSV hospital record matched,,2699
+Unmatched,,,,Veer Savarkar HP,"Mulund Gen.Hosp(E) , Near Deshmukh Garden, Mulund (E)",T,None,0,No complementary CSV hospital record matched,,2712
+Unmatched,,,,Nanepada HP,"Sachin Society, Mithagar Road, Mulund (E)",T,None,0,No complementary CSV hospital record matched,,2725
+Unmatched,,,,Mulund Gen.Hosp HP,"Opp.ESIS Hosp. LBS Road, Mulund (W)",T,None,0,No complementary CSV hospital record matched,,2738
+Unmatched,,,,DDU HP 2,"Sachin Society, Mithagar Road, Mulund (E)",T,None,0,No complementary CSV hospital record matched,,2751
+Unmatched,,,,"Suryakant Vagal Maternity Home, Zaobawadi","Suryakant Wagal Mun. Mat. Home, Zaobawadi, Thakurdwar, Girgaon Mumbai – 02",C,None,0,No complementary CSV hospital record matched,,20
+Unmatched,,,,Naigaon Maternity Home,"Mun. Mat. Home, Naigaon, Mumbai – 14.",FS,None,0,No complementary CSV hospital record matched,,33
+Unmatched,,,,Raoli Camp Maternity Home,"Mun. Mat. Home, Rowli Camp, Mumbai – 22",FN,None,0,No complementary CSV hospital record matched,,46
+Unmatched,,,,"Haji Mohammad Haji Sabu Siddik Maternity Home, Prabhadevi","Mohammad Haji Sabu Siddik Mun. Mat. Home, Swatryantveer Savarkar Road, Prabhadevi, Mumbai – 25",GS,None,0,No complementary CSV hospital record matched,,59
+Unmatched,,,,Mahim Maternity Home,"Mun. Mat. Home, Lt. Dilip Gupte Marg, Mahim, Mumbai – 400 0016.",GN,None,0,No complementary CSV hospital record matched,,72
+Unmatched,,,,"Bal Gangadhar Kher Maternity Home, Kherwadi","B. G. Kherwadi Mun. Mat. Home, Kherwadi, Bandra (East), Mumbai – 52.",HE,None,0,No complementary CSV hospital record matched,,85
+Unmatched,,,,Dr. V.N. Shirodkar Maternity Home,"Dr. V. N. Shirodkar Mun. Mat. Home, B-Paranjape Scheme, Hanuman Road, Vile-Parle (E), Mumbai – 54.",KE,None,0,No complementary CSV hospital record matched,,98
+Unmatched,,,,Squatters Colony Maternity Home,"Squatters Colony Mun. Mat. Home, Gumpha Road, Jogeshwari (East) Mumbai – 60",KE,None,0,No complementary CSV hospital record matched,,111
+Unmatched,,,,"Mata Ramabai Ambedkar Maternity Home, Marol (Marol Maternity Home)","Marol Mun. Mat. Home, Marol-Maroshi, Andheri (East), Mumbai – 57.",KE,None,0,No complementary CSV hospital record matched,,124
+Unmatched,,,,Oshiwara Maternity Home,"Oshiwara Mun. Mat. Home, Near Ajit Glass Factory, Oshiwara, Jogeshwari (West) Mumbai – 400102.",KW,None,0,No complementary CSV hospital record matched,,137
+Unmatched,,,,Topiwala Maternity Home Goregaon,"Topiwala Mun. Mat. Home, Station Road, Goregaon (West), Mumbai – 62.",PS,None,0,No complementary CSV hospital record matched,,150
+Unmatched,,,,Choksy Maternity Home,"Choksy Mun. Mat. Home, Marvey Road, Malad (West), Mumbai – 64.",PN,None,0,No complementary CSV hospital record matched,,163
+Unmatched,,,,Maulana Abul Kalam Azhad Malvani Maternity Home,"Malavani Mun. Mat. Home, Gate No.6, Malavani, Malad (West) Mumbai – 95",PN,None,0,No complementary CSV hospital record matched,,176
+Unmatched,,,,"Savitribai Phule Mata Bal Hospital, Riddhi Garden","Ridhi Garden Maternity Home, General Arunkumar Vaidya Marg, Dindoshi , Goregaon ( E)",PN,None,0,No complementary CSV hospital record matched,,189
+Unmatched,,,,Akurli Maternity Home,"Akurli Road Mun. Mat. Home, Kandivali (East), Mumbai – 101",RS,None,0,No complementary CSV hospital record matched,,202
+Unmatched,,,,Charkop Maternity Home,"Charkop Mun. Mat. Home, Kandivali (West), Mumbai – 97",RC,None,0,No complementary CSV hospital record matched,,215
+Unmatched,,,,"Smt.Kesarbai Chhabildas Lallubhai Bhansali Maternity Home, Borivali","Smt. Bhansali Kesarbai Chhabildas Lallubhai Mun. Mat. Home, Borivali (West), Mumbai – 92.",RC,None,0,No complementary CSV hospital record matched,,228
+Unmatched,,,,"Mother and Child Hospital, Magthane","Mata Bal Rugnalay, Magathane, Borivali East Mumbai – 66",RC,None,0,No complementary CSV hospital record matched,,241
+Unmatched,,,,"Maasaheb Meenatai Thackeray Maternity Home, Chunabhatti","Maa Saheb Minatai Thakare Mun. Mat. Home, V. N. Purav Marg, Sion – Trombay Road, Chunabhatti Mumbai – 22",L,None,0,No complementary CSV hospital record matched,,254
+Unmatched,,,,Dr. Anandibai Joshi Maternity Home,"Bail Bazar, Kurla Andheri Rd. Kurla (W) Mumbai – 70",L,None,0,No complementary CSV hospital record matched,,267
+Unmatched,,,,Shahaji Nagar Maternity Home Cheeta Camp,"Shajaji Nagar Mun. Mat. Home, Near Trombay Police Station, Cheeta Camp Mumbai – 88",ME,None,0,No complementary CSV hospital record matched,,280
+Unmatched,,,,Deonar Maternity Home,"R-4 building, Mhada Colony, Annabhau Sathe Nagar, Near Shivam, Mankhurd Mumbai – 73.",ME,None,0,No complementary CSV hospital record matched,,293
+Unmatched,,,,"Matoshri Ramabai Ambedkar Maternity Home, Chembur Naka","Dr. Ramabai Ambedkar Mun. Mat. Home, Chembur Naka, Mumbai 71.",MW,None,0,No complementary CSV hospital record matched,,304
+Unmatched,,,,Matoshri Ramabai Thackeray Maternity Home Ghatkopar,"Matoshree Ramabai Thakrey Mun. Mat. Home, Ganesh Maidan, Poddar Mill Compound, Ghatkopar (West), Mumbai - 86",N,None,0,No complementary CSV hospital record matched,,317
+Unmatched,,,,"Dr.Babasaheb Ambedkar Maternity Home, Tagore Nagar","Dr. Babasaheb Ambedkar Mun. Mat. Home, Ground No.7, Tagore Nagar, Vikhroli (East) Mumbai – 83",S,None,0,No complementary CSV hospital record matched,,330
+Unmatched,,,,"Savitribai Jyotiba Phule Maternity Home, Bhandup","Bhandup Mun. Mat. Home, Motichand Premises, Savitribai Phule Marg, LBS Road, Bhandup (W), Mumbai – 78.",S,None,0,No complementary CSV hospital record matched,,343
+Unmatched,,,,Lal Bahadur Shastri Marg Mat. Home,"Lal Bahadur Shastri Marg Mat. Home, Near S.G. International School, Besides Kockreja Complex, L.B.S. Road, Bhandup (W), Mumbai-78",S,None,0,No complementary CSV hospital record matched,,356
+Unmatched,,,,Smt.Shyamkunwarbai Jatashankar Dosa Chanchani Mulund Maternity Home,"S. J. D. C. Mun. Mat. Home, Paanch Rasta, Mulund (W), Mumbai – 80.",T,None,0,No complementary CSV hospital record matched,,369

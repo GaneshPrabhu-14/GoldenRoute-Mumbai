@@ -10,10 +10,23 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.8",
+    "socket.io-client": "^4.8.4",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

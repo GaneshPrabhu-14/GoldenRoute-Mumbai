@@ -1,0 +1,48 @@
+{
+  "model_name": "LogisticRegression",
+  "version": "1.0.0",
+  "training_date": "2026-12-19T05:15:25.107299+00:00",
+  "dataset_source": "Synthetic hospital responses and operational capacity",
+  "synthetic_data_flag": true,
+  "random_seed": 42,
+  "feature_names": [
+    "emergency_type",
+    "severity",
+    "facility_type",
+    "ownership",
+    "route_distance_km",
+    "estimated_eta_minutes",
+    "available_beds",
+    "available_icu_beds",
+    "emergency_available",
+    "time_of_day",
+    "day_of_week",
+    "rainfall_mm",
+    "temperature_c",
+    "weather_condition"
+  ],
+  "held_out_test_metrics": {
+    "accuracy": 0.6027777777777777,
+    "precision": 0.8791208791208791,
+    "recall": 0.5693950177935944,
+    "f1": 0.6911447084233261,
+    "roc_auc": 0.6674737600792828,
+    "pr_auc": 0.865089441463512,
+    "confusion_matrix": [
+      [
+        114,
+        44
+      ],
+      [
+        242,
+        320
+      ]
+    ]
+  },
+  "model_limitations": [
+    "Experimental prediction trained only on synthetic data",
+    "Must not be used as a real-world hospital acceptance prediction",
+    "Hospital groups and request groups are held apart using grouped splits",
+    "Actual hospital availability and acceptance require a live verified backend"
+  ]
+}

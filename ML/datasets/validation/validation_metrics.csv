@@ -1,0 +1,25 @@
+﻿metric,value,applicable_or_total,notes
+total_processed_records,742,742,Final processed dataset
+raw_source_records,744,744,288 CSV plus 456 KML placemarks
+processed_minus_raw,-2,744,2 records reconciled by high-confidence merges
+unique_facility_ids,742,742,
+duplicate_facility_id_values,0,742,
+rows_with_duplicate_facility_ids,0,742,
+possible_duplicate_facility_name_address_rows,0,742,Same normalized name and address
+duplicate_review_rows,0,742,
+missing_facility_names,0,742,
+missing_addresses,46,742,
+missing_latitude,287,742,
+missing_longitude,287,742,
+missing_both_coordinates,287,742,
+invalid_latitude,0,742,
+invalid_longitude,0,742,
+coordinates_outside_mumbai_bounds,0,742,
+applicable_hospital_beds,345,345,beds_applicability=Applicable
+missing_applicable_hospital_beds,59,345,Dispensaries and UPHCs excluded
+dispensary_uphc_records,397,742,Bed values should be NULL and Not Applicable
+missing_contact_numbers,58,345,
+matched_cross_source_records,2,742,
+manual_review_cross_source_records,2,742,
+unmatched_cross_source_records,738,742,
+live_availability_non_unknown,0,742,unknown is static/not live

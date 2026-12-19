@@ -1,0 +1,6 @@
+facility_id,facility_name,conflict_type,value_a,value_b,resolution_policy,date_accessed
+GR-4F8F0BA81924,St George Hospital,Bed Verification Gap & Manual Match Review,467 (CSV rec 4),Not found externally,Retain CSV 467 as unverified baseline; do not auto-merge; keep external contact/coords separate.,2026-12-19
+GR-4D1F47E3B83F,Sant Muktabai Hospital,Total Bed Count Discrepancy,104 (CSV rec 238),109 (BMC RTI PDF),Preserve both values; do not auto-replace; require BMC/human sign-off.,2026-12-19
+GR-4D1F47E3B83F,Sant Muktabai Hospital,Pincode Discrepancy,400084 (BMC RTI & KML rec 344),400086 (Mapcarta/OSM),Preserve both; prioritize BMC RTI 400084 for display while flagging Mapcarta pin.,2026-12-19
+GR-3C1459F48824,Deonar Maternity Home,Address & Locality Discrepancy,"Deonar Municipal Colony, Govandi East (CSV rec 209 / Justdial 400088)","R-4 Bldg, Mhada Colony, Mankhurd - 73 (KML rec 293)",Keep both addresses separate; do not merge; field verification required.,2026-12-19
+GR-0DABD83CF60F,Charkop Maternity Home,Pincode & Source Authority Gap,400067 / Sector 3 (Practo/Justdial),97 (KML rec 215) / Charkop Gaon (CSV rec 266),"Keep external address and KML coords (19.22, 72.83) as separate candidates; retain CSV beds (20) & phone (28679699).",2026-12-19
