@@ -1,0 +1,13 @@
+﻿quality_check,total_records,applicable_records,missing_applicable_records,percentage
+Missing facility name,742,742,0,0.0
+Missing address,742,742,46,6.2
+Missing latitude,742,742,287,38.68
+Missing longitude,742,742,287,38.68
+Missing both coordinates,742,742,287,38.68
+Coordinates recovered through cross-source matching,742,742,2,0.27
+Coordinates outside Mumbai check bounds,742,742,0,0.0
+Invalid coordinates,742,742,0,0.0
+Missing hospital bed values,742,345,59,17.1
+Missing contact numbers,742,345,58,16.81
+Unknown ownership,742,742,0,0.0
+Unknown facility type,742,742,0,0.0
