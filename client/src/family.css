@@ -1,0 +1,164 @@
+.family header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #dce6ff;
+  background: var(--navy);
+  padding: 20px 5%;
+}
+.family main {
+  padding: 5vh 20px;
+  max-width: 920px;
+  margin: auto;
+  gap: 24px;
+}
+.family main:has(form) {
+  max-width: 530px;
+}
+.familygrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.family .card {
+  padding: 28px;
+}
+.family h3 svg,
+.family form > svg {
+  color: var(--green);
+  width: 26px;
+  height: 26px;
+}
+.family a {
+  justify-content: start;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.step span {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #edf1f6;
+}
+.step.complete {
+  color: var(--green);
+}
+.complete span {
+  background: var(--green);
+  color: white;
+}
+@media (max-width: 700px) {
+  .familygrid {
+    grid-template-columns: 100%;
+  }
+  .family .brand {
+    font-size: 18px;
+  }
+  .family header span {
+    font-size: 12px;
+  }
+}
+.family header select {
+  background: #273b5d;
+  color: white;
+  border: 0;
+}
+.family .privacy,
+.estimate,
+.route-art {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.familyhero {
+  background: linear-gradient(115deg, #10334a, #0b635f);
+  padding: 24px 28px;
+  border-radius: 18px;
+  display: grid;
+  gap: 15px;
+  color: white;
+  position: relative;
+}
+.familyhero h2 {
+  font-size: clamp(22px, 3vw, 29px);
+  max-width: 62%;
+}
+.familyhero small {
+  color: #b9eae2;
+}
+.estimate {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.estimate small {
+  color: #ffda80;
+}
+.route-art {
+  position: absolute;
+  right: 30px;
+  top: 51%;
+  width: 30%;
+  color: #e2fff7;
+}
+.route-art i {
+  height: 1px;
+  flex: 1;
+  border-top: 2px dashed #87bab4;
+}
+.route-art svg {
+  width: 30px;
+  height: 30px;
+}
+.route-art svg:nth-of-type(2) {
+  width: 43px;
+  height: 43px;
+  color: #ffcf64;
+}
+.family .step {
+  position: relative;
+  min-height: 33px;
+}
+.step span {
+  flex-shrink: 0;
+}
+.step + .step:before {
+  content: '';
+  height: 16px;
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  width: 2px;
+  background: #e0e5eb;
+}
+.step.complete:before {
+  background: #1c997b;
+}
+.step[aria-current='step'] span {
+  box-shadow: 0 0 0 4px #c5eddf;
+}
+@media (max-width: 760px) {
+  .familyhero {
+    padding: 19px;
+  }
+  .route-art {
+    position: static;
+    width: 100%;
+    margin-block: 6px;
+  }
+  .familyhero h2 {
+    max-width: none;
+  }
+  .estimate {
+    font-size: 12px;
+  }
+  .family main {
+    padding-top: 24px;
+  }
+}

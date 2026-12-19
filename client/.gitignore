@@ -45,3 +45,4 @@ htmlcov/
 # Android build artifacts
 android/.gradle/
 android/app/build/
+dist-mobile/

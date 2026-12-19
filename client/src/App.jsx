@@ -1,329 +1,797 @@
-import { useState } from 'react'
-import './App.css'
-import HospitalDashboard from './pages/hospital/HospitalDashboard'
+import { useState, useEffect } from 'react'
+import {
+  LayoutDashboard,
+  Bell,
+  ClipboardList,
+  Building2,
+  Ambulance,
+  Hospital,
+  HeartHandshake,
+  ArrowUpRight,
+  RadioTower,
+  Activity,
+  Clock3,
+  BedDouble,
+  MapPin,
+  ChevronRight,
+  Search,
+  X,
+  Inbox,
+  CalendarDays,
+  History,
+  SlidersHorizontal,
+  ArrowRight,
+  PanelLeft,
+  CheckCircle2,
+  Maximize2,
+  Minimize2,
+} from 'lucide-react'
+import { Elapsed } from './Handoff'
+import { Brand, Signal, Message, Case, CaseStatus } from './Shared'
+import {
+  active,
+  code,
+  useSession,
+  time,
+  api,
+  moving,
+  incoming,
+  alertedAt,
+} from './api'
+import Network from './Network'
+import Readiness from './pages/hospital/HospitalDashboard'
+import './dashboard.css'
 
-const initialRequests = [
-  {
-    id: 'GR-2026-001',
-    patient: 'Demo Patient 01',
-    emergency: 'Road Accident',
-    priority: 'High',
-    eta: '5 mins',
-    status: 'Pending',
-  },
-  {
-    id: 'GR-2026-002',
-    patient: 'Demo Patient 02',
-    emergency: 'Cardiac Emergency',
-    priority: 'High',
-    eta: '8 mins',
-    status: 'Pending',
-  },
-  {
-    id: 'GR-2026-003',
-    patient: 'Demo Patient 03',
-    emergency: 'General Emergency',
-    priority: 'Medium',
-    eta: '12 mins',
-    status: 'Pending',
-  },
+const desks = [
+  ['/dispatch/', 'Dispatch', RadioTower],
+  ['/hospital/', 'Hospital', Hospital],
+  ['/ambulance/', 'Ambulance app', Ambulance],
+  ['/family/', 'Family updates', HeartHandshake],
 ]
-
-const statuses = [
-  'Assigned',
-  'En Route',
-  'Patient Picked Up',
-  'Reached Hospital',
-]
-
-function EmergencyPage({ status, setStatus, request }) {
-  const hospitalResponse = request?.status || 'Pending'
-
-  const hospitalName =
-    hospitalResponse === 'Accepted'
-      ? 'City General Hospital'
-      : hospitalResponse === 'Rejected'
-        ? 'Searching for backup hospital'
-        : 'Awaiting hospital confirmation'
-
+function Clock() {
+  const [now, set] = useState(() => new Date())
+  useEffect(() => {
+    const timer = setInterval(() => set(new Date()), 10000)
+    return () => clearInterval(timer)
+  }, [])
   return (
-    <div className="emergency-page">
-      <div className="page-intro">
-        <div>
-          <p className="breadcrumb">Ambulance Portal / Emergency</p>
-          <h2>Emergency Details</h2>
-          <p>Manage your assigned emergency case and update its progress.</p>
-        </div>
-        <span className="priority-badge">HIGH PRIORITY</span>
-      </div>
-
-      <div className="emergency-summary">
-        <div><span>CASE ID</span><strong>{request?.id || 'GR-2026-001'}</strong></div>
-        <div><span>CASE STATUS</span><strong>{status}</strong></div>
-        <div>
-          <span>HOSPITAL RESPONSE</span>
-          <strong className={
-            hospitalResponse === 'Accepted' ? 'green-text' :
-            hospitalResponse === 'Rejected' ? 'red-text' : 'yellow-text'
-          }>{hospitalResponse}</strong>
-        </div>
-      </div>
-
-      <div className="emergency-details-grid">
-        <section className="panel">
-          <h2>Patient Information</h2>
-          <div className="case-detail"><span>Patient Name</span><strong>Demo Patient</strong></div>
-          <div className="case-detail"><span>Age</span><strong>Demo data</strong></div>
-          <div className="case-detail"><span>Contact Number</span><strong>Not provided</strong></div>
-          <div className="case-detail"><span>Emergency Type</span><strong>{request?.emergency || 'Accident (Demo)'}</strong></div>
-        </section>
-
-        <section className="panel">
-          <h2>Location & Hospital</h2>
-          <div className="case-detail"><span>Pickup Location</span><strong>Awaiting GPS integration</strong></div>
-          <div className="case-detail"><span>Destination Hospital</span><strong>{hospitalName}</strong></div>
-          <div className="case-detail">
-            <span>Hospital Response</span>
-            <strong className={
-              hospitalResponse === 'Accepted' ? 'green-text' :
-              hospitalResponse === 'Rejected' ? 'red-text' : 'yellow-text'
-            }>{hospitalResponse}</strong>
-          </div>
-          <div className="case-detail"><span>Estimated Arrival</span><strong>{request?.eta || 'Not available'}</strong></div>
-        </section>
-      </div>
-
-      <section className="panel progress-panel">
-        <h2>Emergency Progress</h2>
-        <p className="progress-description">Update the case status as the ambulance operation progresses.</p>
-        <div className="progress-steps">
-          {statuses.map((item, index) => {
-            const completed = index <= statuses.indexOf(status)
-            return (
-              <div className={`progress-step ${completed ? 'completed' : ''}`} key={item}>
-                <div className="progress-circle">{completed ? '✓' : index + 1}</div>
-                <span>{item}</span>
-              </div>
-            )
-          })}
-        </div>
-        <div className="status-actions">
-          {statuses.map((item, index) => (
-            <button
-              key={item}
-              disabled={index <= statuses.indexOf(status)}
-              className="primary-button status-button"
-              onClick={() => setStatus(item)}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-      </section>
+    <div className="date">
+      <CalendarDays />
+      {now.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Asia/Kolkata',
+      })}
+      <i />
+      {now.toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Asia/Kolkata',
+      })}{' '}
+      IST
     </div>
   )
 }
-
-function App() {
-  const [activePage, setActivePage] = useState('Dashboard')
-  const [requests, setRequests] = useState(initialRequests)
-  const [emergencyStatus, setEmergencyStatus] = useState('Assigned')
-
-  const [hospitalResources, setHospitalResources] = useState({
-    generalBeds: 34,
-    icuBeds: 4,
-    ventilators: 6,
-    hospitalReady: true,
-  })
-
-  const updateHospitalResources = (resource, value) => {
-    setHospitalResources((previous) => ({
-      ...previous,
-      [resource]: value,
-    }))
-  }
-
-  const activeRequest = requests.find((request) => request.id === 'GR-2026-001')
-
-  const handleRequestDecision = (id, newStatus) => {
-    // Extra parent-level safeguard against accepting while the hospital is offline.
-    if (newStatus === 'Accepted' && !hospitalResources.hospitalReady) return
-
-    setRequests((previousRequests) =>
-      previousRequests.map((request) =>
-        request.id === id ? { ...request, status: newStatus } : request
-      )
-    )
-  }
-
-  const navItems = [
-    { name: 'Dashboard', icon: '▦' },
-    { name: 'Emergency', icon: '🚨' },
-    { name: 'Hospitals', icon: '✚' },
-    { name: 'History', icon: '◷' },
-    { name: 'Settings', icon: '⚙' },
-    { name: 'Hospital Dashboard', icon: '🏥' },
-  ]
-
-  if (activePage === 'Hospital Dashboard') {
-    return (
-      <>
-        <button
-          onClick={() => setActivePage('Dashboard')}
-          style={{
-            position: 'fixed',
-            top: '15px',
-            right: '20px',
-            zIndex: 1000,
-            padding: '10px 16px',
-            background: '#102A43',
-            color: '#FFFFFF',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: 'pointer',
-            fontWeight: 600,
-          }}
-        >
-          ← Ambulance Dashboard
-        </button>
-
-        <HospitalDashboard
-          requests={requests}
-          onRequestDecision={handleRequestDecision}
-          resources={hospitalResources}
-          onResourceChange={updateHospitalResources}
-        />
-      </>
-    )
-  }
-
+function Stats({ items, open }) {
   return (
-    <div className="app-container">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-icon">✚</div>
-          <div><h2>GoldenRoute</h2><span>Emergency Response</span></div>
-        </div>
-        <div className="sidebar-label">MAIN MENU</div>
-        <nav className="nav-menu">
-          {navItems.map((item) => (
-            <button
-              key={item.name}
-              className={`nav-item ${activePage === item.name ? 'active' : ''}`}
-              onClick={() => setActivePage(item.name)}
+    <div className="metrics">
+      {items.map(([label, value, Icon, tone], index) => (
+        <button
+          key={label}
+          onClick={() => open(index)}
+          className={'card metric ' + tone}
+        >
+          <div className="tile">
+            <Icon />
+          </div>
+          <div>
+            <small>{label}</small>
+            <b>{value}</b>
+          </div>
+          <ChevronRight className="stat-arrow" />
+        </button>
+      ))}
+    </div>
+  )
+}
+function Directory({ sites, full, focus, go, selected }) {
+  return (
+    <section className="card directory">
+      <div className="paneltitle">
+        <h2>Hospital capacity</h2>
+        {!full && (
+          <button className="link" onClick={() => go('Hospitals')}>
+            View all <ArrowRight />
+          </button>
+        )}
+      </div>
+      <div className="dirrow dirlabel">
+        <span>Hospital</span>
+        <span>General</span>
+        <span>ICU</span>
+      </div>
+      {sites.map((h) => (
+        <button
+          key={h.id}
+          className="dirrow"
+          aria-pressed={selected === h.id}
+          onClick={() => focus(h.id)}
+        >
+          <div>
+            <span className={'dot ' + (!h.open || !h.beds ? 'grey' : '')} />
+            <div>
+              <strong>{h.name}</strong>
+              {full && (
+                <p>
+                  {!h.open ? 'Paused' : h.beds ? 'Receiving' : 'Full'} · Updated{' '}
+                  {time(h.updated)} · {h.services.join(', ') || 'No services'}
+                </p>
+              )}
+            </div>
+          </div>
+          <span>{h.open ? h.beds - h.icu : '–'}</span>
+          <span className={h.open && h.icu ? 'count' : 'zero'}>
+            {h.open ? h.icu : '–'}
+          </span>
+        </button>
+      ))}
+    </section>
+  )
+}
+function Queue({ cases, sites, show, title, all, go, initial = 'All' }) {
+  const [query, set] = useState(''),
+    [filter, choose] = useState(initial)
+  const rows = cases.filter(
+    (c) =>
+      (filter === 'All' ||
+        (filter === 'Active'
+          ? active(c)
+          : filter === 'Incoming'
+            ? incoming(c)
+            : filter === 'En route'
+              ? moving(c)
+              : c.status === filter)) &&
+      [c.need, code(c), c.unit, sites.find((h) => h.id === c.site)?.name]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+  )
+  return (
+    <section className="card queue">
+      <div className="paneltitle">
+        <h2>{title}</h2>
+        {all ? (
+          <div className="buttons">
+            <label className="search">
+              <Search />
+              <input
+                type="search"
+                placeholder="Search cases"
+                aria-label="Search cases"
+                value={query}
+                onChange={(e) => set(e.target.value)}
+              />
+            </label>
+            <select
+              aria-label="Filter status"
+              value={filter}
+              onChange={(e) => choose(e.target.value)}
             >
-              <span className="nav-icon">{item.icon}</span>
-              {item.name}
+              {[
+                'All',
+                'Active',
+                'Incoming',
+                'Matching',
+                'Pending',
+                'Accepted',
+                'En route',
+                'Arrived',
+                'Cancelled',
+              ].map((f) => (
+                <option key={f}>{f}</option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <button className="link" onClick={() => go('Cases')}>
+            View all <ArrowRight />
+          </button>
+        )}
+      </div>
+      {rows.length ? (
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                {[
+                  'Case ID',
+                  'Ambulance',
+                  'Emergency',
+                  'Hospital',
+                  'Status',
+                  'Drive time',
+                  '',
+                ].map((t) => (
+                  <th key={t}>{t}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.slice(0, all ? undefined : 5).map((c) => (
+                <tr key={c.id} onClick={() => show(c.id)}>
+                  <td>
+                    <button className="link">{code(c)}</button>
+                  </td>
+                  <td>{c.unit}</td>
+                  <td>{c.need}</td>
+                  <td>
+                    {sites.find((h) => h.id === c.site)?.name || 'Unassigned'}
+                  </td>
+                  <td>
+                    <CaseStatus c={c} />
+                    {c.status === 'Pending' && <Elapsed since={alertedAt(c)} />}
+                  </td>
+                  <td>
+                    {active(c) && c.trip?.eta != null
+                      ? c.trip.eta + ' min'
+                      : '—'}
+                  </td>
+                  <td>
+                    <ChevronRight />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="empty">
+          <Inbox />
+          <strong>{cases.length ? 'No matching cases' : 'No cases yet'}</strong>
+          <p>
+            {cases.length
+              ? 'Try another search or status.'
+              : 'Cases will appear here when crews register them.'}
+          </p>
+        </div>
+      )}
+    </section>
+  )
+}
+function HospitalView({
+  state,
+  h,
+  page,
+  session,
+  renderCase,
+  show,
+  go,
+  editing,
+}) {
+  const [drafts, store] = useState({})
+  const draft = drafts[h.id]
+  function setDraft(value) {
+    store((old) => ({ ...old, [h.id]: value }))
+    editing(value ? h.id : null)
+  }
+
+  const [initial, filter] = useState('All')
+  function drill(index) {
+    if (index > 1) {
+      go('Readiness')
+      return
+    }
+    filter(index === 0 ? 'Pending' : 'Incoming')
+    go('History')
+  }
+  if (page === 'Overview' && initial !== 'All') filter('All')
+  const cases = state.cases.filter((c) => c.site === h.id),
+    inbound = cases
+      .filter(active)
+      .sort(
+        (a, b) =>
+          Number(b.status === 'Pending') - Number(a.status === 'Pending') ||
+          b.severity - a.severity ||
+          alertedAt(a) - alertedAt(b),
+      )
+  const pending = inbound.filter((c) => c.status === 'Pending')
+  const readiness = (
+    <Readiness
+      key={h.id}
+      draft={draft}
+      set={setDraft}
+      h={h}
+      needs={state.needs}
+      save={(values) =>
+        session.run(async () => {
+          await api('sites/' + h.id, values)
+          return 'Readiness updated'
+        })
+      }
+    />
+  )
+  if (page === 'History')
+    return (
+      <Queue
+        title="Case history"
+        initial={initial}
+        cases={cases}
+        sites={state.hospitals}
+        show={show}
+        all
+      />
+    )
+  if (page === 'Readiness')
+    return (
+      <div className="split">
+        {readiness}
+        <Network sites={[h]} title={h.name} />
+      </div>
+    )
+  return (
+    <>
+      <Stats
+        open={drill}
+        items={[
+          ['Pending alerts', pending.length, Inbox, 'gold'],
+          [
+            'Incoming units',
+            inbound.filter(incoming).length,
+            Ambulance,
+            'blue',
+          ],
+          ['General beds', h.beds - h.icu, BedDouble, 'green'],
+          ['ICU beds', h.icu, Activity, 'purple'],
+        ]}
+      />
+      <div className="split inbox">
+        <div className="stack">
+          <div className="row">
+            <h2>Incoming cases</h2>
+            <button className="link" onClick={() => go('History')}>
+              View history <ArrowRight />
+            </button>
+          </div>
+          {inbound.length ? (
+            inbound.map(renderCase)
+          ) : (
+            <div className="card empty">
+              <CheckCircle2 />
+              <h2>Inbox clear</h2>
+              <p>
+                {h.open
+                  ? 'Pre-alerts for ' + h.name + ' will appear here.'
+                  : 'Receiving is paused at this hospital.'}
+              </p>
+            </div>
+          )}
+          <Network
+            sites={[h]}
+            show={show}
+            units={inbound}
+            title="Inbound map"
+          />
+        </div>
+        {readiness}
+      </div>
+    </>
+  )
+}
+function Dispatch({ state, page, show, go }) {
+  const { cases, hospitals: sites } = state
+  const [focus, set] = useState(''),
+    [expanded, toggle] = useState(false)
+  const [initial, filter] = useState('All')
+  function drill(index) {
+    set('')
+    toggle(false)
+    if (index === 3) {
+      go('Hospitals')
+      return
+    }
+    filter(['Active', 'Pending', 'En route'][index])
+    go('Cases')
+  }
+  if (page !== 'Cases' && initial !== 'All') filter('All')
+  const units = cases.filter(active)
+  const available = sites.filter((h) => h.open && h.beds)
+  const full = page === 'Hospitals'
+  const selected = sites.find((h) => h.id === focus)
+  const queue = (
+    <Queue
+      {...{ cases, sites, show, go }}
+      initial={page === 'Cases' ? initial : 'All'}
+      key={page}
+      all={page === 'Cases'}
+      title={page === 'Cases' ? 'All cases' : 'Recent cases'}
+    />
+  )
+  if (page === 'Cases') return queue
+  return (
+    <>
+      {!full && (
+        <Stats
+          open={drill}
+          items={[
+            ['Active cases', units.length, Activity, 'blue'],
+            [
+              'Pending alerts',
+              units.filter((c) => c.status === 'Pending').length,
+              Clock3,
+              'gold',
+            ],
+            ['En route', units.filter(moving).length, Ambulance, 'purple'],
+            [
+              'Open hospitals',
+              available.length + '/' + sites.length,
+              Hospital,
+              'green',
+            ],
+          ]}
+        />
+      )}
+      <div className={'split ' + (expanded ? 'expanded' : '')}>
+        <Network
+          sites={selected ? [selected] : sites}
+          show={show}
+          units={selected ? units.filter((c) => c.site === focus) : units}
+          title={selected?.name || 'Live network'}
+          controls={
+            <>
+              {selected && (
+                <button className="link" onClick={() => set('')}>
+                  Reset
+                </button>
+              )}
+              <button
+                className="square"
+                aria-label={expanded ? 'Collapse map' : 'Expand map'}
+                onClick={() => toggle(!expanded)}
+              >
+                {expanded ? <Minimize2 /> : <Maximize2 />}
+              </button>
+            </>
+          }
+        />
+        {!expanded && (
+          <Directory
+            selected={focus}
+            {...{ sites, full, go }}
+            focus={(id) => set(focus === id ? '' : id)}
+          />
+        )}
+      </div>
+      {!full && queue}
+    </>
+  )
+}
+export default function App({ hospital }) {
+  const session = useSession()
+  const { state, online, busy, act, run } = session
+  const [page, navigate] = useState('Overview'),
+    [selection, select] = useState(null),
+    [site, setSite] = useState(
+      new URLSearchParams(location.search).get('site'),
+    ),
+    [open, menu] = useState(false),
+    [edit, editing] = useState(null),
+    [events, journal] = useState(false)
+  function go(name) {
+    navigate(name)
+    window.scrollTo(0, 0)
+  }
+  const role = hospital ? 'Hospital' : 'Dispatch'
+  const pending = state?.cases.filter((c) => c.status === 'Pending') || []
+  const nav = hospital
+    ? [
+        [Inbox, 'Overview'],
+        [SlidersHorizontal, 'Readiness'],
+        [History, 'History'],
+      ]
+    : [
+        [LayoutDashboard, 'Overview'],
+        [ClipboardList, 'Cases'],
+        [Building2, 'Hospitals'],
+      ]
+  const h =
+    state?.hospitals.find(
+      (h) =>
+        h.id ===
+        (site ||
+          edit ||
+          pending[0]?.site ||
+          state.cases.find((c) => c.site && active(c))?.site),
+    ) || state?.hospitals[0]
+  // A dispatcher follows the case. A hospital follows only its own alert.
+  function show(id) {
+    const c = state?.cases.find((item) => item.id === id)
+    select(
+      c
+        ? { id, site: c.site, alert: alertedAt(c), version: c.alertVersion }
+        : null,
+    )
+  }
+  const current =
+    selection &&
+    state?.cases.find(
+      (c) =>
+        c.id === selection.id &&
+        (!hospital ||
+          (c.site === h.id &&
+            c.site === selection.site &&
+            alertedAt(c) === selection.alert &&
+            (selection.version == null ||
+              selection.version === c.alertVersion))),
+    )
+  if (selection && !current) select(null)
+  function renderCase(c) {
+    return (
+      <Case
+        key={hospital ? c.id + ':' + alertedAt(c) : c.id}
+        {...{ c, role, run }}
+        act={(item, action) => {
+          if (hospital && action === 'Accept') setSite(item.site)
+          return act(item, action)
+        }}
+        sites={state.hospitals}
+      />
+    )
+  }
+  useEffect(() => {
+    function close(e) {
+      if (document.querySelector('dialog[open]')) return
+      if (e.key === 'Escape') {
+        select(null)
+        journal(false)
+        menu(false)
+      }
+    }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [])
+  return (
+    <div className="desk">
+      {open && (
+        <button
+          className="shade"
+          aria-label="Close navigation"
+          onClick={() => menu(false)}
+        />
+      )}
+      <aside className={open ? 'opened' : ''}>
+        <Brand />
+        <div className="workspace">
+          {hospital ? <Hospital /> : <RadioTower />}
+          <div>
+            <small>Workspace</small>
+            <strong>{role} center</strong>
+          </div>
+        </div>
+        <nav>
+          <small>Menu</small>
+          {nav.map(([Icon, name]) => (
+            <button
+              key={name}
+              className={name === page ? 'selected' : ''}
+              onClick={() => {
+                go(name)
+                menu(false)
+              }}
+            >
+              <Icon />
+              {name}
+              {name === (hospital ? 'Overview' : 'Cases') &&
+                pending.length > 0 && <b className="num">{pending.length}</b>}
             </button>
           ))}
         </nav>
-        <div className="sidebar-bottom">
-          <div className="support-icon">?</div>
-          <div><strong>Need assistance?</strong><span>Contact dispatch support</span></div>
+        <nav>
+          <small>Other portals</small>
+          {desks
+            .filter(([, name]) => name !== role)
+            .map(([path, name, Icon]) => (
+              <a href={path} target="_blank" rel="noreferrer" key={path}>
+                <Icon />
+                {name}
+                <ArrowUpRight />
+              </a>
+            ))}
+        </nav>
+        <div className="foot">
+          <div>
+            <MapPin />
+            Mumbai, India
+          </div>
+          <small>
+            Simulation only
+            <br />
+            No emergency dispatch
+          </small>
         </div>
       </aside>
-
-      <main className="main-content">
-        <header className="topbar">
-          <div>
-            <p className="breadcrumb">Ambulance Portal / {activePage}</p>
-            <h1>{activePage}</h1>
+      <div className="surface">
+        <header>
+          <div className="buttons">
+            <button
+              className="square menu"
+              onClick={() => menu(true)}
+              aria-label="Navigation"
+            >
+              <PanelLeft />
+            </button>
+            <span>{role}</span>
+            <ChevronRight />
+            <strong>{page}</strong>
           </div>
-          <div className="profile-area">
-            <div className="online-status"><span className="status-dot"></span>Online</div>
-            <div className="profile-avatar">A1</div>
-            <div className="profile-info"><strong>Ambulance Unit 01</strong><span>Driver Dashboard</span></div>
+          <div className="buttons">
+            <Clock />
+            <button
+              className="square bell"
+              aria-label="Recent activity"
+              onClick={() => journal(true)}
+            >
+              <Bell />
+              {pending.length > 0 && <i />}
+            </button>
+            <Signal online={online} />
+            <div className="avatar">{hospital ? 'HC' : 'DC'}</div>
           </div>
         </header>
-
-        {activePage === 'Emergency' ? (
-          <EmergencyPage status={emergencyStatus} setStatus={setEmergencyStatus} request={activeRequest} />
-        ) : activePage === 'Dashboard' ? (
-          <>
-            <section className="welcome-section">
-              <div><h2>Good evening, Team! 👋</h2><p>Here is your ambulance operations overview.</p></div>
-              <span className="date-label">LIVE OPERATIONS</span>
-            </section>
-
-            <section className="stats-grid">
-              <article className="stat-card">
-                <div className="stat-top"><span>Active Emergencies</span><span className="stat-icon red-icon">🚨</span></div>
-                <h3>02</h3><p className="stat-note">Currently assigned cases</p>
-              </article>
-              <article className="stat-card">
-                <div className="stat-top"><span>Ambulance Status</span><span className="stat-icon green-icon">✓</span></div>
-                <h3 className="green-text">Available</h3><p className="stat-note">Unit is online and connected</p>
-              </article>
-              <article className="stat-card">
-                <div className="stat-top"><span>Current Priority</span><span className="stat-icon yellow-icon">!</span></div>
-                <h3 className="yellow-text">High</h3><p className="stat-note">Priority of demo case</p>
-              </article>
-            </section>
-
-            <section className="panel" style={{ marginTop: '24px' }}>
-              <div className="panel-heading">
-                <div><h2>Hospital Availability</h2><p>Live resource availability · City General Hospital</p></div>
-                <span className="live-badge">LIVE</span>
-              </div>
-              <div className="hospital-stats">
-                <div className="hospital-stat-card"><span>General Beds</span><h2 className="stat-green">{hospitalResources.generalBeds}</h2></div>
-                <div className="hospital-stat-card"><span>ICU Beds</span><h2 className="stat-green">{hospitalResources.icuBeds}</h2></div>
-                <div className="hospital-stat-card"><span>Ventilators</span><h2 className="stat-green">{hospitalResources.ventilators}</h2></div>
-              </div>
-              <p className={hospitalResources.hospitalReady ? 'green-text' : 'red-text'}>
-                {hospitalResources.hospitalReady ? 'Hospital Ready to Receive Emergencies' : 'Hospital Currently Not Ready'}
+        <Message session={session} />
+        <main>
+          {!online && state && (
+            <div className="previous" role="status">
+              Live connection interrupted. Displaying the last received data.{' '}
+              <button className="link" onClick={session.refresh}>
+                Refresh
+              </button>
+            </div>
+          )}
+          <div className="row heading">
+            <div>
+              <h1>
+                {page === 'Overview'
+                  ? hospital
+                    ? 'Hospital dashboard'
+                    : 'Dispatch overview'
+                  : page}
+              </h1>
+              <p>
+                {hospital
+                  ? 'Manage incoming ambulances and available beds.'
+                  : 'Mumbai emergency network · Simulation'}
               </p>
-            </section>
-
-            <section className="content-grid">
-              <article className="panel map-panel">
-                <div className="panel-heading">
-                  <div><h2>Live Tracking</h2><p>Ambulance location and route overview</p></div>
-                  <span className="live-badge"><span className="status-dot"></span>LIVE</span>
-                </div>
-                <div className="map-placeholder">
-                  <div className="map-message"><div className="map-pin">⌖</div><strong>Live Map View</strong><span>Map integration will be added here</span></div>
-                  <div className="map-attribution">Demo map placeholder</div>
-                </div>
-              </article>
-
-              <article className="panel case-panel">
-                <div className="panel-heading">
-                  <div><h2>Emergency Case</h2><p>Current assigned case details</p></div>
-                  <span className="priority-badge">HIGH</span>
-                </div>
-                <div className="case-id">CASE ID: {activeRequest?.id}</div>
-                <div className="case-detail"><span>Patient</span><strong>Demo Patient</strong></div>
-                <div className="case-detail"><span>Pickup Location</span><strong>Location pending</strong></div>
-                <div className="case-detail">
-                  <span>Assigned Hospital</span>
-                  <strong>
-                    {activeRequest?.status === 'Accepted' ? 'City General Hospital' :
-                     activeRequest?.status === 'Rejected' ? 'Searching for backup hospital' : 'Awaiting confirmation'}
-                  </strong>
-                </div>
-                <div className="case-detail">
-                  <span>Hospital Response</span>
-                  <strong className={
-                    activeRequest?.status === 'Accepted' ? 'green-text' :
-                    activeRequest?.status === 'Rejected' ? 'red-text' : 'yellow-text'
-                  }>{activeRequest?.status || 'Pending'}</strong>
-                </div>
-                <button className="primary-button" onClick={() => setActivePage('Emergency')}>
-                  View Emergency Details →
+            </div>
+            {hospital && h ? (
+              <select
+                aria-label="Hospital"
+                value={h.id}
+                onChange={(e) => setSite(e.target.value)}
+              >
+                {state.hospitals.map((s) => (
+                  <option value={s.id} key={s.id}>
+                    {s.name} ({pending.filter((c) => c.site === s.id).length}{' '}
+                    pending)
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <a
+                href="/ambulance/"
+                className="primary"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Ambulance />
+                Open ambulance app
+                <ArrowUpRight />
+              </a>
+            )}
+          </div>
+          <fieldset disabled={busy} className="stack">
+            {hospital &&
+              (site || edit) &&
+              pending.some((c) => c.site !== h.id) && (
+                <button
+                  className="secondary"
+                  onClick={() => {
+                    setSite(pending.find((c) => c.site !== h.id).site)
+                    go('Overview')
+                  }}
+                >
+                  View pending alert at another hospital <ArrowRight />
                 </button>
-              </article>
+              )}
+            {!state ? (
+              <p>Connecting…</p>
+            ) : hospital ? (
+              <HospitalView
+                {...{ state, h, page, session, renderCase, show, go, editing }}
+              />
+            ) : (
+              <Dispatch {...{ state, page, show, go }} />
+            )}
+          </fieldset>
+        </main>
+        {events && state && (
+          <div className="overlay" onClick={() => journal(false)}>
+            <section
+              className="drawer"
+              role="dialog"
+              aria-label="Recent activity"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="row">
+                <h2>Recent activity</h2>
+                <button
+                  className="square"
+                  aria-label="Close activity"
+                  onClick={() => journal(false)}
+                >
+                  <X />
+                </button>
+              </div>
+              <div className="card journal">
+                <h3>{hospital ? h.name : 'Mumbai network'}</h3>
+                {state.cases
+                  .filter((c) => !hospital || c.site === h.id)
+                  .flatMap((c) =>
+                    c.history.map((event, i) => ({ ...event, c, i })),
+                  )
+                  .sort((a, b) => b.at - a.at || b.i - a.i)
+                  .slice(0, 30)
+                  .map(({ c, status, site, at, i }) => (
+                    <button
+                      key={c.id + i}
+                      onClick={() => {
+                        journal(false)
+                        show(c.id)
+                      }}
+                    >
+                      <div>
+                        <strong>
+                          {c.unit} · {code(c)}
+                        </strong>
+                        <p>
+                          {status}
+                          {site ? ' · ' + site : ''}
+                        </p>
+                      </div>
+                      <small>{time(at)}</small>
+                      <ChevronRight />
+                    </button>
+                  ))}
+                {!state.cases.some((c) => !hospital || c.site === h.id) && (
+                  <p>No activity yet.</p>
+                )}
+              </div>
             </section>
-          </>
-        ) : (
-          <div className="panel" style={{ marginTop: '25px' }}>
-            <h2>{activePage}</h2>
-            <p>This section will be developed in the next steps.</p>
           </div>
         )}
-      </main>
+        {current && (
+          <div className="overlay" onClick={() => show('')}>
+            <div
+              className="drawer"
+              role="dialog"
+              aria-label="Case details"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="row">
+                <h2>Case details</h2>
+                <button
+                  aria-label="Close case"
+                  className="square"
+                  onClick={() => show('')}
+                >
+                  <X />
+                </button>
+              </div>
+              <fieldset disabled={busy}>{renderCase(current)}</fieldset>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
-
-export default App

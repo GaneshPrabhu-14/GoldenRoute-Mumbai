@@ -46,3 +46,4 @@ desktop.ini
 # Cache
 .cache/
 .parcel-cache/
+/.local-db/

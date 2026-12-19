@@ -1,0 +1,6 @@
+{
+  "appId": "com.goldenroute.app",
+  "appName": "GoldenRoute Mumbai",
+  "webDir": "dist-mobile",
+  "server": {"url": "http://localhost:5050/ambulance/", "cleartext": true}
+}

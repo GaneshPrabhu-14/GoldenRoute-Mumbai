@@ -1,4 +1,6 @@
 # 🚑 GoldenRoute Mumbai
+> **Working local simulation** — [Start, test and configure GoldenRoute](LOCAL.md). The running pilot uses fictional hospitals and synthetic ranking. The sections below describe the wider product design.
+
 ### Taking Every Patient to the Ready Hospital, Not Just the Nearest.
 
 GoldenRoute is an emergency ambulance routing and hospital coordination platform designed to help ambulance crews identify medically suitable hospitals based on patient requirements, hospital readiness, and estimated travel time.
@@ -258,117 +260,11 @@ GoldenRoute/
 
 ## ⚙️ Getting Started
 
-### Prerequisites
-
-Install the following before running the project:
-
-- Node.js (LTS version recommended)
-- npm
-- Git
-- PostgreSQL with PostGIS support
-- Android Studio (for Android development)
-- Python 3 (for machine learning components)
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/rushi147311/GoldenRoute
-
-cd GoldenRoute
-```
-
-### 2. Frontend Setup
-
-```bash
-cd client
-
-npm install
-
-npm run dev
-```
-
-Frontend development server:
-
-```text
-http://localhost:5173
-```
-
-### 3. Backend Setup
-
-Open another terminal:
-
-```bash
-cd server
-
-npm install
-```
-
-Create a `.env` file inside the `server` directory and configure the environment variables.
-
-Start the backend:
-
-```bash
-npm run dev
-```
-
-Backend server:
-
-```text
-http://localhost:5000
-```
-
-### 4. Database Setup
-
-Create a PostgreSQL database and enable PostGIS.
-
-```sql
-CREATE EXTENSION IF NOT EXISTS postgis;
-```
-
-Execute the database schema:
-
-```bash
-psql -d your_database_name -f database/schema.sql
-```
-
-Configure your PostgreSQL connection string in the backend `.env` file.
-
-### 5. Android Application Setup
-
-From the client directory:
-
-```bash
-npm run build
-
-npx cap sync android
-
-npx cap open android
-```
-
-Android Studio will open the native Android project.
-
-Start an Android emulator, select the emulator as the target device, and click **Run**.
-
----
+Follow [the local setup guide](LOCAL.md) to install dependencies and run `./start-local.sh`. The local simulation uses embedded PostgreSQL and PostGIS by default.
 
 ## 🔐 Environment Variables
 
-Create `server/.env`:
-
-```env
-PORT=5000
-NODE_ENV=development
-
-CLIENT_URL=http://localhost:5173
-
-DATABASE_URL=your_postgresql_connection_string
-
-JWT_SECRET=your_secure_jwt_secret
-
-OSRM_URL=https://router.project-osrm.org
-
-WEATHER_API_URL=https://api.open-meteo.com/v1/forecast
-```
+The local demo works without an environment file. See [server/.env.example](server/.env.example) for optional settings and [the storage guide](LOCAL.md#storage) for Aiven.
 
 ### Important
 
@@ -430,36 +326,16 @@ ORDER BY distance_meters;
 
 ## 🔌 API Structure
 
-The backend is organized around REST API endpoints.
+The local demo serves the following endpoints. Socket.IO emits `changed` after committed mutations so clients can refresh their views.
 
-| Module | Endpoint | Purpose |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| Authentication | `/api/auth` | User registration and login |
-| Emergencies | `/api/emergencies` | Register and manage emergencies |
-| Hospitals | `/api/hospitals` | Hospital information and availability |
-| Ambulances | `/api/ambulances` | Ambulance information and locations |
-| Dispatch | `/api/dispatch` | Hospital matching and dispatch |
-| Health | `/api/health` | Backend health check |
-
-### Example Health Check
-
-```http
-GET http://localhost:5000/api/health
-```
-
-Expected response:
-
-```json
-{
-  "success": true,
-  "status": "healthy",
-  "service": "GoldenRoute Backend"
-}
-```
-
-*These are planned API routes; only implemented and tested routes should be considered operational.*
-
----
+| GET | `/api/state` | Staff simulation state |
+| POST | `/api/sites/:id` | Update readiness, capacity and services |
+| POST | `/api/cases` | Register a case |
+| GET | `/api/cases/:id/matches` | Rank candidates |
+| POST | `/api/cases/:id` | Alert, accept, decline, depart, locate, arrive or cancel |
+| POST | `/api/family` | Read a limited update with a case ID and link token |
 
 ## 🌐 External Services
 

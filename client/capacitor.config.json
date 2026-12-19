@@ -1,5 +1,5 @@
 {
   "appId": "com.goldenroute.app",
   "appName": "GoldenRoute Mumbai",
-  "webDir": "dist"
+  "webDir": "dist-mobile"
 }
