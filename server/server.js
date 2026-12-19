@@ -1,0 +1,242 @@
+import 'dotenv/config'
+import express from 'express'
+import { createServer } from 'node:http'
+import { randomUUID, randomBytes } from 'node:crypto'
+import { Server } from 'socket.io'
+import { z } from 'zod'
+import { database, needs } from './db.js'
+import { eligible, match, route } from './matching.js'
+
+const { db, transaction, close } = await database()
+const app = express(),
+  server = createServer(app)
+const io = new Server(server)
+const point = z.object({
+  lat: z.number().min(18.8).max(19.4),
+  lng: z.number().min(72.7).max(73.1),
+})
+const intake = point.extend({
+  unit: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9 -]{1,18}$/),
+  age: z.number().int().min(0).max(120).nullable(),
+  need: z.enum(needs),
+  severity: z.number().int().min(1).max(5),
+  icu: z.boolean(),
+})
+const readiness = z
+  .object({
+    open: z.boolean(),
+    beds: z.number().int().min(0).max(999),
+    icu: z.number().int().min(0).max(999),
+    services: z.array(z.enum(needs)),
+  })
+  .refine((v) => v.icu <= v.beds)
+function check(
+  ok,
+  message = 'Case changed. Refresh and try again.',
+  status = 409,
+) {
+  if (!ok) throw Object.assign(new Error(message), { status })
+}
+async function get(client, table, id, lock = false) {
+  const { rows } = await client.query(
+    'SELECT data FROM gr_demo_' +
+      table +
+      ' WHERE id=$1' +
+      (lock ? ' FOR UPDATE' : ''),
+    [id],
+  )
+  check(rows.length, 'Record not found', 404)
+  return rows[0].data
+}
+async function save(client, table, data) {
+  await client.query('UPDATE gr_demo_' + table + ' SET data=$1 WHERE id=$2', [
+    JSON.stringify(data),
+    data.id,
+  ])
+}
+function event(c, status, site) {
+  c.status = status
+  c.version++
+  c.history.push({ status, site, at: Date.now() })
+}
+function changed(res, data) {
+  io.emit('changed')
+  res.json(data)
+}
+app.use(express.json({ limit: '12kb' }))
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store')
+  if (
+    !['localhost', '127.0.0.1', '[::1]'].includes(req.hostname) ||
+    (req.method === 'POST' && !req.is('application/json'))
+  )
+    return res.sendStatus(403)
+  next()
+})
+app.get('/api/state', async (req, res) => {
+  const hospitals = (
+    await db.query('SELECT data FROM gr_demo_sites ORDER BY id')
+  ).rows.map((r) => r.data)
+  const cases = (
+    await db.query(
+      "SELECT data FROM gr_demo_cases WHERE data->>'status' NOT IN ('Arrived','Cancelled') OR created>now()-interval '24 hours' ORDER BY created DESC",
+    )
+  ).rows.map((r) => r.data)
+  res.json({ hospitals, cases, needs })
+})
+app.post('/api/sites/:id', async (req, res) => {
+  const patch = readiness.parse(req.body)
+  await transaction(async (tx) => {
+    const h = await get(tx, 'sites', req.params.id, true)
+    check(
+      req.body.updated === h.updated,
+      'Readiness changed. Check the latest values.',
+    )
+    await save(tx, 'sites', { ...h, ...patch, updated: Date.now() })
+  })
+  changed(res, { ok: true })
+})
+app.post('/api/cases', async (req, res) => {
+  const c = {
+    ...intake.parse(req.body),
+    id: randomUUID(),
+    version: 0,
+    history: [],
+    declined: [],
+    token: randomBytes(24).toString('hex'),
+    expires: Date.now() + 21600000,
+  }
+  event(c, 'Matching')
+  await db.query('INSERT INTO gr_demo_cases(id,data) VALUES($1,$2)', [
+    c.id,
+    JSON.stringify(c),
+  ])
+  changed(res, c)
+})
+app.get('/api/cases/:id/matches', async (req, res) => {
+  const c = await get(db, 'cases', req.params.id)
+  check(c.status === 'Matching')
+  res.json(await match(db, c))
+})
+app.post('/api/cases/:id', async (req, res) => {
+  const { action, version, site } = z
+    .object({
+      action: z.enum([
+        'Alert',
+        'Accept',
+        'Decline',
+        'Withdraw',
+        'Depart',
+        'Arrive',
+        'Cancel',
+        'Locate',
+      ]),
+      version: z.number().int(),
+      site: z.string().optional(),
+    })
+    .parse(req.body)
+  const prior = await get(db, 'cases', req.params.id)
+  const allowed = {
+    Matching: ['Alert', 'Cancel'],
+    Pending: ['Accept', 'Decline', 'Withdraw', 'Cancel'],
+    Accepted: ['Depart', 'Cancel', 'Locate'],
+    'En route': ['Arrive', 'Locate'],
+  }
+  check(version === prior.version && allowed[prior.status]?.includes(action))
+  const position = action === 'Locate' ? point.parse(req.body) : {}
+  let trip
+  if (action === 'Alert' || action === 'Locate') {
+    const h = await get(
+      db,
+      'sites',
+      action === 'Alert' ? site || '' : prior.site,
+    )
+    trip = await route({ ...prior, ...position }, h)
+  }
+  const result = await transaction(async (tx) => {
+    const c = await get(tx, 'cases', prior.id, true)
+    check(c.version === version)
+    if (action === 'Alert' || action === 'Accept') {
+      const h = await get(tx, 'sites', site || '', true)
+      check(eligible(c, h), 'Hospital no longer available. Refresh matches.')
+      if (action === 'Alert') {
+        Object.assign(c, { site, trip })
+        event(c, 'Pending', h.name)
+      } else {
+        check(c.site === site)
+        h.beds--
+        if (c.icu) h.icu--
+        h.updated = Date.now()
+        await save(tx, 'sites', h)
+        event(c, 'Accepted', h.name)
+      }
+    } else if (action === 'Decline' || action === 'Withdraw') {
+      check(site === c.site)
+      if (action === 'Decline') c.declined.push(site)
+      event(
+        c,
+        action === 'Decline' ? 'Declined' : 'Withdrawn',
+        (await get(tx, 'sites', site)).name,
+      )
+      delete c.site
+      delete c.trip
+      event(c, 'Matching')
+    } else if (action === 'Cancel') {
+      if (c.status === 'Accepted') {
+        const h = await get(tx, 'sites', c.site, true)
+        h.beds++
+        if (c.icu) h.icu++
+        h.updated = Date.now()
+        await save(tx, 'sites', h)
+      }
+      event(c, 'Cancelled')
+    } else if (action === 'Locate') {
+      Object.assign(c, position, { trip })
+      c.version++
+    } else event(c, action === 'Depart' ? 'En route' : 'Arrived')
+    await save(tx, 'cases', c)
+    return c
+  })
+  changed(res, result)
+})
+app.post('/api/family', async (req, res) => {
+  const { id, token } = z
+    .object({ id: z.uuid(), token: z.string().length(48) })
+    .parse(req.body)
+  const c = await get(db, 'cases', id)
+  check(
+    c.token === token && Date.now() < c.expires,
+    'Invalid or expired link',
+    403,
+  )
+  const confirmed = ['Accepted', 'En route', 'Arrived'].includes(c.status)
+  res.json({
+    status: c.status,
+    destination: confirmed ? (await get(db, 'sites', c.site)).name : null,
+    eta: confirmed && c.status !== 'Arrived' ? c.trip.eta : null,
+    asOf: confirmed ? c.trip.asOf : null,
+  })
+})
+app.use(express.static('../client/dist'))
+app.use((err, req, res, next) => {
+  if (err instanceof z.ZodError || err.status === 400)
+    return res
+      .status(400)
+      .json({ error: 'Check your inputs, Mumbai coordinates and bed counts.' })
+  if (!err.status) console.error(err.name, err.code)
+  res
+    .status(err.status || 500)
+    .json({ error: err.status ? err.message : 'Service unavailable' })
+})
+server.listen(Number(process.env.PORT || 5050), '127.0.0.1', () =>
+  console.log('GoldenRoute on http://127.0.0.1:' + server.address().port),
+)
+for (const sig of ['SIGTERM', 'SIGINT'])
+  process.once(sig, async () => {
+    io.close()
+    await close()
+    process.exit()
+  })
