@@ -88,12 +88,38 @@ try {
   const family = await opened
   await see('En route', family)
   await see('Waiting for hospital confirmation', family)
+  await see('Ambulance departed', family)
+  assert.equal(
+    await family
+      .locator('.step.complete')
+      .getByText('Hospital confirmed')
+      .count(),
+    0,
+  )
   await page.bringToFront()
   await button('Update GPS & ETA')
   await see('Position · 19.021, 72.844')
+  await button('Recent activity', hospital)
+  await hospital.locator('.journal button').first().click()
+  await hospital.getByRole('dialog', { name: 'Case details' }).waitFor()
   await button('Change hospital')
   await button('Withdraw alert')
   await see('Hospital matches')
+  await hospital
+    .getByRole('dialog', { name: 'Case details' })
+    .waitFor({ state: 'hidden', timeout: 2000 })
+  await button('Beds')
+  await page.context().setGeolocation({ latitude: 19.022, longitude: 72.845 })
+  await button('Update GPS for matching')
+  await see('Position · 19.022, 72.845')
+  await page.locator('.match').first().waitFor()
+  assert.equal(
+    await page
+      .getByRole('button', { name: 'Beds', exact: true })
+      .getAttribute('aria-pressed'),
+    'true',
+  )
+  await page.context().setGeolocation({ latitude: 19.021, longitude: 72.844 })
   await button('Pre-alert')
   await see('Pending', dispatch)
   await hospital.screenshot({ path: '/private/tmp/gr-hospital.png' })
@@ -110,6 +136,21 @@ try {
     .waitFor()
   await page.reload()
   await see('Hospital matches')
+  await hospital
+    .getByRole('dialog', { name: 'Case details' })
+    .waitFor({ state: 'hidden', timeout: 2000 })
+  await button('Beds')
+  await page.context().setGeolocation({ latitude: 19.022, longitude: 72.845 })
+  await button('Update GPS for matching')
+  await see('Position · 19.022, 72.845')
+  await page.locator('.match').first().waitFor()
+  assert.equal(
+    await page
+      .getByRole('button', { name: 'Beds', exact: true })
+      .getAttribute('aria-pressed'),
+    'true',
+  )
+  await page.context().setGeolocation({ latitude: 19.021, longitude: 72.844 })
   await button('Pre-alert')
   await button('Accept', hospital)
   await see('Hospital confirmed')

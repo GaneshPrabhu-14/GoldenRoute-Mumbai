@@ -66,6 +66,41 @@ function changed(res, data) {
   io.emit('changed')
   res.json(data)
 }
+// Record the alert or GPS fix first. Only the latest lookup may supply its ETA.
+// A hospital decision can change the case version without changing the route.
+function requestTrip(c) {
+  c.trip = {
+    line: [],
+    eta: null,
+    km: null,
+    asOf: Date.now(),
+    lookup: randomUUID(),
+  }
+}
+async function resolveTrip(snapshot) {
+  const h = await get(db, 'sites', snapshot.site)
+  const trip = await route(snapshot, h)
+  const applied = await transaction(async (tx) => {
+    const c = await get(tx, 'cases', snapshot.id, true)
+    if (c.site !== snapshot.site || c.trip?.lookup !== snapshot.trip.lookup)
+      return false
+    c.trip = trip
+    await save(tx, 'cases', c)
+    return true
+  })
+  if (applied) io.emit('changed')
+}
+function scheduleTrip(c) {
+  resolveTrip(c).catch((err) =>
+    console.error('Route update failed', err.name, err.code),
+  )
+}
+// Recover lookups interrupted by a server restart.
+const unfinished = await db.query(
+  "SELECT data FROM gr_demo_cases WHERE data->'trip'->>'lookup' IS NOT NULL",
+)
+for (const row of unfinished.rows) scheduleTrip(row.data)
+
 app.use(express.json({ limit: '12kb' }))
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store')
@@ -149,13 +184,22 @@ app.post('/api/cases/:id', async (req, res) => {
       ((c.status === 'Pending' &&
         ['Accept', 'Decline', 'Withdraw'].includes(action)) ||
         (action === 'Depart' && c.status === 'Accepted') ||
-        // A route lookup can finish just after the hospital accepts.
+        // A GPS fix can arrive just after the hospital accepts.
         (action === 'Locate' &&
           c.status === 'En route' &&
           c.version === version + 1 &&
           c.history.at(-1).status === 'Accepted' &&
           c.acceptedVersion === c.version))
-    check(c.version === version || independent)
+    // The device may still be obtaining a GPS fix when an alert is closed.
+    // Accept only the first fix from immediately before that transition.
+    const reroutingFix =
+      action === 'Locate' &&
+      c.status === 'Matching' &&
+      !!c.departedAt &&
+      c.lastAlert?.site === site &&
+      c.lastAlert?.version === version &&
+      c.version === version + 2
+    check(c.version === version || independent || reroutingFix)
     const allowed = {
       Matching: c.departedAt
         ? ['Alert', 'Locate', 'Cancel']
@@ -174,15 +218,6 @@ app.post('/api/cases/:id', async (req, res) => {
   }
   validate(prior)
   const position = action === 'Locate' ? point.parse(req.body) : {}
-  let trip
-  if (action === 'Alert' || (action === 'Locate' && prior.site)) {
-    const h = await get(
-      db,
-      'sites',
-      action === 'Alert' ? site || '' : prior.site,
-    )
-    trip = await route({ ...prior, ...position }, h)
-  }
   const result = await transaction(async (tx) => {
     const c = await get(tx, 'cases', prior.id, true)
     validate(c)
@@ -192,7 +227,9 @@ app.post('/api/cases/:id', async (req, res) => {
       const h = await get(tx, 'sites', site || '', true)
       check(eligible(c, h), 'Hospital no longer available. Refresh matches.')
       if (action === 'Alert') {
-        Object.assign(c, { site, trip })
+        delete c.lastAlert
+        c.site = site
+        requestTrip(c)
         event(c, 'Pending', h.name)
         c.alertVersion = c.version
       } else {
@@ -206,6 +243,7 @@ app.post('/api/cases/:id', async (req, res) => {
       }
     } else if (action === 'Decline' || action === 'Withdraw') {
       check(site === c.site)
+      c.lastAlert = { site, version: c.version }
       if (action === 'Decline') c.declined.push(site)
       event(
         c,
@@ -227,7 +265,7 @@ app.post('/api/cases/:id', async (req, res) => {
       event(c, 'Cancelled')
     } else if (action === 'Locate') {
       Object.assign(c, position)
-      if (trip) c.trip = trip
+      if (c.site) requestTrip(c)
       c.version++
     } else if (action === 'Depart') {
       // Travel is independent of the receiving hospital's decision.
@@ -239,10 +277,14 @@ app.post('/api/cases/:id', async (req, res) => {
       )
       c.departedAt = c.history.at(-1).at
     } else event(c, 'Arrived')
+    if (['Cancelled', 'Arrived'].includes(c.status) && c.trip)
+      delete c.trip.lookup
     await save(tx, 'cases', c)
     return c
   })
   changed(res, result)
+  if ((action === 'Alert' || action === 'Locate') && result.trip?.lookup)
+    scheduleTrip(result)
 })
 app.post('/api/family', async (req, res) => {
   const { id, token } = z
@@ -261,6 +303,7 @@ app.post('/api/family', async (req, res) => {
       ? { moving: true }
       : {}),
     destination: confirmed ? (await get(db, 'sites', c.site)).name : null,
+    ...(confirmed && c.trip.lookup ? { calculating: true } : {}),
     eta: confirmed && c.status !== 'Arrived' ? c.trip.eta : null,
     asOf: confirmed ? c.trip.asOf : null,
   })

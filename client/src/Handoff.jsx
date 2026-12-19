@@ -103,12 +103,19 @@ export function JourneyBar({ status, travelling }) {
     </ol>
   )
 }
-export function Estimate({ eta, asOf, km }) {
+export function Estimate({ eta, asOf, km, lookup }) {
   const [now, set] = useState(() => Date.now())
   useEffect(() => {
     const timer = setInterval(() => set(Date.now()), 30000)
     return () => clearInterval(timer)
   }, [])
+  if (lookup)
+    return (
+      <div className="route-estimate" role="status">
+        <Clock3 />
+        Calculating route…
+      </div>
+    )
   const old = now - asOf > 300000
   return (
     <div className={'route-estimate ' + (old ? 'stale' : '')}>

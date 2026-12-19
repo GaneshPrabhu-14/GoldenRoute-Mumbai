@@ -470,7 +470,7 @@ export default function App({ hospital }) {
   const session = useSession()
   const { state, online, busy, act, run } = session
   const [page, navigate] = useState('Overview'),
-    [id, show] = useState(''),
+    [selection, select] = useState(null),
     [site, setSite] = useState(
       new URLSearchParams(location.search).get('site'),
     ),
@@ -503,11 +503,32 @@ export default function App({ hospital }) {
           pending[0]?.site ||
           state.cases.find((c) => c.site && active(c))?.site),
     ) || state?.hospitals[0]
-  const current = state?.cases.find((c) => c.id === id)
+  // A dispatcher follows the case. A hospital follows only its own alert.
+  function show(id) {
+    const c = state?.cases.find((item) => item.id === id)
+    select(
+      c
+        ? { id, site: c.site, alert: alertedAt(c), version: c.alertVersion }
+        : null,
+    )
+  }
+  const current =
+    selection &&
+    state?.cases.find(
+      (c) =>
+        c.id === selection.id &&
+        (!hospital ||
+          (c.site === h.id &&
+            c.site === selection.site &&
+            alertedAt(c) === selection.alert &&
+            (selection.version == null ||
+              selection.version === c.alertVersion))),
+    )
+  if (selection && !current) select(null)
   function renderCase(c) {
     return (
       <Case
-        key={c.id}
+        key={hospital ? c.id + ':' + alertedAt(c) : c.id}
         {...{ c, role, run }}
         act={(item, action) => {
           if (hospital && action === 'Accept') setSite(item.site)
@@ -521,7 +542,7 @@ export default function App({ hospital }) {
     function close(e) {
       if (document.querySelector('dialog[open]')) return
       if (e.key === 'Escape') {
-        show('')
+        select(null)
         journal(false)
         menu(false)
       }

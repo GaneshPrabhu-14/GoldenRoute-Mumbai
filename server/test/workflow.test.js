@@ -188,7 +188,22 @@ test('departure before confirmation survives GPS, decline and rerouting without 
   assert.equal(reroute.status, 'Matching')
   assert.equal(reroute.departedAt, moving.departedAt)
   assert.equal(reroute.trip, undefined)
-  const position = await update(reroute, 19.026)
+  const lateFix = await update(located, 19.025)
+  assert.equal(lateFix.status, 'Matching')
+  assert.equal(lateFix.lat, 19.025)
+  assert.equal(lateFix.trip, undefined)
+  await api(
+    'cases/' + located.id,
+    {
+      action: 'Locate',
+      version: located.version,
+      site: located.site,
+      lat: 19.023,
+      lng: 72.84,
+    },
+    409,
+  )
+  const position = await update(lateFix, 19.026)
   assert.equal(position.lat, 19.026)
   assert.equal(position.trip, undefined)
   const withdrawn = await change(

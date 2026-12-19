@@ -115,7 +115,24 @@ export async function route(c, h) {
       coords(h) +
       '?overview=simplified&geometries=geojson',
   )
-  const r = result?.routes?.[0]
+  const candidate = result?.routes?.[0]
+  const coordsList = candidate?.geometry?.coordinates
+  const valid =
+    Number.isFinite(candidate?.duration) &&
+    candidate.duration >= 0 &&
+    Number.isFinite(candidate.distance) &&
+    candidate.distance >= 0 &&
+    Array.isArray(coordsList) &&
+    coordsList.length >= 2 &&
+    coordsList.every(
+      (point) =>
+        Array.isArray(point) &&
+        Number.isFinite(point[0]) &&
+        Number.isFinite(point[1]) &&
+        Math.abs(point[0]) <= 180 &&
+        Math.abs(point[1]) <= 90,
+    )
+  const r = valid ? candidate : null
   return {
     line: r?.geometry?.coordinates.map(([lng, lat]) => [lat, lng]) || [],
     eta: r ? Math.ceil(r.duration / 60) : null,

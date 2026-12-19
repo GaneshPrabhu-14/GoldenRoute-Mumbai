@@ -218,7 +218,7 @@ function Intake({ state, run, create }) {
 }
 function Matches({ c, act, sites }) {
   const [sort, order] = useState('Ranked')
-  const revision = sites.map((h) => h.updated).join('/')
+  const revision = [c.lat, c.lng, ...sites.map((h) => h.updated)].join('/')
 
   const [result, set] = useState(null),
     [attempt, retry] = useState(0)
@@ -431,7 +431,7 @@ export default function Ambulance() {
                 {c.status === 'Matching' ? (
                   <>
                     <Matches
-                      key={c.id + c.version}
+                      key={c.id}
                       c={c}
                       act={act}
                       sites={state.hospitals}

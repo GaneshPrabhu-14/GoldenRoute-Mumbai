@@ -19,6 +19,8 @@ const access = id && token ? { id, token } : null
 const languages = {
   en: {
     name: 'English',
+    departed: 'Ambulance departed',
+    calculating: 'Calculating route…',
     heading: 'Family updates',
     portal: 'Family portal',
     open: 'Follow a journey',
@@ -55,6 +57,8 @@ const languages = {
   },
   hi: {
     name: 'हिन्दी',
+    departed: 'एम्बुलेंस रवाना हुई',
+    calculating: 'रास्ते की गणना हो रही है…',
     heading: 'परिवार के लिए जानकारी',
     portal: 'परिवार पोर्टल',
     open: 'यात्रा की जानकारी देखें',
@@ -90,6 +94,8 @@ const languages = {
   },
   mr: {
     name: 'मराठी',
+    departed: 'रुग्णवाहिका निघाली',
+    calculating: 'मार्ग शोधत आहोत…',
     heading: 'कुटुंबासाठी माहिती',
     portal: 'कुटुंब पोर्टल',
     open: 'प्रवासाची माहिती पहा',
@@ -176,6 +182,9 @@ function Journey({ t }) {
     'En route',
     'Arrived',
   ].indexOf(status)
+  // Departure can precede the first confirmation or a new hospital search.
+  const steps = moving ? [3, 0, 1, 2, 4] : [0, 1, 2, 3, 4]
+  const progress = steps.indexOf(index)
   return (
     <>
       <section className="familyhero" aria-live="polite">
@@ -202,16 +211,18 @@ function Journey({ t }) {
         {destination && index !== 4 && (
           <div className="estimate">
             <Clock3 />
-            {eta === null
-              ? t.unknown
-              : eta +
-                ' ' +
-                t.minutes +
-                ' · ' +
-                t.estimate +
-                ' ' +
-                time(asOf) +
-                ' IST'}
+            {state.calculating
+              ? t.calculating
+              : eta === null
+                ? t.unknown
+                : eta +
+                  ' ' +
+                  t.minutes +
+                  ' · ' +
+                  t.estimate +
+                  ' ' +
+                  time(asOf) +
+                  ' IST'}
             {eta !== null && received - asOf > 300000 && <small>{t.old}</small>}
           </div>
         )}
@@ -222,14 +233,14 @@ function Journey({ t }) {
           {index < 0 ? (
             <p>{t.cancel}</p>
           ) : (
-            t.steps.map((label, i) => (
+            steps.map((stage, i) => (
               <div
                 key={i}
-                aria-current={i === index ? 'step' : undefined}
-                className={'step ' + (i <= index ? 'complete' : '')}
+                aria-current={i === progress ? 'step' : undefined}
+                className={'step ' + (i <= progress ? 'complete' : '')}
               >
-                <span>{i <= index ? <Check /> : i + 1}</span>
-                {label}
+                <span>{i <= progress ? <Check /> : i + 1}</span>
+                {moving && stage === 3 ? t.departed : t.steps[stage]}
               </div>
             ))
           )}
