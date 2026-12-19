@@ -26,7 +26,7 @@ import {
 } from 'lucide-react'
 import { useSession, gps, api, active, code, time } from './api'
 import { Confirm } from './Handoff'
-import { Case, Brand, Signal, Message } from './Shared'
+import { Case, Brand, Signal, Message, CaseStatus } from './Shared'
 import Network from './Network'
 import './mobile.css'
 
@@ -413,9 +413,7 @@ export default function Ambulance() {
                         {item.unit} · {code(item)}
                       </p>
                     </div>
-                    <span className="badge" data-status={item.status}>
-                      {item.status}
-                    </span>
+                    <CaseStatus c={item} />
                     <ChevronRight />
                   </a>
                 ))}

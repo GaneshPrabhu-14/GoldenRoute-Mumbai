@@ -57,8 +57,8 @@ async function save(client, table, data) {
     data.id,
   ])
 }
-function event(c, status, site) {
-  c.status = status
+function event(c, status, site, nextStatus = status) {
+  c.status = nextStatus
   c.version++
   c.history.push({ status, site, at: Date.now() })
 }
@@ -139,16 +139,43 @@ app.post('/api/cases/:id', async (req, res) => {
     })
     .parse(req.body)
   const prior = await get(db, 'cases', req.params.id)
-  const allowed = {
-    Matching: ['Alert', 'Cancel'],
-    Pending: ['Accept', 'Decline', 'Withdraw', 'Cancel'],
-    Accepted: ['Depart', 'Cancel', 'Locate'],
-    'En route': ['Arrive', 'Locate'],
+  function validate(c) {
+    // A live alert survives departure and GPS fixes. Never carry a response
+    // across a withdrawal or a new alert, even at the same hospital.
+    const sameAlert =
+      site === c.site && version >= c.alertVersion && version <= c.version
+    const independent =
+      sameAlert &&
+      ((c.status === 'Pending' &&
+        ['Accept', 'Decline', 'Withdraw'].includes(action)) ||
+        (action === 'Depart' && c.status === 'Accepted') ||
+        // A route lookup can finish just after the hospital accepts.
+        (action === 'Locate' &&
+          c.status === 'En route' &&
+          c.version === version + 1 &&
+          c.history.at(-1).status === 'Accepted' &&
+          c.acceptedVersion === c.version))
+    check(c.version === version || independent)
+    const allowed = {
+      Matching: c.departedAt
+        ? ['Alert', 'Locate', 'Cancel']
+        : ['Alert', 'Cancel'],
+      Pending: [
+        'Accept',
+        'Decline',
+        'Withdraw',
+        'Cancel',
+        c.departedAt ? 'Locate' : 'Depart',
+      ],
+      Accepted: ['Depart', 'Cancel', 'Locate'],
+      'En route': ['Arrive', 'Locate'],
+    }
+    check(allowed[c.status]?.includes(action))
   }
-  check(version === prior.version && allowed[prior.status]?.includes(action))
+  validate(prior)
   const position = action === 'Locate' ? point.parse(req.body) : {}
   let trip
-  if (action === 'Alert' || action === 'Locate') {
+  if (action === 'Alert' || (action === 'Locate' && prior.site)) {
     const h = await get(
       db,
       'sites',
@@ -158,20 +185,24 @@ app.post('/api/cases/:id', async (req, res) => {
   }
   const result = await transaction(async (tx) => {
     const c = await get(tx, 'cases', prior.id, true)
-    check(c.version === version)
+    validate(c)
+    // Existing demo cases may have been alerted before alert versions were stored.
+    if (c.status === 'Pending') c.alertVersion ??= c.version
     if (action === 'Alert' || action === 'Accept') {
       const h = await get(tx, 'sites', site || '', true)
       check(eligible(c, h), 'Hospital no longer available. Refresh matches.')
       if (action === 'Alert') {
         Object.assign(c, { site, trip })
         event(c, 'Pending', h.name)
+        c.alertVersion = c.version
       } else {
         check(c.site === site)
         h.beds--
         if (c.icu) h.icu--
         h.updated = Date.now()
         await save(tx, 'sites', h)
-        event(c, 'Accepted', h.name)
+        event(c, 'Accepted', h.name, c.departedAt ? 'En route' : 'Accepted')
+        c.acceptedVersion = c.version
       }
     } else if (action === 'Decline' || action === 'Withdraw') {
       check(site === c.site)
@@ -181,6 +212,7 @@ app.post('/api/cases/:id', async (req, res) => {
         action === 'Decline' ? 'Declined' : 'Withdrawn',
         (await get(tx, 'sites', site)).name,
       )
+      delete c.alertVersion
       delete c.site
       delete c.trip
       event(c, 'Matching')
@@ -194,9 +226,19 @@ app.post('/api/cases/:id', async (req, res) => {
       }
       event(c, 'Cancelled')
     } else if (action === 'Locate') {
-      Object.assign(c, position, { trip })
+      Object.assign(c, position)
+      if (trip) c.trip = trip
       c.version++
-    } else event(c, action === 'Depart' ? 'En route' : 'Arrived')
+    } else if (action === 'Depart') {
+      // Travel is independent of the receiving hospital's decision.
+      event(
+        c,
+        'En route',
+        undefined,
+        c.status === 'Pending' ? 'Pending' : 'En route',
+      )
+      c.departedAt = c.history.at(-1).at
+    } else event(c, 'Arrived')
     await save(tx, 'cases', c)
     return c
   })
@@ -215,6 +257,9 @@ app.post('/api/family', async (req, res) => {
   const confirmed = ['Accepted', 'En route', 'Arrived'].includes(c.status)
   res.json({
     status: c.status,
+    ...(c.departedAt && ['Matching', 'Pending'].includes(c.status)
+      ? { moving: true }
+      : {}),
     destination: confirmed ? (await get(db, 'sites', c.site)).name : null,
     eta: confirmed && c.status !== 'Arrived' ? c.trip.eta : null,
     asOf: confirmed ? c.trip.asOf : null,

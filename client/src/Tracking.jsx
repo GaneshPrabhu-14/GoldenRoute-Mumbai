@@ -32,7 +32,7 @@ export default function Tracking({ c, act }) {
     <>
       <button className="secondary" onClick={() => act(c, 'Locate')}>
         <LocateFixed />
-        Update GPS &amp; ETA
+        {c.site ? 'Update GPS & ETA' : 'Update GPS for matching'}
       </button>
       <label className="check">
         <input

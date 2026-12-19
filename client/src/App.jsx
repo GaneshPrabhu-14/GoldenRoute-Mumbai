@@ -27,8 +27,17 @@ import {
   Minimize2,
 } from 'lucide-react'
 import { Elapsed } from './Handoff'
-import { Brand, Signal, Message, Case } from './Shared'
-import { active, code, useSession, time, api } from './api'
+import { Brand, Signal, Message, Case, CaseStatus } from './Shared'
+import {
+  active,
+  code,
+  useSession,
+  time,
+  api,
+  moving,
+  incoming,
+  alertedAt,
+} from './api'
 import Network from './Network'
 import Readiness from './pages/hospital/HospitalDashboard'
 import './dashboard.css'
@@ -139,8 +148,10 @@ function Queue({ cases, sites, show, title, all, go, initial = 'All' }) {
         (filter === 'Active'
           ? active(c)
           : filter === 'Incoming'
-            ? ['Accepted', 'En route'].includes(c.status)
-            : c.status === filter)) &&
+            ? incoming(c)
+            : filter === 'En route'
+              ? moving(c)
+              : c.status === filter)) &&
       [c.need, code(c), c.unit, sites.find((h) => h.id === c.site)?.name]
         .join(' ')
         .toLowerCase()
@@ -218,12 +229,8 @@ function Queue({ cases, sites, show, title, all, go, initial = 'All' }) {
                     {sites.find((h) => h.id === c.site)?.name || 'Unassigned'}
                   </td>
                   <td>
-                    <span className="badge" data-status={c.status}>
-                      {c.status}
-                    </span>
-                    {c.status === 'Pending' && (
-                      <Elapsed since={c.history.at(-1).at} />
-                    )}
+                    <CaseStatus c={c} />
+                    {c.status === 'Pending' && <Elapsed since={alertedAt(c)} />}
                   </td>
                   <td>
                     {active(c) && c.trip?.eta != null
@@ -286,7 +293,7 @@ function HospitalView({
         (a, b) =>
           Number(b.status === 'Pending') - Number(a.status === 'Pending') ||
           b.severity - a.severity ||
-          a.history.at(-1).at - b.history.at(-1).at,
+          alertedAt(a) - alertedAt(b),
       )
   const pending = inbound.filter((c) => c.status === 'Pending')
   const readiness = (
@@ -330,7 +337,7 @@ function HospitalView({
           ['Pending alerts', pending.length, Inbox, 'gold'],
           [
             'Incoming units',
-            inbound.length - pending.length,
+            inbound.filter(incoming).length,
             Ambulance,
             'blue',
           ],
@@ -414,12 +421,7 @@ function Dispatch({ state, page, show, go }) {
               Clock3,
               'gold',
             ],
-            [
-              'En route',
-              units.filter((c) => c.status === 'En route').length,
-              Ambulance,
-              'purple',
-            ],
+            ['En route', units.filter(moving).length, Ambulance, 'purple'],
             [
               'Open hospitals',
               available.length + '/' + sites.length,

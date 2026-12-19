@@ -104,6 +104,11 @@ export function gps() {
 }
 
 export const active = (c) => !['Arrived', 'Cancelled'].includes(c.status)
+export const moving = (c) =>
+  c.status === 'En route' || (!!c.departedAt && active(c))
+export const incoming = (c) => c.status === 'Accepted' || moving(c)
+export const alertedAt = (c) =>
+  c.history.findLast((e) => e.status === 'Pending')?.at ?? c.history.at(-1).at
 export const code = (c) => 'GR-' + c.id.slice(0, 6).toUpperCase()
 export const time = (t) =>
   new Date(t).toLocaleTimeString('en-IN', {

@@ -155,3 +155,95 @@ test('withdrawing an unanswered alert preserves the case and blocks a late accep
   await change(accepted, 'Withdraw', 'sion', 409)
   await change(accepted, 'Cancel')
 })
+test('departure before confirmation survives GPS, decline and rerouting without booking early', async () => {
+  const start = await api('cases', intake)
+  const before = (await api('state')).hospitals
+  const family = { id: start.id, token: start.token }
+  await change(start, 'Depart', undefined, 409)
+  const first = await change(start, 'Alert', 'parel')
+  const moving = await change(first, 'Depart')
+  assert.equal(moving.status, 'Pending')
+  assert.ok(moving.departedAt)
+  assert.deepEqual((await api('state')).hospitals, before)
+  assert.deepEqual(await api('family', family), {
+    status: 'Pending',
+    moving: true,
+    destination: null,
+    eta: null,
+    asOf: null,
+  })
+  await change(moving, 'Depart', 'parel', 409)
+  await change(moving, 'Arrive', 'parel', 409)
+  const update = (c, lat) =>
+    api('cases/' + c.id, {
+      action: 'Locate',
+      version: c.version,
+      site: c.site,
+      lat,
+      lng: 72.842,
+    })
+  const located = await update(moving, 19.023)
+  assert.equal(located.lat, 19.023)
+  const reroute = await change(first, 'Decline')
+  assert.equal(reroute.status, 'Matching')
+  assert.equal(reroute.departedAt, moving.departedAt)
+  assert.equal(reroute.trip, undefined)
+  const position = await update(reroute, 19.026)
+  assert.equal(position.lat, 19.026)
+  assert.equal(position.trip, undefined)
+  const withdrawn = await change(
+    await change(position, 'Alert', 'sion'),
+    'Withdraw',
+  )
+  const second = await change(withdrawn, 'Alert', 'sion')
+  await change(second, 'Depart', 'sion', 409)
+  await change(first, 'Accept', 'parel', 409)
+  const accepted = await change(second, 'Accept')
+  assert.equal(accepted.status, 'En route')
+  assert.equal(accepted.departedAt, moving.departedAt)
+  assert.equal(
+    accepted.history.filter((e) => e.status === 'En route').length,
+    1,
+  )
+  assert.equal((await api('family', family)).destination, 'Sion City Hospital')
+  const after = (await api('state')).hospitals
+  for (const h of before)
+    assert.equal(
+      after.find((s) => s.id === h.id).beds,
+      h.beds - (h.id === 'sion' ? 1 : 0),
+    )
+  await change(second, 'Accept', 'sion', 409)
+  const latest = await api('cases/' + second.id, {
+    action: 'Locate',
+    site: 'sion',
+    version: second.version,
+    lat: 19.027,
+    lng: 72.842,
+  })
+  assert.equal(latest.status, 'En route')
+  await api(
+    'cases/' + second.id,
+    {
+      action: 'Locate',
+      site: 'sion',
+      version: second.version,
+      lat: 19.026,
+      lng: 72.842,
+    },
+    409,
+  )
+  await change(latest, 'Arrive')
+})
+test('hospital acceptance racing with departure results in one reservation and one departure', async () => {
+  const pending = await change(await api('cases', intake), 'Alert', 'parel')
+  const beds = async () =>
+    (await api('state')).hospitals.find((h) => h.id === 'parel').beds
+  const before = await beds()
+  await Promise.all([change(pending, 'Accept'), change(pending, 'Depart')])
+  const c = (await api('state')).cases.find((c) => c.id === pending.id)
+  assert.equal(c.status, 'En route')
+  assert.equal(await beds(), before - 1)
+  assert.equal(c.history.filter((e) => e.status === 'Accepted').length, 1)
+  assert.equal(c.history.filter((e) => e.status === 'En route').length, 1)
+  await change(c, 'Arrive')
+})

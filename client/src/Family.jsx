@@ -168,7 +168,7 @@ function Journey({ t }) {
         {error && <a href="/family/">{t.retry}</a>}
       </section>
     )
-  const { status, destination, eta, asOf } = state
+  const { status, destination, eta, asOf, moving } = state
   const index = [
     'Matching',
     'Pending',
@@ -180,7 +180,9 @@ function Journey({ t }) {
     <>
       <section className="familyhero" aria-live="polite">
         <div className="row">
-          <span className="badge">{t.status[index] || t.cancel}</span>
+          <span className="badge">
+            {moving ? t.status[3] : t.status[index] || t.cancel}
+          </span>
           <Signal online={online} labels={t} />
         </div>
         <div className="route-art" aria-hidden="true">
@@ -192,7 +194,10 @@ function Journey({ t }) {
         </div>
         <div>
           <small>{t.destination}</small>
-          <h2>{destination || (index < 0 ? t.cancel : t.waiting)}</h2>
+          <h2>
+            {destination ||
+              (index < 0 ? t.cancel : index === 0 ? t.steps[0] : t.waiting)}
+          </h2>
         </div>
         {destination && index !== 4 && (
           <div className="estimate">

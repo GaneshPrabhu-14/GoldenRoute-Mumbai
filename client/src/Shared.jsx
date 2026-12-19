@@ -3,7 +3,7 @@ import { Ambulance, Users, Clock3, MapPin, X } from 'lucide-react'
 import Network from './Network'
 import { Elapsed, Confirm, JourneyBar, Estimate } from './Handoff'
 import Tracking from './Tracking'
-import { code, time, active } from './api'
+import { code, time, active, moving, alertedAt } from './api'
 export function Case({ c, role, act, sites, run }) {
   const [map, showMap] = useState(false)
   const h = sites.find((s) => s.id === c.site)
@@ -15,6 +15,7 @@ export function Case({ c, role, act, sites, run }) {
     c.id +
     '/' +
     c.token
+  const travelling = moving(c)
   const pending = c.status === 'Pending'
   const canTake =
     h?.open &&
@@ -30,11 +31,23 @@ export function Case({ c, role, act, sites, run }) {
           {c.unit}
           {!crew && ' · ' + code(c)}
         </h2>
-        <span className="badge" data-status={c.status} aria-live="polite">
-          {c.status}
-        </span>
+        <CaseStatus c={c} />
       </div>
-      {crew && <JourneyBar status={c.status} />}
+      {crew && <JourneyBar status={c.status} travelling={travelling} />}
+      {travelling && waiting && (
+        <strong
+          className="previous"
+          role="status"
+          aria-label="Destination required"
+        >
+          En route without a destination. Select a replacement hospital.
+        </strong>
+      )}
+      {c.status === 'En route' && (
+        <strong className="confirmed" role="status">
+          Hospital confirmed
+        </strong>
+      )}
       <div className="clinical">
         <strong>{c.need}</strong>
         <div className="tags">
@@ -45,7 +58,7 @@ export function Case({ c, role, act, sites, run }) {
           {c.age !== null && <span>Age {c.age}</span>}
         </div>
       </div>
-      {waiting && previous && (
+      {waiting && !travelling && previous && (
         <p className="previous">
           {previous.site} ·{' '}
           {previous.status === 'Declined'
@@ -59,8 +72,12 @@ export function Case({ c, role, act, sites, run }) {
           {!hospital && <strong>{h.name}</strong>}
           {pending && (
             <div className="waitline">
-              {hospital ? 'Waiting for response' : 'Awaiting confirmation'}
-              <Elapsed since={c.history.at(-1).at} />
+              <span role="status">
+                {hospital
+                  ? 'Waiting for response'
+                  : 'Acceptance pending · No bed reserved'}
+              </span>
+              <Elapsed since={alertedAt(c)} />
             </div>
           )}
           {c.trip && active(c) && <Estimate {...c.trip} />}
@@ -107,13 +124,13 @@ export function Case({ c, role, act, sites, run }) {
       )}
       {crew && active(c) && (
         <div className="buttons">
-          {c.status === 'Accepted' && (
+          {(pending || c.status === 'Accepted') && !travelling && (
             <button onClick={() => act(c, 'Depart')}>Start journey</button>
           )}
           {c.status === 'En route' && (
             <button onClick={() => act(c, 'Arrive')}>Mark arrived</button>
           )}
-          {['Accepted', 'En route'].includes(c.status) && (
+          {(travelling || c.status === 'Accepted') && (
             <Tracking c={c} act={act} />
           )}
           {pending && (
@@ -131,7 +148,7 @@ export function Case({ c, role, act, sites, run }) {
           )}
         </div>
       )}
-      {crew && !waiting && (
+      {crew && (!waiting || travelling) && (
         <small>
           Position · {c.lat}, {c.lng}
         </small>
@@ -180,6 +197,20 @@ export function Case({ c, role, act, sites, run }) {
         />
       )}
     </section>
+  )
+}
+export function CaseStatus({ c }) {
+  return (
+    <span className="status-pair" aria-live="polite">
+      {moving(c) && c.status !== 'En route' && (
+        <span className="badge" data-status="En route">
+          En route
+        </span>
+      )}
+      <span className="badge" data-status={c.status}>
+        {c.status}
+      </span>
+    </span>
   )
 }
 export function Brand() {

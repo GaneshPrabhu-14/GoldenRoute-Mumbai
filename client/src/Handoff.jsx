@@ -74,7 +74,7 @@ export function Confirm({ label, question, description, accept, action }) {
     </>
   )
 }
-export function JourneyBar({ status }) {
+export function JourneyBar({ status, travelling }) {
   const stages = [
     ['Matching', 'Match', MapPinned],
     ['Pending', 'Alert', RadioTower],
@@ -82,7 +82,11 @@ export function JourneyBar({ status }) {
     ['En route', 'En route', Ambulance],
     ['Arrived', 'Arrived', Check],
   ]
-  const at = stages.findIndex(([s]) => s === status)
+  const earlyDeparture = travelling && status === 'Pending'
+  if (earlyDeparture) [stages[2], stages[3]] = [stages[3], stages[2]]
+  const at = stages.findIndex(
+    ([s]) => s === (earlyDeparture ? 'En route' : status),
+  )
   if (at < 0) return null
   return (
     <ol className="journeybar" aria-label="Journey progress">

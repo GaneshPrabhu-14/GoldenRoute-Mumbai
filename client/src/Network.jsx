@@ -1,3 +1,4 @@
+import { moving } from './api'
 import { useEffect, useState } from 'react'
 import {
   MapContainer,
@@ -118,7 +119,9 @@ export default function Network({
             </Tooltip>
             <Popup>
               <strong>
-                {u.unit} · {u.status}
+                {u.unit} ·{' '}
+                {moving(u) && u.status !== 'En route' ? 'En route · ' : ''}
+                {u.status}
               </strong>
               <p>
                 {sites.find((h) => h.id === u.site)?.name ||
