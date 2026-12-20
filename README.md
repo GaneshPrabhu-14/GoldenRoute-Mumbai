@@ -260,11 +260,65 @@ GoldenRoute/
 
 ## ⚙️ Getting Started
 
-Follow [the local setup guide](LOCAL.md) to install dependencies and run `./start-local.sh`. The local simulation uses embedded PostgreSQL and PostGIS by default.
+On Windows, install dependencies once and start all three connected services:
+
+```powershell
+cd C:\Users\Abhay\OneDrive\Desktop\CodeAlpha_Projects\GoldenRoute
+python -m venv ml\.venv
+.\ml\.venv\Scripts\python.exe -m pip install -r ml\api\requirements.txt
+
+cd C:\Users\Abhay\OneDrive\Desktop\CodeAlpha_Projects\GoldenRoute\server
+npm install
+npm run schema
+npm run seed
+
+cd ..\client
+npm install
+
+cd ..
+.\start-local.ps1
+```
+
+The script opens the Python ML API (8050), Node backend (5050), and Vite frontend (5173) in separate PowerShell windows. Use http://localhost:5173/login for the authenticated role-based portal or http://localhost:5173/dispatch/ for the local simulation. Create development accounts through `POST http://127.0.0.1:5050/api/auth/register`; role-specific user registration is allowed only when `NODE_ENV=development`.
+
+Example local dispatcher account (replace the password before running):
+
+```powershell
+$account = @{
+  name = "Dispatcher"
+  email = "dispatcher@example.test"
+  password = "REPLACE_WITH_A_LOCAL_PASSWORD"
+  role = "dispatcher"
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post `
+  -Uri http://127.0.0.1:5050/api/auth/register `
+  -ContentType application/json `
+  -Body $account
+```
+
+For family intake, open `http://localhost:5173/family/` and create a family account; no case link is needed to submit a request. For dispatcher review and nearest-ambulance assignment, sign in at `http://localhost:5173/portal` with the dispatcher account above. Register ambulance accounts/vehicles and report their locations from the portal's **Ambulances** page; only available vehicles with a location reported within 30 minutes are eligible. The dispatcher can then assign the nearest vehicle, match hospitals using verified live availability, and send a request. A hospital must accept before it is treated as confirmed. The older `/dispatch/` simulation has a separate case feed and is not the authenticated family-intake workflow.
+
+For macOS/Linux, follow [the local setup guide](LOCAL.md) and run `./start-local.sh`.
+
+### Android emulator/device
+
+For the packaged Android app, build with an API URL reachable through ADB reverse:
+
+```powershell
+cd C:\Users\Abhay\OneDrive\Desktop\CodeAlpha_Projects\GoldenRoute\client
+$env:VITE_API_BASE_URL = "http://127.0.0.1:5050/api"
+$env:VITE_API_URL = "http://127.0.0.1:5050"
+npm run build:mobile
+npx cap sync android
+adb reverse tcp:5050 tcp:5050
+npx cap open android
+```
+
+Keep the backend running. `adb reverse` maps the Android device's `127.0.0.1:5050` to the development computer. The browser portal at port 5173 can also be opened on the computer; the Android package uses the mobile build output.
 
 ## 🔐 Environment Variables
 
-The local demo works without an environment file. See [server/.env.example](server/.env.example) for optional settings and [the storage guide](LOCAL.md#storage) for Aiven.
+The local demo works without an environment file. By default, PGlite stores data under `%LOCALAPPDATA%\GoldenRoute\pglite` on Windows and `~/.local/share/GoldenRoute/pglite` on macOS/Linux so the database is not placed inside a OneDrive-synced workspace. Set `PGDATA_LOCAL` to override the location. See [server/.env.example](server/.env.example) for optional settings and [the storage guide](LOCAL.md#storage) for Aiven.
 
 ### Important
 

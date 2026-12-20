@@ -6,11 +6,18 @@ import { Server } from 'socket.io'
 import { z } from 'zod'
 import { database, needs } from './db.js'
 import { eligible, match, route } from './matching.js'
+import { loadEnv } from './src/config/env.js'
+import { createApp } from './src/app.js'
+import { configureSocket } from './src/sockets/socket.js'
+import { mountCompleteBackend } from './src/app.js'
 
 const { db, transaction, close } = await database()
 const app = express(),
   server = createServer(app)
 const io = new Server(server)
+const env = loadEnv()
+configureSocket(io, env)
+mountCompleteBackend(app, { db, transaction, env, io })
 const point = z.object({
   lat: z.number().min(18.8).max(19.4),
   lng: z.number().min(72.7).max(73.1),

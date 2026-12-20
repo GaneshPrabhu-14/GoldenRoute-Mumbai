@@ -8,6 +8,7 @@ export default defineConfig([
   globalIgnores([
     'dist',
     'dist-mobile',
+    'android/app/build/**',
     'android/app/src/main/assets/public/**',
   ]),
   {

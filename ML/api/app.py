@@ -3,9 +3,9 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 
-from ML.src.prediction import load_acceptance_model, predict_acceptance
-from ML.src.ranking import rank_hospitals
-from ML.src.routing import osrm_route
+from ml.src.prediction import load_acceptance_model, predict_acceptance
+from ml.src.ranking import rank_hospitals
+from ml.src.routing import osrm_route
 from .schemas import (
     AcceptanceRequest,
     AcceptanceResponse,

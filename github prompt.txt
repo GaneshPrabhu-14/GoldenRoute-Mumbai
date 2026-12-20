@@ -1,0 +1,927 @@
+# TASK: Build the Complete GoldenRoute Backend
+
+You are working on my project **GoldenRoute Mumbai**, an emergency ambulance routing and hospital coordination platform.
+
+Your task is to build the complete backend in one implementation, using simple, beginner-friendly, modular and maintainable code.
+
+The backend must be ready to connect to my existing React + Vite + Capacitor frontend later.
+
+IMPORTANT: First inspect the complete existing project structure and files. Understand the existing ML subsystem before writing code. Do not assume files or folders exist. Preserve all working frontend and ML code. Do not delete or overwrite existing working files unnecessarily.
+
+---
+
+# 1. PROJECT OBJECTIVE
+
+GoldenRoute helps ambulance staff find medically suitable hospitals instead of simply selecting the nearest hospital.
+
+Main workflow:
+
+1. Ambulance staff logs into the application.
+2. Ambulance staff creates an emergency request.
+3. Backend receives patient emergency details and ambulance GPS coordinates.
+4. Backend finds suitable hospitals using hospital data and verified live availability.
+5. Backend calculates road distance and estimated travel time.
+6. Backend optionally obtains weather information.
+7. Backend communicates with the existing Python ML service for experimental hospital acceptance prediction or ranking assistance.
+8. Backend ranks eligible hospitals.
+9. A hospital receives an emergency request and accepts or declines.
+10. If declined, the system tries the next eligible hospital.
+11. Ambulance and dispatcher receive real-time updates.
+12. Emergency and trip information is saved for future analytics.
+
+Patients must NOT need to register or log in.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use:
+
+Backend:
+- Node.js
+- Express.js
+- JavaScript (ES modules)
+- REST APIs
+- Socket.IO
+- Axios
+- Zod for request validation
+- JWT authentication
+- bcryptjs for password hashing
+- Helmet
+- Morgan
+- express-rate-limit
+
+Database:
+- PostgreSQL
+- PostGIS
+- pg (node-postgres)
+
+External services:
+- OpenStreetMap data
+- OSRM routing API
+- Nominatim geocoding API (only when necessary)
+- Open-Meteo weather API
+
+ML:
+- Existing Python ML subsystem
+- Existing FastAPI ML service
+- Axios communication from Express to FastAPI
+
+Testing:
+- Jest or Node.js built-in test runner
+- Supertest for API testing
+
+Keep the implementation straightforward. Avoid unnecessary enterprise architecture and excessive dependencies.
+
+---
+
+# 3. BACKEND PROJECT STRUCTURE
+
+Create a clean structure inside the existing server folder.
+
+Suggested structure:
+
+server/
+  src/
+    config/
+      database.js
+      env.js
+    controllers/
+    routes/
+    services/
+      hospital.service.js
+      emergency.service.js
+      ambulance.service.js
+      matching.service.js
+      routing.service.js
+      weather.service.js
+      ml.service.js
+      notification.service.js
+    middleware/
+      auth.middleware.js
+      role.middleware.js
+      error.middleware.js
+    validators/
+    sockets/
+      socket.js
+    utils/
+    app.js
+    server.js
+
+  database/
+    schema.sql
+    seed.js
+
+  tests/
+  .env
+  .env.example
+  .gitignore
+  package.json
+  README.md
+
+You may improve the structure if necessary, but keep it understandable.
+
+Do not create duplicate modules or empty placeholder files.
+
+---
+
+# 4. ENVIRONMENT VARIABLES AND API CONFIGURATION
+
+Create a proper .env.example file.
+
+Include:
+
+PORT=5000
+NODE_ENV=development
+
+DATABASE_URL=
+
+JWT_SECRET=
+JWT_EXPIRES_IN=1d
+
+ML_SERVICE_URL=http://127.0.0.1:8000
+
+OSRM_BASE_URL=https://router.project-osrm.org
+
+NOMINATIM_BASE_URL=https://nominatim.openstreetmap.org
+
+OPEN_METEO_BASE_URL=https://api.open-meteo.com/v1/forecast
+
+FRONTEND_URL=http://localhost:5173
+
+Do not invent API keys.
+
+Important:
+
+- OSRM public demo server does not require an API key, but it has usage restrictions.
+- Nominatim public service does not require an API key, but it has strict usage policies. Respect rate limits and identify requests appropriately.
+- Open-Meteo standard non-commercial forecast usage generally does not require an API key.
+- If a provider requires an API key or paid account, support its key through environment variables and explain how to obtain it.
+- Never hardcode credentials.
+- Never commit .env to Git.
+- Validate required environment variables during startup.
+- Add configurable service URLs so I can change providers without rewriting application logic.
+
+Create .env.example with placeholders, not real secrets.
+
+---
+
+# 5. DATABASE AND POSTGIS
+
+Connect to PostgreSQL using the pg library.
+
+Enable PostGIS in schema.sql:
+
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+Create the following tables:
+
+1. users
+- id
+- name
+- email
+- password_hash
+- role
+- created_at
+
+Roles:
+- ambulance
+- hospital
+- dispatcher
+- admin
+
+2. hospitals
+- id
+- facility_name
+- facility_type
+- ownership
+- address
+- ward
+- latitude
+- longitude
+- location (PostGIS geography point)
+- total_beds
+- contact
+- created_at
+
+3. hospital_live_status
+- id
+- hospital_id
+- available_beds
+- available_icu_beds
+- emergency_available
+- acceptance_status
+- last_updated
+- updated_by
+
+4. ambulances
+- id
+- vehicle_number
+- driver_id
+- status
+- current_latitude
+- current_longitude
+- created_at
+
+5. ambulance_locations
+- id
+- ambulance_id
+- latitude
+- longitude
+- recorded_at
+
+6. emergency_requests
+- id
+- emergency_type
+- severity
+- patient_age (optional)
+- patient_notes (optional)
+- latitude
+- longitude
+- status
+- ambulance_id
+- created_at
+
+7. hospital_requests
+- id
+- emergency_id
+- hospital_id
+- request_status
+- sent_at
+- responded_at
+- decline_reason
+
+8. ambulance_trips
+- id
+- emergency_id
+- hospital_id
+- distance_km
+- estimated_eta_minutes
+- actual_duration_minutes
+- trip_status
+- created_at
+
+9. notifications
+- id
+- user_id
+- emergency_id
+- message
+- read_status
+- created_at
+
+Add foreign keys, indexes, constraints and timestamps.
+
+Use PostGIS geography points for spatial queries.
+
+Remember:
+ST_MakePoint(longitude, latitude)
+
+Add a spatial index for hospital locations.
+
+Do not store passwords as plain text.
+
+Do not store unnecessary sensitive patient information.
+
+---
+
+# 6. IMPORT EXISTING HOSPITAL DATASET
+
+Inspect the existing processed hospital dataset:
+
+ml/datasets/processed/mumbai_hospitals.csv
+
+Use the actual CSV headers. Do not assume column names.
+
+Create a database seed/import script that:
+
+- Imports existing hospital records into the hospitals table.
+- Preserves original facility IDs where possible.
+- Avoids duplicate imports.
+- Handles missing values safely.
+- Validates coordinates.
+- Uses PostGIS geography points for valid coordinates.
+- Does not invent missing addresses, contacts, coordinates or bed counts.
+- Does not treat dispensaries and UPHCs as hospitals with emergency beds.
+- Does not treat static bed counts as currently available beds.
+
+Keep the original CSV unchanged.
+
+The seed script should be safe to run more than once.
+
+---
+
+# 7. AUTHENTICATION AND USER ROLES
+
+Implement:
+
+POST /api/auth/register
+POST /api/auth/login
+GET /api/auth/me
+
+Use JWT and bcryptjs.
+
+Role-based access:
+
+Ambulance:
+- Create emergency requests.
+- Update ambulance location.
+- View assigned emergencies and trips.
+
+Hospital:
+- View incoming hospital requests.
+- Accept or decline emergency requests.
+- Update its own live availability.
+
+Dispatcher:
+- View emergencies.
+- Monitor ambulances.
+- Monitor hospital responses.
+- Coordinate emergencies.
+
+Admin:
+- Manage users.
+- Manage hospital records.
+- View system analytics.
+
+Do not provide patient login.
+
+Do not allow hospital staff to update another hospital's status.
+
+Use authentication and role middleware.
+
+For development, provide a documented way to create initial admin and test users. Never include hardcoded production credentials.
+
+---
+
+# 8. HOSPITAL APIs
+
+Implement:
+
+GET /api/hospitals
+GET /api/hospitals/:id
+GET /api/hospitals/nearby
+PATCH /api/hospitals/:id/status
+
+Support filtering by:
+- Facility type
+- Ownership
+- Ward
+- Emergency capability
+- Location
+
+Use PostGIS for nearby hospital searches.
+
+Hospital live availability must be separate from static hospital information.
+
+Important availability rules:
+
+- NULL means unknown.
+- 0 means verified zero available beds.
+- Positive number means reported available beds.
+- Stale information must not be treated as confirmed availability.
+- Only authorised hospital users can update their own hospital status.
+- Validate available beds against verified total beds.
+
+Initially, existing hospitals may have unknown live availability.
+
+Do not fabricate live bed availability.
+
+---
+
+# 9. AMBULANCE APIs
+
+Implement:
+
+POST /api/ambulances
+GET /api/ambulances
+GET /api/ambulances/:id
+PATCH /api/ambulances/:id/location
+PATCH /api/ambulances/:id/status
+
+Allow authenticated ambulance staff to update their assigned vehicle's location.
+
+Validate latitude and longitude.
+
+Save GPS updates to ambulance_locations.
+
+Do not accept arbitrary updates from unauthorised users.
+
+---
+
+# 10. EMERGENCY APIs
+
+Implement:
+
+POST /api/emergencies
+GET /api/emergencies
+GET /api/emergencies/:id
+PATCH /api/emergencies/:id/status
+
+Emergency request should support:
+
+- Emergency type
+- Severity
+- Optional patient age
+- Optional brief patient notes
+- Ambulance ID
+- GPS latitude
+- GPS longitude
+
+Use validation.
+
+Generate a unique emergency ID.
+
+Save the emergency in PostgreSQL.
+
+Do not require patient registration.
+
+Avoid exposing patient information to unauthorised users.
+
+---
+
+# 11. OPENSTREETMAP AND OSRM INTEGRATION
+
+Implement routing using OSRM.
+
+Example:
+
+GET {OSRM_BASE_URL}/route/v1/driving/{longitude1},{latitude1};{longitude2},{latitude2}?overview=full&geometries=geojson
+
+Create a reusable routing service.
+
+It should return:
+
+- Road distance in kilometres
+- Estimated duration in minutes
+- Route geometry
+- Route coordinates
+
+Create:
+
+GET /api/routes/estimate
+
+Input:
+- Origin latitude
+- Origin longitude
+- Destination latitude
+- Destination longitude
+
+Important:
+
+- Coordinates must be in longitude,latitude order in OSRM URLs.
+- Handle invalid coordinates.
+- Handle API timeout and errors.
+- Do not replace a failed road route with straight-line distance.
+- Return a clear unavailable status if routing fails.
+- Keep the routing provider configurable.
+- Add reasonable request timeouts and caching where appropriate.
+
+The public OSRM server is for development/testing, not guaranteed production availability. Document how to replace it with a hosted provider or self-hosted OSRM later.
+
+Use OpenStreetMap attribution wherever map data is displayed.
+
+Do not implement map rendering in the backend.
+
+---
+
+# 12. NOMINATIM GEOCODING
+
+Implement an optional geocoding service.
+
+It can convert an address into coordinates when necessary.
+
+Use Nominatim responsibly:
+
+- Send an identifiable User-Agent.
+- Respect the public service's usage policy and rate limits.
+- Cache results.
+- Do not make repeated requests for the same address.
+- Do not use it for continuous ambulance GPS updates.
+- Make its base URL configurable.
+
+Create:
+
+GET /api/geocoding/search?address=...
+
+If geocoding fails, return an understandable error.
+
+Do not overwrite verified coordinates with uncertain geocoding results automatically.
+
+---
+
+# 13. OPEN-METEO WEATHER INTEGRATION
+
+Create a weather service using:
+
+https://api.open-meteo.com/v1/forecast
+
+Retrieve useful weather information:
+
+- Current temperature
+- Rainfall
+- Weather condition
+- Wind speed
+- Precipitation
+
+Create:
+
+GET /api/weather/current?latitude=...&longitude=...
+
+Use latitude and longitude from the requested location.
+
+Add caching and error handling.
+
+Weather is supplementary information and must not independently determine hospital suitability.
+
+Do not invent flood information. Rainfall is not proof of road flooding.
+
+---
+
+# 14. ML SERVICE INTEGRATION
+
+Inspect my existing Python ML subsystem before implementing this module.
+
+The ML subsystem is located inside the existing ml directory.
+
+Find:
+- Existing FastAPI application.
+- Existing model files.
+- Existing prediction endpoints.
+- Existing input schemas.
+- Existing hospital ranking implementation.
+- Model metadata and preprocessing requirements.
+
+Do not create duplicate models or another ML application if one already exists.
+
+Do not modify or retrain existing models unnecessarily.
+
+Create a reusable Node.js ML service using Axios.
+
+Read the ML service base URL from:
+
+ML_SERVICE_URL=http://127.0.0.1:8000
+
+Connect to the actual FastAPI endpoints and request schemas found in the existing ML code.
+
+Do not invent endpoint paths.
+
+If the ML subsystem exposes:
+- /health
+- /model-info
+- /predict/acceptance
+- /rank-hospitals
+
+Integrate the relevant endpoints.
+
+Handle:
+- ML service unavailable.
+- Invalid input.
+- Timeout.
+- Model not loaded.
+- Invalid response.
+
+If ML is unavailable, the backend must continue to provide safe rule-based hospital matching where possible.
+
+Very important:
+
+- ML predictions are experimental and trained using synthetic data.
+- Never present synthetic model predictions as clinically validated.
+- Do not let ML scores override hospital eligibility rules.
+- Do not treat predicted hospital acceptance as actual confirmation.
+- Actual hospital confirmation must come from an authorised hospital response.
+
+Keep the ML service separate from Express.
+
+---
+
+# 15. HOSPITAL MATCHING AND RANKING
+
+Create:
+
+POST /api/emergencies/:id/match
+
+Workflow:
+
+1. Retrieve emergency details.
+2. Find candidate facilities using PostGIS.
+3. Exclude dispensaries and UPHCs from hospital emergency recommendations.
+4. Apply strict eligibility filters.
+5. Check emergency capability.
+6. Check verified live availability.
+7. Calculate OSRM road distance and ETA for eligible candidates.
+8. Optionally call the ML service for experimental ranking assistance.
+9. Rank suitable hospitals.
+10. Return results with reasons and data freshness.
+
+Important:
+
+- Unknown emergency capability is not verified capability.
+- Unknown live availability is not confirmed availability.
+- Stale hospital information must be clearly identified.
+- Missing coordinates must not be replaced with random values.
+- A hospital must not be declared ready based only on static total bed count.
+- Do not recommend an ineligible hospital because its ML score is high.
+- If no verified suitable hospital exists, return an explicit no-verified-match response.
+
+Include these fields in the response where possible:
+
+- Hospital ID
+- Hospital name
+- Distance
+- Estimated ETA
+- Live availability status
+- Emergency capability status
+- ML acceptance estimate (if available)
+- Ranking reason
+- Last updated time
+- Data source
+
+---
+
+# 16. HOSPITAL ACCEPTANCE AND DECLINE WORKFLOW
+
+Implement:
+
+POST /api/hospital-requests/:id/respond
+
+Hospital staff can:
+
+- Accept an emergency request.
+- Decline an emergency request.
+- Provide a decline reason.
+
+After acceptance:
+- Mark the hospital request as accepted.
+- Update emergency status.
+- Save response timestamp.
+- Notify dispatcher and ambulance.
+
+After decline:
+- Save the decline reason.
+- Mark the request as declined.
+- Allow dispatcher/ambulance workflow to request the next eligible hospital.
+
+Prevent duplicate or conflicting responses.
+
+Do not automatically mark a hospital as accepting an emergency based on ML prediction.
+
+---
+
+# 17. SOCKET.IO REAL-TIME COMMUNICATION
+
+Integrate Socket.IO with the Express server.
+
+Implement events for:
+
+- ambulance:location_updated
+- emergency:created
+- emergency:status_updated
+- hospital:request_received
+- hospital:accepted
+- hospital:declined
+- ambulance:trip_updated
+- notification:new
+
+Use authenticated socket connections.
+
+Use appropriate rooms for:
+- Emergency ID
+- Hospital ID
+- Dispatcher/admin users
+
+Do not broadcast patient details publicly.
+
+Add clear event payload documentation for future frontend integration.
+
+---
+
+# 18. NOTIFICATIONS
+
+Implement a basic notification system.
+
+For the first version, use:
+- Database notification records.
+- Socket.IO real-time notifications.
+
+Do not integrate paid SMS or WhatsApp services unless explicitly necessary.
+
+Keep the notification service modular so SMS/email can be added later.
+
+---
+
+# 19. ANALYTICS APIs
+
+Implement:
+
+GET /api/analytics/overview
+GET /api/analytics/emergencies
+GET /api/analytics/hospital-performance
+GET /api/analytics/ambulances
+
+Return aggregated data for the future React dashboard.
+
+Useful statistics:
+
+- Total emergency requests.
+- Completed emergencies.
+- Pending emergencies.
+- Cancelled emergencies.
+- Average hospital response time.
+- Average trip duration.
+- Hospital acceptance and decline counts.
+- Emergency cases by type.
+- Emergency cases by ward.
+- Ambulance utilisation.
+
+Use real database records only.
+
+Do not fill missing historical information with invented values.
+
+Return empty or null values when data is not available.
+
+---
+
+# 20. ERROR HANDLING AND SECURITY
+
+Implement:
+
+- Centralised error middleware.
+- Zod validation.
+- JWT verification.
+- Role-based access control.
+- Password hashing.
+- Helmet.
+- Rate limiting.
+- CORS restricted to configured frontend origin.
+- Parameterised SQL queries.
+- Environment variable validation.
+- Request timeouts for external APIs.
+- Safe error messages.
+- Input validation for coordinates and IDs.
+
+Never log passwords, JWT secrets or sensitive patient notes.
+
+Use transactions for important emergency and hospital response operations.
+
+Do not expose stack traces or database credentials in production responses.
+
+---
+
+# 21. FRONTEND INTEGRATION READINESS
+
+The backend must be ready for a future React + Vite + Capacitor frontend.
+
+Use consistent JSON responses.
+
+Example success response:
+
+{
+  "success": true,
+  "message": "Emergency created successfully",
+  "data": {}
+}
+
+Example error response:
+
+{
+  "success": false,
+  "message": "Invalid emergency details"
+}
+
+Use correct HTTP status codes.
+
+Support JSON requests and responses.
+
+Configure CORS using FRONTEND_URL.
+
+Create a complete API documentation file:
+
+server/docs/API_DOCUMENTATION.md
+
+Document:
+- Endpoint
+- HTTP method
+- Request body
+- Query parameters
+- Authentication requirements
+- Required role
+- Example response
+- Error responses
+
+Also provide a Postman collection or equivalent API testing examples.
+
+---
+
+# 22. TESTING
+
+Create tests for:
+
+- Health check.
+- Registration and login.
+- Role-based access.
+- Hospital listing.
+- Emergency creation.
+- Invalid coordinates.
+- Routing service failures.
+- Weather service failures.
+- ML service unavailable.
+- Hospital matching.
+- Hospital acceptance and decline.
+- Analytics endpoints.
+
+Use mocked external API calls during automated tests.
+
+Do not require live external services for every test.
+
+Do not use real patient data.
+
+---
+
+# 23. README AND RUNNING INSTRUCTIONS
+
+Create a detailed beginner-friendly README.
+
+Explain step by step:
+
+1. Install dependencies.
+2. Configure .env.
+3. Create PostgreSQL database.
+4. Enable PostGIS.
+5. Run database schema.
+6. Import hospital dataset.
+7. Start Python ML FastAPI service.
+8. Start Express backend.
+9. Test API health.
+10. Test external API integrations.
+11. Test login.
+12. Test emergency creation.
+13. Test hospital matching.
+14. Connect React frontend later.
+
+Provide exact Windows PowerShell commands.
+
+Explain which services must be running simultaneously.
+
+Explain how to obtain any required API credentials.
+
+Clearly identify which services need no API key and which may require a paid account or separate credentials.
+
+---
+
+# 24. IMPORTANT IMPLEMENTATION RULES
+
+1. Build the backend in the existing server directory.
+2. Inspect existing files before editing.
+3. Preserve the frontend.
+4. Preserve the existing ML subsystem.
+5. Do not create Node.js code inside the ml directory.
+6. Do not duplicate existing FastAPI functionality.
+7. Do not fabricate hospital data.
+8. Do not fabricate live bed availability.
+9. Do not fabricate emergency outcomes.
+10. Do not claim external services are working without testing them.
+11. Do not use dummy success responses as actual API integrations.
+12. Keep the code easy for a beginner to understand.
+13. Use clear function names and comments.
+14. Avoid unnecessary abstractions.
+15. Make all external provider URLs configurable.
+16. Do not commit credentials.
+17. Do not silently ignore failed API calls.
+18. Do not modify raw CSV or KML datasets.
+
+If an external service cannot be tested because credentials or network access are unavailable, implement the integration, validate its configuration and document exactly what remains to be tested.
+
+---
+
+# 25. FINAL VERIFICATION AND REPORT
+
+After implementation:
+
+- Install dependencies.
+- Check JavaScript syntax.
+- Run automated tests.
+- Validate database schema.
+- Check ML service integration against the actual ML code.
+- Verify all endpoint routes.
+- Test external services where possible.
+- Check environment variable handling.
+- Check that no secrets were committed.
+- Confirm the frontend and ML subsystem were preserved.
+
+At the end, provide:
+
+1. Complete backend folder structure.
+2. List of created files.
+3. List of modified files.
+4. Database tables created.
+5. API endpoint list.
+6. External APIs integrated.
+7. Which APIs need keys and which do not.
+8. ML endpoints connected.
+9. Tests executed and actual results.
+10. Exact commands to start the database, ML service and backend.
+11. Any remaining configuration or deployment work.
+
+Do not claim completion for functionality that has not actually been implemented or tested.
+
+**Final goal:** A working, secure, beginner-friendly GoldenRoute Express backend that connects PostgreSQL/PostGIS, OSRM, Open-Meteo and my existing FastAPI ML subsystem, and is ready for integration with my React + Vite + Capacitor frontend.

@@ -5,7 +5,6 @@ import {
   Check,
   ArrowUpRight,
   Clock3,
-  Link2,
   ArrowRight,
   Ambulance,
   MapPin,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react'
 import { Brand, Signal } from './Shared'
 import { useFeed, time } from './api'
+import FamilyRequestPortal from './pages/family/FamilyRequestPortal'
 import './family.css'
 const [, id, token] = location.hash.split('/')
 const access = id && token ? { id, token } : null
@@ -130,41 +130,6 @@ const languages = {
     offline: 'पुन्हा जोडत आहोत',
   },
 }
-function Entry({ t }) {
-  const [invalid, set] = useState(false)
-  function submit(e) {
-    e.preventDefault()
-    const hash = new FormData(e.target).get('link').trim().split('#').pop()
-    if (!/^family\/[\da-f-]{36}\/[\da-f]{48}$/i.test(hash)) return set(true)
-    location.replace('/family/?open=1#' + hash)
-    if (location.search === '?open=1') location.reload()
-  }
-  return (
-    <form className="card stack" onSubmit={submit}>
-      <Link2 />
-      <h2>{t.open}</h2>
-      <p>{t.info}</p>
-      <label>
-        {t.link}
-        <input
-          required
-          name="link"
-          autoComplete="off"
-          placeholder="https://…"
-        />
-      </label>
-      {invalid && <p className="danger">{t.invalid}</p>}
-      <button>
-        {t.action}
-        <ArrowRight />
-      </button>
-      <small className="privacy">
-        <ShieldCheck />
-        {t.safe}
-      </small>
-    </form>
-  )
-}
 function Journey({ t }) {
   const { state, online, error, received } = useFeed(access)
   if (error || !state)
@@ -281,6 +246,7 @@ export default function Family() {
     () => sessionStorage.getItem('gr-language') || 'en',
   )
   const t = languages[lang] || languages.en
+  if (!access) return <FamilyRequestPortal />
   return (
     <div className="family" lang={lang}>
       <header>
@@ -302,7 +268,7 @@ export default function Family() {
       </header>
       <main className="stack">
         <h1>{t.heading}</h1>
-        {access ? <Journey t={t} /> : <Entry t={t} />}
+        <Journey t={t} />
         <small>{t.demo}</small>
       </main>
     </div>

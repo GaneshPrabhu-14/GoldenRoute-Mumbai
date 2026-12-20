@@ -1,6 +1,8 @@
 # GoldenRoute Mumbai local simulation
 
-Use only fictional information. All users on this machine can switch roles, read case data and create family links. There is no staff authentication. Never expose the server, Vite, or the ML API publicly. Nothing contacts real hospitals or dispatches emergency services.
+Use only fictional information. The older `/dispatch/` simulation has no staff authentication; the account-based portal uses demo accounts, not production identity verification. Never expose the server, Vite, or the ML API publicly. Nothing contacts real hospitals or dispatches emergency services.
+
+The authenticated account-based family workflow is separate from the older simulation below: families register/sign in at `/family/`, while dispatchers use `/portal`. The family request is stored in the account's private case list. Dispatchers assign the nearest available ambulance with a location reported in the last 30 minutes, then select a verified hospital and send a request; the hospital must explicitly accept. The `/dispatch/` simulation does not share these account-based cases.
 
 ## Start on macOS
 
@@ -31,7 +33,7 @@ Map tiles disclose the viewed area to OpenStreetMap. Matching sends coordinates 
 
 ## Storage
 
-By default the app uses embedded PostgreSQL (PGlite with experimental PostGIS) under the ignored `server/.local-db` folder. Cases persist until explicitly removed from the database. Closed cases leave the feed 24 hours after creation. Integration tests use isolated in-memory databases.
+By default the app uses embedded PostgreSQL (PGlite with experimental PostGIS) under `%LOCALAPPDATA%\\GoldenRoute\\pglite` on Windows or `~/.local/share/GoldenRoute/pglite` on macOS/Linux. This keeps the database out of OneDrive-synced workspaces. Set `PGDATA_LOCAL` to override the location. Existing data in `server/.local-db` is left untouched; copy that folder to the configured path before switching if you need to preserve it. Cases persist until explicitly removed from the database. Closed cases leave the feed 24 hours after creation. Integration tests use isolated in-memory databases.
 
 For a separate Aiven simulation database, rotate any exposed password first. Set `DATABASE_URL` and an absolute `DATABASE_CA` file path in ignored `server/.env`. Keep certificates outside the repository. Use a dedicated database, enable PostGIS, and give the app role access to create and use its two tables. The app verifies TLS and ignores URI query parameters. Startup initializes `gr_demo_sites` and `gr_demo_cases` and inserts fictional sites if absent. It does not migrate local records or fall back to local storage on a connection failure.
 

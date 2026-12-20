@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from ML.api.app import app
+from ml.api.app import app
 
 
 client = TestClient(app)

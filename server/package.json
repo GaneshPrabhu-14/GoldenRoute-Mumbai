@@ -23,6 +23,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test test/*.test.js",
+    "seed": "node database/seed.js",
+    "schema": "node -r dotenv/config -e \"import('./src/config/database.js').then(async m=>{const c=await m.database();await c.close();console.log('Database schema ready')})\"",
     "test:browser": "node test/browser.mjs"
   }
 }

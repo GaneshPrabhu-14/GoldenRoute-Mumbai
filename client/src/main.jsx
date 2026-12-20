@@ -7,6 +7,7 @@ import './App.css'
 
 const path = location.pathname.split('/')[1]
 const mobile = import.meta.env.MODE === 'mobile'
+const portal = ['portal', 'login'].includes(path)
 const family =
   !mobile && (path === 'family' || location.hash.startsWith('#family/'))
 const ambulance = mobile || (!family && path === 'ambulance')
@@ -14,6 +15,8 @@ const hospital = path === 'hospital'
 export const App = lazy(() =>
   mobile
     ? import('./Ambulance')
+    : portal
+      ? import('./portal/PortalApp')
     : family
       ? import('./Family')
       : ambulance
@@ -21,10 +24,14 @@ export const App = lazy(() =>
         : import('./App'),
 )
 document.title =
-  (ambulance
+  (portal
+    ? 'Operations portal'
+    : ambulance
     ? 'Ambulance'
     : family
-      ? 'Family updates'
+      ? location.hash.startsWith('#family/')
+        ? 'Family updates'
+        : 'Family portal'
       : hospital
         ? 'Hospital'
         : 'Dispatch') + ' · GoldenRoute'
